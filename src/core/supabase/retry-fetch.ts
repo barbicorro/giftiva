@@ -1,6 +1,6 @@
 /**
  * A veces Supabase rechaza una sesión recién renovada (PGRST303) porque el
- * reloj de uno de sus servidores está atrasado. Pasa en Clozzy. Se arregla
+ * reloj de uno de sus servidores está atrasado. Se arregla
  * reintentando, porque el pedido suele caer en otro servidor.
  *
  * El encabezado cambia en cada intento: Next guarda los pedidos iguales

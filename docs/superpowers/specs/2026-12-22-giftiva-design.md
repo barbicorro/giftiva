@@ -1,12 +1,12 @@
 # Giftiva: diseño
 
-Estado: aprobado por Barbara el 2026-12-22.
+Estado: aprobado el 2026-12-22.
 
 ## Para qué
 
-Una app privada donde cada persona guarda los regalos que le gustarían y sus gustos generales, para que los demás sepan qué regalarle. Al principio la usan dos personas: Barbara y su novio.
+Una app privada donde cada persona guarda los regalos que le gustarían y sus gustos generales, para que los demás sepan qué regalarle. Al principio la usan dos personas.
 
-La intención (acertar con los regalos sin tener que preguntar) es una lectura de Claude, no algo que Barbara haya dicho.
+La intención (acertar con los regalos sin tener que preguntar) es una suposición, no un pedido explícito.
 
 ## Qué hace
 
@@ -29,7 +29,7 @@ La intención (acertar con los regalos sin tener que preguntar) es una lectura d
 
 ## Qué no hace
 
-- Reservas o marcas de compra (decisión de Barbara)
+- Reservas o marcas de compra
 - Fotos automáticas desde el link
 - Precios
 - Notificaciones
@@ -39,19 +39,19 @@ La intención (acertar con los regalos sin tener que preguntar) es una lectura d
 ## Límites
 
 - Todo tiene que entrar en los planes gratis de Vercel y Supabase.
-- Fácil de publicar en Vercel, como Clozzy.
+- Fácil de publicar en Vercel.
 - En español, pensada primero para el celular.
 
 ## Enfoques
 
-- **A. App nueva con la base de Clozzy, simplificada. Elegido por Barbara.** Se reutilizan el login, la conexión a Supabase y la instalación en el celular. No se copian las capas ni las reglas de lint propias, porque esta app es mucho más chica (reemplazado, ver la nota de abajo).
-- **B. Copiar Clozzy entera y borrar lo que sobra.** Ya está probada, pero arrastra mucha estructura innecesaria.
+- **A. App nueva con la base de una app anterior, simplificada. Elegida.** Se reutilizan el login, la conexión a Supabase y la instalación en el celular. No se copian las capas ni las reglas de lint propias, porque esta app es mucho más chica (reemplazado, ver la nota de abajo).
+- **B. Copiar esa app entera y borrar lo que sobra.** Ya está probada, pero arrastra mucha estructura innecesaria.
 
 **Nota del 2026-12-22.** El usuario pidió la estructura en capas. Reemplaza la elección anterior de "no se copian las capas". El detalle está en [architecture.md](../../architecture.md).
 
 ## Cómo se construye
 
-- Next (App Router), TypeScript, Tailwind y Supabase, igual que Clozzy.
+- Next (App Router), TypeScript, Tailwind y Supabase.
 - Login con email y contraseña. Las cuentas se crean a mano en Supabase.
 - Cuatro tablas: personas, regalos, gustos y categorías. Cada regalo y cada gusto tiene un dueño. Las categorías son de todos.
 - Los permisos se aplican con row level security en la base, no solo en la pantalla.

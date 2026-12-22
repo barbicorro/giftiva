@@ -4,7 +4,7 @@ Giftiva runs on Vercel and stores its data in Supabase. Both fit in their free p
 
 ## 1. Create the Supabase project
 
-Create a **new** project in the [Supabase dashboard](https://supabase.com/dashboard) and do not reuse the Clozzy one. The free plan allows two active projects.
+Create a **new** project in the [Supabase dashboard](https://supabase.com/dashboard) and do not reuse one from another app. The free plan allows two active projects.
 
 ## 2. Create the tables
 
