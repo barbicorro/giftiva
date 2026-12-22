@@ -1,7 +1,7 @@
 import { QueryCache, QueryClient } from "@tanstack/react-query";
 
-import { ApiError } from "@/core/api/api-error";
 import { ROUTES } from "@/core/routes";
+import { ApiError } from "@/shared/query/api-error";
 
 const STALE_TIME_MS = 30_000;
 const MAX_RETRIES = 2;

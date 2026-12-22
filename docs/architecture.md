@@ -13,12 +13,12 @@ flowchart LR
 
 | Layer | What it has | Rule |
 | --- | --- | --- |
-| `src/app` | Routes, pages and the read API | Builds pages from modules |
+| `src/app` | Routes, pages, the read API and the session check | Builds pages from modules |
 | `src/modules` | One module per topic | Imports another module only through its `index.ts` |
 | `src/shared` | UI, styles, theme, hooks and query keys | Never imports a module or the database |
-| `src/core` | Supabase, images, validation, routes, the read API and `Result` | Depends on no other layer |
+| `src/core` | Supabase, images, validation, routes and `Result` | Depends on no other layer |
 
-There is no `lib` or `utils` folder because those names accept anything. Each folder is named after what it does, and code that only one module uses stays in that module.
+There is no `lib` or `utils` folder because those names accept anything. Each folder is named after what it does, and code that only one module or layer uses stays there. `src/core` keeps only what several layers or modules need.
 
 ## Inside a module
 
@@ -83,7 +83,7 @@ Categories are fixed and the same for everyone. A migration loads them and the a
 | Read data before the page renders | A function from `src/app/_server/prefetch.ts` |
 | Write data | A `use-save-<name>.ts` or `use-delete-<name>.ts` hook built on `useActionMutation` |
 | Submit a form that saves data | `submitForm` from `src/shared/hooks/use-action-mutation.ts` |
-| Save or delete a row with an image | `saveWithImage`, `saveWithIcon` or `deleteWithImage` from `src/core` |
+| Save or delete a row with an image | `saveWithImage` or `deleteWithImage` from `src/core/images` |
 | Link to a page | `src/core/routes.ts` |
 
 The login and sign-up forms use `useActionState` because they end in a redirect and have no query to refresh.

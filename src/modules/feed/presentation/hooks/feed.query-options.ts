@@ -1,6 +1,6 @@
 import { infiniteQueryOptions } from "@tanstack/react-query";
 
-import { fetchJson } from "@/core/api/fetch-json";
+import { fetchJson } from "@/shared/query/fetch-json";
 import { queryKeys } from "@/shared/query/query-keys";
 
 import type {

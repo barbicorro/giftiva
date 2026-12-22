@@ -2,9 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
 import { supabaseEnv } from "@/core/env";
-
-import { sessionCookieOptions } from "./cookie-options";
-import { withClockSkewRetry } from "./retry-fetch";
+import { sessionCookieOptions } from "@/core/supabase/cookie-options";
+import { withClockSkewRetry } from "@/core/supabase/retry-fetch";
 
 /** Renueva la sesión y dice si hay alguien adentro. */
 export async function updateSession(

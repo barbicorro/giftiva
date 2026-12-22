@@ -4,8 +4,8 @@ import { ImagePlus } from "lucide-react";
 import { useState } from "react";
 
 import { imageUrl } from "@/core/images/image";
-import { resizeAvatar, resizePhoto } from "@/core/images/resize-image";
 import { useImagePick } from "@/shared/hooks/use-image-pick";
+import { resizeAvatar, resizePhoto } from "@/shared/images/resize-image";
 import { cx } from "@/shared/styles/cx";
 
 import { Button } from "./button";

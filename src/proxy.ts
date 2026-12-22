@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+import { updateSession } from "@/app/_server/session";
 import { ROUTES } from "@/core/routes";
-import { updateSession } from "@/core/supabase/session";
 
 const UNAUTHORIZED = 401;
 const CACHE_HEADERS = ["cache-control", "expires", "pragma"];

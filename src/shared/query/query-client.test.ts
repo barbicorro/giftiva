@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 
-import { ApiError } from "@/core/api/api-error";
+import { ApiError } from "@/shared/query/api-error";
 
 import { getQueryClient } from "./query-client";
 

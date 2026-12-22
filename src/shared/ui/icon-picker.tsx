@@ -4,8 +4,8 @@ import { Shapes } from "lucide-react";
 import { useState } from "react";
 
 import type { Icon } from "@/core/icon";
-import { resizeIcon } from "@/core/images/resize-image";
 import { useImagePick } from "@/shared/hooks/use-image-pick";
+import { resizeIcon } from "@/shared/images/resize-image";
 
 import { Button } from "./button";
 import { EntityIcon } from "./entity-icon";
