@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { parseIconChange } from "./parse-icon-change";
+import { parseIconChange } from "./icon-change.schema";
 
 function form(change: string, upload?: File): FormData {
   const data = new FormData();

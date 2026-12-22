@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import type { Icon } from "@/core/icons/icon";
+import type { Icon } from "@/core/icon";
 import { createTestImageStore } from "@/core/images/test-image-store";
 import { fail, ok, type Result } from "@/core/result";
 

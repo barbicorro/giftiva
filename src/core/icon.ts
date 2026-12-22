@@ -1,15 +1,7 @@
-import type { ImageFile } from "@/core/images/image";
-
 /** Un ícono de la librería, o una imagen propia. */
 export type Icon =
   | { kind: "preset"; name: string }
   | { kind: "image"; path: string };
-
-export type IconChange =
-  | { kind: "keep" }
-  | { kind: "remove" }
-  | { kind: "preset"; name: string }
-  | { kind: "upload"; image: ImageFile };
 
 const PRESET = "preset:";
 const IMAGE = "image:";

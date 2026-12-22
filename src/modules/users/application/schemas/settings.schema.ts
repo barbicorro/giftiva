@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { optionalText, parseWith, textField } from "@/core/forms/parse-form";
 import type { Result } from "@/core/result";
+import { optionalText, parseWith, textField } from "@/core/validation";
 import { THEMES } from "@/shared/theme/theme";
 
 import type { Sizes } from "../../domain/sizes";

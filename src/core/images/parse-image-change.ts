@@ -1,5 +1,5 @@
-import { textField } from "@/core/forms/parse-form";
 import { fail, ok, type Result } from "@/core/result";
+import { textField } from "@/core/validation";
 
 import {
   type ImageChange,

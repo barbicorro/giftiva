@@ -1,9 +1,9 @@
-import type { IconChange } from "@/core/icons/icon";
-import { saveWithIcon } from "@/core/icons/save-with-icon";
 import type { ImageStore } from "@/core/images/image-store.interface";
 import type { Result } from "@/core/result";
 
+import type { IconChange } from "../../domain/icon-change";
 import type { LikesRepository } from "../../domain/likes-repository.interface";
+import { saveWithIcon } from "./save-with-icon";
 
 export type SaveLikeInput = {
   id: string | null;

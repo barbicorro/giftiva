@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { parseWith } from "@/core/forms/parse-form";
 import { ok, type Result } from "@/core/result";
+import { parseWith } from "@/core/validation";
 
 import type { ActivityCursor } from "../../domain/activity.entity";
 

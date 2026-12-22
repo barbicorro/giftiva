@@ -1,12 +1,12 @@
 import { z } from "zod";
 
+import type { Result } from "@/core/result";
 import {
   optionalText,
   parseWith,
   requiredText,
   textField,
-} from "@/core/forms/parse-form";
-import type { Result } from "@/core/result";
+} from "@/core/validation";
 
 import type { GiftInput } from "../../domain/gift.entity";
 

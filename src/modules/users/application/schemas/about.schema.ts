@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { optionalText, parseWith, textField } from "@/core/forms/parse-form";
 import type { Result } from "@/core/result";
+import { optionalText, parseWith, textField } from "@/core/validation";
 
 export const ABOUT_MAX_LENGTH = 1000;
 

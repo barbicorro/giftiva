@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { deserializeIcon } from "@/core/icons/icon";
+import { deserializeIcon } from "@/core/icon";
 import { readRows, writeRow } from "@/core/supabase/query";
 
 import type { LikesRepository } from "../domain/likes-repository.interface";

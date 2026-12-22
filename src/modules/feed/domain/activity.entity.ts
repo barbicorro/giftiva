@@ -1,4 +1,4 @@
-import type { Icon } from "@/core/icons/icon";
+import type { Icon } from "@/core/icon";
 
 type Base = { id: string; actorId: string; ownerId: string; createdAt: string };
 

@@ -16,7 +16,7 @@ flowchart LR
 | `src/app` | Routes, pages and the read API | Builds pages from modules |
 | `src/modules` | One module per topic | Imports another module only through its `index.ts` |
 | `src/shared` | UI, styles, theme, hooks and query keys | Never imports a module or the database |
-| `src/core` | Supabase, images, icons, forms, routes, the read API and `Result` | Depends on no other layer |
+| `src/core` | Supabase, images, validation, routes, the read API and `Result` | Depends on no other layer |
 
 There is no `lib` or `utils` folder because those names accept anything. Each folder is named after what it does, and code that only one module uses stays in that module.
 

@@ -1,9 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { parseId } from "@/core/forms/parse-form";
 import { ok, type Result } from "@/core/result";
 import { getUserId } from "@/core/supabase/query";
 import { createServerSupabase } from "@/core/supabase/server";
+import { parseId } from "@/core/validation";
 
 const BAD_REQUEST = 400;
 const UNAUTHORIZED = 401;

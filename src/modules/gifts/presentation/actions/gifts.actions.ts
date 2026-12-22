@@ -1,9 +1,9 @@
 "use server";
 
-import { parseId, parseOptionalId } from "@/core/forms/parse-form";
 import { parseImageChange } from "@/core/images/parse-image-change";
 import { ok, type Result } from "@/core/result";
 import { withSession } from "@/core/supabase/with-session";
+import { parseId, parseOptionalId } from "@/core/validation";
 
 import type { SaveGiftInput } from "../../application/commands/save-gift.command";
 import { parseGift } from "../../application/schemas/gift.schema";

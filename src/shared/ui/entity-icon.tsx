@@ -1,4 +1,4 @@
-import type { Icon } from "@/core/icons/icon";
+import type { Icon } from "@/core/icon";
 import { findPresetIcon } from "@/shared/icons/preset-icons";
 import { cx } from "@/shared/styles/cx";
 

@@ -1,4 +1,4 @@
-import type { Icon } from "@/core/icons/icon";
+import type { Icon } from "@/core/icon";
 
 export type Like = { id: string; label: string; icon: Icon | null };
 

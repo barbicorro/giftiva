@@ -1,8 +1,8 @@
 "use server";
 
-import { parseId, parseOptionalId } from "@/core/forms/parse-form";
 import type { Result } from "@/core/result";
 import { withSession } from "@/core/supabase/with-session";
+import { parseId, parseOptionalId } from "@/core/validation";
 
 import { parseLike } from "../../application/schemas/like.schema";
 import { createLikesModule } from "../../likes.module";

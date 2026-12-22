@@ -1,4 +1,4 @@
-import { deserializeIcon } from "@/core/icons/icon";
+import { deserializeIcon } from "@/core/icon";
 
 import type { Category } from "../domain/category.entity";
 

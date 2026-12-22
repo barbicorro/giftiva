@@ -1,4 +1,4 @@
-import { deserializeIcon, iconColumn } from "@/core/icons/icon";
+import { deserializeIcon, iconColumn } from "@/core/icon";
 
 import type { Like, LikeInput } from "../domain/like.entity";
 

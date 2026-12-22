@@ -1,8 +1,8 @@
-import { textField } from "@/core/forms/parse-form";
 import { parseImageFile } from "@/core/images/parse-image-change";
 import { fail, ok, type Result } from "@/core/result";
+import { textField } from "@/core/validation";
 
-import type { IconChange } from "./icon";
+import type { IconChange } from "../../domain/icon-change";
 
 const PRESET_CHANGE = /^preset:([a-z0-9-]{1,40})$/;
 const INVALID_ICON = "Elegí un ícono de la lista.";

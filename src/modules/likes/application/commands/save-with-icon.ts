@@ -1,9 +1,10 @@
+import { type Icon, iconImagePath } from "@/core/icon";
 import type { ImageChange } from "@/core/images/image";
 import type { ImageStore } from "@/core/images/image-store.interface";
 import { saveWithImage } from "@/core/images/save-with-image";
 import type { Result } from "@/core/result";
 
-import { type Icon, type IconChange, iconImagePath } from "./icon";
+import type { IconChange } from "../../domain/icon-change";
 
 type IconUpdate = {
   ownerId: string;

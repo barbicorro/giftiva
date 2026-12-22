@@ -1,4 +1,4 @@
-import { iconImagePath } from "@/core/icons/icon";
+import { iconImagePath } from "@/core/icon";
 import { deleteWithImage } from "@/core/images/delete-with-image";
 import type { ImageStore } from "@/core/images/image-store.interface";
 import type { Result } from "@/core/result";
