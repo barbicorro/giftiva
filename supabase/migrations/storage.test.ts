@@ -36,7 +36,6 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   await db.exec("delete from storage.objects");
-  await db.exec("delete from public.categories");
   await seed(db);
 });
 
@@ -95,7 +94,6 @@ describe("bucket de imágenes", () => {
     "update public.people set avatar_path = $1",
     "update public.gifts set photo_path = $1",
     "update public.likes set icon = 'image:' || $1",
-    "insert into public.categories (name, icon) values ('Libros', 'image:' || $1)",
   ])("no puedo borrar una imagen en uso: %s", async (use) => {
     const name = pathOf(A, A);
     await store(name);

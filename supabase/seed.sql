@@ -29,13 +29,9 @@ select
   jsonb_build_object('sub', id::text, 'email', email), now(), now(), now()
 from auth.users;
 
-insert into public.categories (id, name, icon) values
-  ('00000000-0000-4000-8000-0000000000c1', 'Libros', 'preset:book-open'),
-  ('00000000-0000-4000-8000-0000000000c2', 'Música', 'preset:headphones');
-
 insert into public.gifts (owner_id, added_by, name, reason, url, category_id) values
-  ('00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-00000000000a', 'Auriculares', 'Para el subte', 'https://www.example.com/auriculares', '00000000-0000-4000-8000-0000000000c2'),
-  ('00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-00000000000b', 'Libro de cocina', null, null, '00000000-0000-4000-8000-0000000000c1'),
+  ('00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-00000000000a', 'Auriculares', 'Para el subte', 'https://www.example.com/auriculares', (select id from public.categories where name = 'Música')),
+  ('00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-00000000000b', 'Libro de cocina', null, null, (select id from public.categories where name = 'Libros')),
   ('00000000-0000-4000-8000-00000000000b', '00000000-0000-4000-8000-00000000000b', 'Zapatillas', null, null, null);
 
 insert into public.likes (owner_id, label, icon) values

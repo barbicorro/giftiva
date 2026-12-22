@@ -5,14 +5,12 @@ import { fail, ok, type Result } from "@/core/lib/result";
 export const EXPIRED = "Tu sesión venció. Volvé a entrar.";
 export const MISSING = "Ese elemento ya no existe o no es tuyo.";
 export const FAILED = "No se pudo guardar. Probá de nuevo.";
-export const DUPLICATED = "Ya hay uno con ese nombre.";
 
-const UNIQUE_VIOLATION = "23505";
 const UNAUTHORIZED = 401;
 
 type Answer<T> = {
   data: T[] | null;
-  error: { message: string; code?: string } | null;
+  error: { message: string } | null;
   status: number;
 };
 
@@ -40,7 +38,6 @@ export async function writeRow(
   const { data, error, status } = await run();
   if (error) {
     if (status === UNAUTHORIZED) return fail(EXPIRED);
-    if (error.code === UNIQUE_VIOLATION) return fail(DUPLICATED);
     console.error("No se pudo guardar:", error.message);
     return fail(FAILED);
   }

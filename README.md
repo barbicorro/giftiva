@@ -12,7 +12,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | Gifts | Save a photo, price, link, reason and category, then search and filter them |
 | Lists of other people | Add a gift idea to someone else's list, with your name on it |
 | Profile | Set your photo, name, color, sizes, tastes and notes |
-| Categories | Use the ones everyone shares and edit the ones you created |
+| Categories | Pick one of 20 fixed categories, such as books, art or video games |
 | Invitations | Copy a link that works for one person and expires after 7 days |
 
 ## Screenshots
@@ -33,7 +33,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 1. Open **SQL Editor** in the Supabase project and run each file once, in this order:
    1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
    2. [`20261223130000_invitaciones_y_novedades.sql`](supabase/migrations/20261223130000_invitaciones_y_novedades.sql)
-   3. [`20261223140000_precio_y_autor_de_categorias.sql`](supabase/migrations/20261223140000_precio_y_autor_de_categorias.sql)
+   3. [`20261223140000_precio.sql`](supabase/migrations/20261223140000_precio.sql)
 2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them anyone could create an account.
 3. Deploy the app.
 4. Delete this section.

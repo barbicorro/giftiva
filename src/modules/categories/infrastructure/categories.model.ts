@@ -1,24 +1,13 @@
-import { deserializeIcon, iconColumn } from "@/core/icons/icon";
+import { deserializeIcon } from "@/core/icons/icon";
 
-import type { Category, CategoryInput } from "../domain/category.entity";
+import type { Category } from "../domain/category.entity";
 
-export type CategoryRow = {
-  id: string;
-  name: string;
-  icon: string | null;
-  created_by: string | null;
-};
+export type CategoryRow = { id: string; name: string; icon: string };
 
-export const CATEGORY_COLUMNS = "id, name, icon, created_by";
+export const CATEGORY_COLUMNS = "id, name, icon";
 
-export const toCategory = (row: CategoryRow): Category => ({
-  id: row.id,
-  name: row.name,
-  icon: deserializeIcon(row.icon),
-  createdBy: row.created_by,
-});
-
-export const toCategoryRow = ({ name, icon }: CategoryInput) => ({
+export const toCategory = ({ id, name, icon }: CategoryRow): Category => ({
+  id,
   name,
-  icon: iconColumn(icon),
+  icon: deserializeIcon(icon),
 });

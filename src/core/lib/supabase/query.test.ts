@@ -2,7 +2,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import {
-  DUPLICATED,
   EXPIRED,
   FAILED,
   getUserId,
@@ -44,13 +43,6 @@ describe.each([
   test("avisa cuando la base no cambió nada", async () => {
     const { db } = await signedIn(() => json([]));
     expect(await write(db)).toEqual({ ok: false, error: MISSING });
-  });
-
-  test("avisa cuando el nombre se repite", async () => {
-    const { db } = await signedIn(() =>
-      json({ code: "23505", message: "duplicate key" }, 409),
-    );
-    expect(await write(db)).toEqual({ ok: false, error: DUPLICATED });
   });
 
   test("sin sesión avisa y no llama a la base", async () => {

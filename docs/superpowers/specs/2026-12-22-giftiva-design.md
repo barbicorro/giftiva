@@ -16,9 +16,9 @@ La intención (acertar con los regalos sin tener que preguntar) es una lectura d
 - **Inicio:** novedades de los demás, y desde cada una se entra a la lista de esa persona.
 - **Invitaciones:** un link por persona, de un solo uso, que vence en 7 días. Sin invitación la base no crea la cuenta.
 - **Precio:** opcional, en pesos.
-- **Categorías:** son compartidas, con ícono opcional, y no se repiten los nombres. Un regalo usa una o ninguna. Cualquiera las crea y las usa, y solo quien creó una la cambia o la borra. Al borrar una, sus regalos quedan sin categoría.
+- **Categorías:** son 20, fijas y las mismas para todos, cada una con su ícono. Un regalo usa una o ninguna. Desde la app no se crean, cambian ni borran.
 - **Gustos:** textos cortos que se ven como etiquetas ("Marvel", "Leer"), con ícono opcional. Se pueden agregar, editar y borrar.
-- **Íconos:** uno de la librería o una imagen propia, para categorías y gustos.
+- **Íconos:** uno de la librería o una imagen propia, para los gustos.
 - **Imágenes:** quedan en un bucket privado. Acepta JPG y PNG de hasta 1 MB. Sube quien tiene sesión, a su nombre. Borra quien subió la imagen o el dueño de la lista.
 - **Párrafo:** un texto libre por persona, de hasta 1000 letras, junto a los gustos.
 - **Configuración:** color de la lista (10 opciones) y talles opcionales.

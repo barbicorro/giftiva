@@ -22,22 +22,39 @@ alter table public.people
   add column avatar_path text check (public.is_image_path(avatar_path));
 grant update (avatar_path) on public.people to authenticated;
 
--- Las categorías son de todos: cualquiera las crea, las cambia y las borra.
+-- Las categorías son fijas y las mismas para todos: la app solo las lee.
 create table public.categories (
   id uuid primary key default gen_random_uuid(),
-  name text not null check (char_length(btrim(name)) between 1 and 40),
-  icon text check (public.is_icon(icon)),
-  created_at timestamptz not null default now()
+  name text not null unique,
+  icon text not null check (public.is_icon(icon))
 );
-create unique index categories_name_idx on public.categories (lower(btrim(name)));
-
 revoke all on public.categories from anon, authenticated;
-grant select, delete on public.categories to authenticated;
-grant insert (name, icon), update (name, icon) on public.categories to authenticated;
+grant select on public.categories to authenticated;
 alter table public.categories enable row level security;
+create policy "ver categorias" on public.categories
+  for select to authenticated using (true);
 
-create policy "categorias de todos" on public.categories
-  for all to authenticated using (true) with check (true);
+insert into public.categories (name, icon) values
+  ('Accesorios', 'preset:watch'),
+  ('Arte', 'preset:palette'),
+  ('Belleza', 'preset:perfume'),
+  ('Casa', 'preset:lamp'),
+  ('Cocina', 'preset:cooking-pot'),
+  ('Comidas y bebidas', 'preset:pizza'),
+  ('Deportes', 'preset:dumbbell'),
+  ('Electrónica', 'preset:laptop'),
+  ('Experiencias', 'preset:ticket'),
+  ('Hobbies', 'preset:puzzle'),
+  ('Juegos de mesa', 'preset:dices'),
+  ('Juguetes', 'preset:rocket'),
+  ('Libros', 'preset:book-open'),
+  ('Mascotas', 'preset:paw'),
+  ('Música', 'preset:headphones'),
+  ('Películas y series', 'preset:clapperboard'),
+  ('Plantas', 'preset:sprout'),
+  ('Ropa', 'preset:shirt'),
+  ('Viajes', 'preset:luggage'),
+  ('Videojuegos', 'preset:gamepad');
 
 alter table public.gifts
   add column photo_path text check (public.is_image_path(photo_path)),
@@ -75,7 +92,6 @@ as $$
   select exists (select from public.people where avatar_path = path)
     or exists (select from public.gifts where photo_path = path)
     or exists (select from public.likes where icon = 'image:' || path)
-    or exists (select from public.categories where icon = 'image:' || path)
 $$;
 revoke execute on function public.is_image_used(text) from public, anon;
 grant execute on function public.is_image_used(text) to authenticated;

@@ -45,7 +45,7 @@ flowchart LR
   module --> query --> repository --> db[("Supabase + RLS")]
 ```
 
-Query keys live in `src/shared/lib/query-keys.ts` because deleting a category also refreshes the gifts of every list. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
+Query keys live in `src/shared/lib/query-keys.ts` so that one module can refresh what another one shows. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
 
 ## Writes
 
@@ -71,7 +71,7 @@ sequenceDiagram
 
 Row level security decides who can change each row. Supabase reports no error when a policy blocks an edit, so `writeRow` treats zero changed rows as a failure. If the row is not saved, the command deletes the new image.
 
-Everyone sees and uses every category, but only the person who created one can change or delete it. A category without an author cannot be changed from the app. The storage policy lets a signed-in person delete an image only when no row uses it.
+Categories are fixed and the same for everyone. A migration loads them and the app can only read them, so a new one needs a new migration. The storage policy lets a signed-in person delete an image only when no row uses it.
 
 ## Standard ways to do things
 
@@ -93,7 +93,7 @@ The login and sign-up forms use `useActionState` because they end in a redirect 
 | `/` | Feed with what other people added |
 | `/personas` | Everyone in the app |
 | `/personas/[id]` | The gifts of a person and what to know about them. `?nuevo` opens the form for a new gift |
-| `/configuracion` | Profile settings, your categories and sign out |
+| `/configuracion` | Profile settings and sign out |
 | `/invitacion/[codigo]` | Sign-up page for an invitation link |
 
 The feed reads the `activity` view and it joins gifts, tastes and new people. The query leaves out the actions of the person who is looking.

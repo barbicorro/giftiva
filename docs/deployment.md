@@ -14,7 +14,7 @@ Open **SQL Editor** and run each file from `supabase/migrations/` once, in this 
 2. `20261222170000_perfil_y_anotados.sql`
 3. `20261223120000_fotos_categorias_e_iconos.sql`
 4. `20261223130000_invitaciones_y_novedades.sql`
-5. `20261223140000_precio_y_autor_de_categorias.sql`
+5. `20261223140000_precio.sql`
 
 To update an existing app, run only the files that you have not run yet and do it **before** you deploy the new version.
 
