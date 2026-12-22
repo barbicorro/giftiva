@@ -24,6 +24,14 @@
       }
     },
     {
+      "files": ["src/core/tanstack-query/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/modules/**", "@/shared/**"], "message": "core no depende de nadie más. TanStack Query es lo único de core que usa React." }
+        ] }]
+      }
+    },
+    {
       "files": ["src/shared/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [
@@ -60,7 +68,7 @@
       "files": ["src/modules/*/application/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [
-          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/supabase/**", "next", "next/**", "react", "@tanstack/*"], "message": "application solo conoce las interfaces de domain." }
+          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/supabase/**", "@/core/tanstack-query/**", "next", "next/**", "react", "@tanstack/*"], "message": "application solo conoce las interfaces de domain." }
         ] }]
       }
     },
@@ -68,7 +76,7 @@
       "files": ["src/modules/*/domain/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [
-          { "group": ["@/app/**", "@/modules/*/**", "@/shared/**", "**/application/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/supabase/**", "next", "next/**", "react", "@tanstack/*"], "message": "domain no depende de ninguna otra capa." }
+          { "group": ["@/app/**", "@/modules/*/**", "@/shared/**", "**/application/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/supabase/**", "@/core/tanstack-query/**", "next", "next/**", "react", "@tanstack/*"], "message": "domain no depende de ninguna otra capa." }
         ] }]
       }
     }

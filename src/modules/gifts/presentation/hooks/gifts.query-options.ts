@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { fetchJson } from "@/shared/tanstack-query/fetch-json";
-import { queryKeys } from "@/shared/tanstack-query/query-keys";
+import { fetchJson } from "@/core/tanstack-query/fetch-json";
+import { queryKeys } from "@/core/tanstack-query/query-keys";
 
 import type { Gift } from "../../domain/gift.entity";
 

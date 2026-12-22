@@ -1,7 +1,7 @@
 "use client";
 
+import { queryKeys } from "@/core/tanstack-query/query-keys";
 import { useActionMutation } from "@/shared/hooks/use-action-mutation";
-import { queryKeys } from "@/shared/tanstack-query/query-keys";
 
 import { saveLikeAction } from "../actions/likes.actions";
 

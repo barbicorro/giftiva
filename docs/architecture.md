@@ -15,8 +15,8 @@ flowchart LR
 | --- | --- | --- |
 | `src/app` | Routes, pages, the read API and the session check | Builds pages from modules |
 | `src/modules` | One module per topic | Imports another module only through its `index.ts` |
-| `src/shared` | UI, styles, theme, hooks and query keys | Never imports a module or the database |
-| `src/core` | Supabase, images, validation, routes and `Result` | Depends on no other layer |
+| `src/shared` | UI, styles, theme and hooks | Never imports a module or the database |
+| `src/core` | Supabase, TanStack Query, images, validation, routes and `Result` | Depends on no other layer |
 
 There is no `lib` or `utils` folder because those names accept anything. Each folder is named after what it does, and code that only one module or layer uses stays there. `src/core` keeps only what several layers or modules need. If something is part of the interface it goes in `src/shared`, and otherwise in `src/core`.
 
@@ -47,7 +47,7 @@ flowchart LR
   module --> query --> repository --> db[("Supabase + RLS")]
 ```
 
-Query keys live in `src/shared/tanstack-query/query-keys.ts` so that one module can refresh what another one shows. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
+Query keys live in `src/core/tanstack-query/query-keys.ts` so that one module can refresh what another one shows. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
 
 ## Writes
 

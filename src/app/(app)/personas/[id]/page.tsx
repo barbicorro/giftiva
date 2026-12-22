@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
 
-import { getQueryClient } from "@/shared/tanstack-query/query-client";
+import { getQueryClient } from "@/core/tanstack-query/query-client";
 
 import { ProfileView } from "../../../_profile/profile-view";
 import { loadPeople } from "../../../_server/load-people";

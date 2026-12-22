@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 
-import { ApiError } from "@/shared/tanstack-query/api-error";
+import { ApiError } from "@/core/tanstack-query/api-error";
 
 import { getQueryClient } from "./query-client";
 

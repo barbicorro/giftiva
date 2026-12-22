@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caprasimo, Figtree } from "next/font/google";
 
-import { QueryProvider } from "@/shared/tanstack-query/query-provider";
+import { QueryProvider } from "@/core/tanstack-query/query-provider";
 
 import "@/shared/styles/globals.css";
 
