@@ -1,6 +1,6 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
-import { getQueryClient } from "@/core/tanstack-query/query-client";
+import { getQueryClient } from "@/app/get-query-client";
 import { FeedView } from "@/modules/feed";
 
 import { FriendsPanel } from "../_home/friends-panel";

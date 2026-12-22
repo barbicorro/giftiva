@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 
-import { ROUTES } from "@/core/routes";
 import { getUserId } from "@/core/supabase/get-user-id";
 import { createServerSupabase } from "@/core/supabase/server";
 import { ExpiredInvitationView, SignUpView } from "@/modules/auth";
+import { HOME_PATH } from "@/modules/auth/auth.routes";
 import { createInvitationsModule } from "@/modules/invitations/invitations.module";
 
 export default async function InvitationPage({
@@ -11,7 +11,7 @@ export default async function InvitationPage({
 }: PageProps<"/invitacion/[codigo]">) {
   const { codigo } = await params;
   const db = await createServerSupabase();
-  if (await getUserId(db)) redirect(ROUTES.home);
+  if (await getUserId(db)) redirect(HOME_PATH);
 
   const invitation = await createInvitationsModule(db).findInvitation(codigo);
   if (!invitation) return <ExpiredInvitationView />;

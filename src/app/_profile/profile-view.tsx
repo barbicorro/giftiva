@@ -2,7 +2,6 @@
 
 import { Settings } from "lucide-react";
 
-import { ROUTES } from "@/core/routes";
 import { GiftsView, useGifts } from "@/modules/gifts";
 import { useLikes } from "@/modules/likes";
 import {
@@ -11,6 +10,7 @@ import {
   usePeople,
   usePerson,
 } from "@/modules/users";
+import { SETTINGS_PATH } from "@/modules/users/users.routes";
 import { themeStyle } from "@/shared/theme/theme";
 import { ButtonLink } from "@/shared/ui/actions/button-link";
 
@@ -44,7 +44,7 @@ export function ProfileView({ personId, viewerId }: ProfileViewProps) {
 function EditProfileLink() {
   return (
     <ButtonLink
-      href={ROUTES.settings}
+      href={SETTINGS_PATH}
       variant="secondary"
       className="w-full sm:w-auto"
     >

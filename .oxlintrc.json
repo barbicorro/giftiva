@@ -24,14 +24,6 @@
       }
     },
     {
-      "files": ["src/core/tanstack-query/**"],
-      "rules": {
-        "eslint/no-restricted-imports": ["error", { "patterns": [
-          { "group": ["@/app/**", "@/modules/**", "@/shared/**"], "message": "core no depende de nadie más. TanStack Query es lo único de core que usa React." }
-        ] }]
-      }
-    },
-    {
       "files": ["src/shared/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [

@@ -1,3 +1,4 @@
+export { giftPath } from "./gifts.routes";
 export { GiftBox } from "./presentation/components/gift-box";
 export { GiftSummary } from "./presentation/components/gift-summary";
 export { giftsQueryOptions } from "./presentation/hooks/gifts.query-options";

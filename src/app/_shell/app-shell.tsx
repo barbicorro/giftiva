@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { personPath } from "@/core/routes";
 import { usePeople, usePerson } from "@/modules/users";
+import { personPath } from "@/modules/users/users.routes";
 import { themeStyle } from "@/shared/theme/theme";
 
 import { navItems } from "./nav-items";

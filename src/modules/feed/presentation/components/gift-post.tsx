@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { giftPath } from "@/core/routes";
 import { CategoryTag } from "@/modules/categories";
+import { giftPath } from "@/modules/gifts";
 import { GiftBox, GiftSummary } from "@/modules/gifts";
 import { Photo } from "@/shared/ui/display/photo";
 

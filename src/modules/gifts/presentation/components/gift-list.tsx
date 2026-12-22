@@ -1,7 +1,7 @@
-import { giftAnchor } from "@/core/routes";
 import type { ThemedUser } from "@/modules/users";
 
 import type { Gift } from "../../domain/gift.entity";
+import { giftAnchor } from "../../gifts.routes";
 import { describeGift } from "../describe-gift";
 import { GiftDetails } from "./gift-details";
 import { GiftThumbnail } from "./gift-thumbnail";

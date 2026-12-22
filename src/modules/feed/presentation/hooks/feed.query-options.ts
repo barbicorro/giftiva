@@ -1,7 +1,6 @@
 import { infiniteQueryOptions } from "@tanstack/react-query";
 
 import { fetchJson } from "@/core/tanstack-query/fetch-json";
-import { queryKeys } from "@/core/tanstack-query/query-keys";
 
 import type {
   ActivityCursor,
@@ -19,7 +18,7 @@ function urlOf(before: ActivityCursor | null): string {
 
 export const feedQueryOptions = () =>
   infiniteQueryOptions({
-    queryKey: queryKeys.feed(),
+    queryKey: ["feed"],
     queryFn: ({ pageParam }: { pageParam: ActivityCursor | null }) =>
       fetchJson<ActivityPage>(urlOf(pageParam)),
     initialPageParam: null,

@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  type QueryKey,
-  useMutation,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { SubmitEvent } from "react";
 
 import type { Result } from "@/core/result";
@@ -27,10 +23,19 @@ function messageOf(error: Error | null): string | null {
   return error instanceof ActionError ? error.message : CONNECTION_ERROR;
 }
 
-/** Ejecuta una server action y refresca lo que cambió antes de avisar que terminó. */
+type Options = {
+  /** Falso cuando la acción no cambia nada de lo que se ve. */
+  refreshes?: boolean;
+};
+
+/**
+ * Ejecuta una server action y refresca lo que está en pantalla antes de avisar
+ * que terminó. Lo demás se vuelve a pedir al mostrarse, así ningún módulo
+ * necesita saber qué datos tiene otro.
+ */
 export function useActionMutation<Input = void, Output = null>(
   action: (input: Input) => Promise<Result<Output>>,
-  invalidates: readonly QueryKey[],
+  { refreshes = true }: Options = {},
 ): ActionMutation<Input, Output> {
   const client = useQueryClient();
   const { data, error, isPending, mutate } = useMutation({
@@ -40,9 +45,8 @@ export function useActionMutation<Input = void, Output = null>(
       return result.data;
     },
     onSettled: (_data, failure) => {
-      const refreshed = Promise.all(
-        invalidates.map((queryKey) => client.invalidateQueries({ queryKey })),
-      );
+      if (!refreshes) return undefined;
+      const refreshed = client.invalidateQueries();
       // Un error se muestra ya, sin esperar a que la lista se actualice.
       return failure ? undefined : refreshed;
     },

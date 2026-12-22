@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { personPath } from "@/core/routes";
+import { personPath } from "@/modules/users";
 import { PersonAvatar, type ThemedUser } from "@/modules/users";
 
 import { timeAgo } from "../time-ago";

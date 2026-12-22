@@ -17,7 +17,7 @@ type LikeFormProps = {
 
 export function LikeForm({ ownerId, like, onClose }: LikeFormProps) {
   const save = useSaveLike(ownerId, like?.id ?? null);
-  const remove = useDeleteLike(ownerId);
+  const remove = useDeleteLike();
 
   return (
     <Sheet

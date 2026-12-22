@@ -2,12 +2,12 @@
 
 import { redirect } from "next/navigation";
 
-import { ROUTES } from "@/core/routes";
 import { createServerSupabase } from "@/core/supabase/server";
 
 import { parseSignIn } from "../../application/schemas/sign-in.schema";
 import { parseSignUp } from "../../application/schemas/sign-up.schema";
 import { createAuthModule } from "../../auth.module";
+import { HOME_PATH, LOGIN_PATH } from "../../auth.routes";
 
 export async function signInAction(
   _previous: string | null,
@@ -19,7 +19,7 @@ export async function signInAction(
   const auth = createAuthModule(await createServerSupabase());
   const result = await auth.signIn(credentials.data);
   if (!result.ok) return result.error;
-  return redirect(ROUTES.home);
+  return redirect(HOME_PATH);
 }
 
 export async function signUpAction(
@@ -33,10 +33,10 @@ export async function signUpAction(
   const auth = createAuthModule(await createServerSupabase());
   const result = await auth.signUp(account.data);
   if (!result.ok) return result.error;
-  return redirect(ROUTES.home);
+  return redirect(HOME_PATH);
 }
 
 export async function signOutAction(): Promise<void> {
   await createAuthModule(await createServerSupabase()).signOut();
-  redirect(ROUTES.login);
+  redirect(LOGIN_PATH);
 }

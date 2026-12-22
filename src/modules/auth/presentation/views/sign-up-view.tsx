@@ -1,6 +1,6 @@
-import { ROUTES } from "@/core/routes";
 import { ButtonLink } from "@/shared/ui/actions/button-link";
 
+import { LOGIN_PATH } from "../../auth.routes";
 import { AuthCard } from "../components/auth-card";
 import { SignUpForm } from "../components/sign-up-form";
 
@@ -23,7 +23,7 @@ export function ExpiredInvitationView() {
       title="Giftiva"
       note="Esta invitación ya no sirve: venció o alguien ya la usó. Pedí un link nuevo."
     >
-      <ButtonLink href={ROUTES.login} variant="secondary" className="w-full">
+      <ButtonLink href={LOGIN_PATH} variant="secondary" className="w-full">
         Ya tengo cuenta
       </ButtonLink>
     </AuthCard>

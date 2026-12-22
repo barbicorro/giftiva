@@ -13,10 +13,10 @@ flowchart LR
 
 | Layer | What it has | Rule |
 | --- | --- | --- |
-| `src/app` | Routes, pages, the read API and the session check | Builds pages from modules |
+| `src/app` | Routes, pages, providers, the read API and the session check | Builds pages from modules |
 | `src/modules` | One module per topic | Imports another module only through its `index.ts` |
 | `src/shared` | UI, styles, theme and hooks | Never imports a module or the database |
-| `src/core` | Supabase, TanStack Query, images, validation, routes and `Result` | Depends on no other layer |
+| `src/core` | Supabase, TanStack Query, images, validation and `Result` | Depends on no other layer |
 
 There is no `lib` or `utils` folder because those names accept anything. Each folder is named after what it does, and code that only one module or layer uses stays there. `src/core` keeps only what several layers or modules need. If something is part of the interface it goes in `src/shared`, and otherwise in `src/core`.
 
@@ -28,6 +28,7 @@ modules/gifts/
   application/     commands, queries and schemas
   infrastructure/  row model and Supabase repository
   presentation/    actions, hooks, components and views
+  gifts.routes.ts  addresses of its pages
   gifts.module.ts  connects the use cases to a Supabase client
   index.ts         public API for the browser
 ```
@@ -47,7 +48,7 @@ flowchart LR
   module --> query --> repository --> db[("Supabase + RLS")]
 ```
 
-Query keys live in `src/core/tanstack-query/query-keys.ts` so that one module can refresh what another one shows. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
+Each module keeps its own query keys next to its hooks. After a write, `useActionMutation` refreshes what is on the screen and marks the rest as old, so no module needs the keys of another one. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
 
 ## Writes
 
@@ -68,7 +69,7 @@ sequenceDiagram
   C->>S: save the row
   C->>S: delete the old image
   A-->>H: Result
-  H->>H: refresh the queries
+  H->>H: refresh what is on the screen
 ```
 
 Row level security decides who can change each row. Supabase reports no error when a policy blocks an edit, so `writeRow` treats zero changed rows as a failure. If the row is not saved, the command deletes the new image.
@@ -84,7 +85,7 @@ Categories are fixed and the same for everyone. A migration loads them and the a
 | Write data | A `use-save-<name>.ts` or `use-delete-<name>.ts` hook built on `useActionMutation` |
 | Submit a form that saves data | `submitForm` from `src/shared/hooks/use-action-mutation.ts` |
 | Save or delete a row with an image | `saveWithImage` or `deleteWithImage` from `src/core/images` |
-| Link to a page | `src/core/routes.ts` |
+| Link to a page | The `<name>.routes.ts` file of the module that owns the page |
 
 The login and sign-up forms use `useActionState` because they end in a redirect and have no query to refresh.
 
@@ -115,7 +116,7 @@ The check lives in the database because anyone can call the Supabase sign-up end
 5. Connect them in `<name>.module.ts`.
 6. Add the actions, hooks, components and views in `presentation/`.
 7. Export the public parts from `index.ts`.
-8. Add a route in `src/app/api/` and a key in `query-keys.ts` if the browser reads the data.
+8. Add a route in `src/app/api/` and a `<name>.query-options.ts` file if the browser reads the data.
 
 ## Package security
 

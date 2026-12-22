@@ -1,7 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 import { refreshSession } from "@/app/_server/refresh-session";
-import { ROUTES } from "@/core/routes";
+import { HOME_PATH, LOGIN_PATH } from "@/modules/auth/auth.routes";
+import { INVITATION_PATH } from "@/modules/invitations/invitations.routes";
 
 const UNAUTHORIZED = 401;
 const CACHE_HEADERS = ["cache-control", "expires", "pragma"];
@@ -10,7 +11,7 @@ export default async function proxy(request: NextRequest) {
   const { response, signedIn } = await refreshSession(request);
   const { pathname } = request.nextUrl;
   // Se abre sin sesión, y la página resuelve qué mostrar.
-  if (pathname.startsWith(`${ROUTES.invitation}/`)) return response;
+  if (pathname.startsWith(`${INVITATION_PATH}/`)) return response;
 
   // Al guardar con la sesión vencida, la acción contesta con un aviso. Mandar
   // a /login acá borraría lo que la persona escribió. Cada acción revisa la
@@ -22,14 +23,14 @@ export default async function proxy(request: NextRequest) {
   // vuelve a dibujar la página y termina en /login.
   if (isAction && !signedIn) return NextResponse.next({ request });
 
-  if (isAction || signedIn !== (pathname === ROUTES.login)) return response;
+  if (isAction || signedIn !== (pathname === LOGIN_PATH)) return response;
 
   // La API la lee el código del navegador, que espera un error y no una página.
   if (pathname.startsWith("/api/")) {
     return new NextResponse(null, { status: UNAUTHORIZED });
   }
 
-  return redirectTo(signedIn ? ROUTES.home : ROUTES.login, request, response);
+  return redirectTo(signedIn ? HOME_PATH : LOGIN_PATH, request, response);
 }
 
 function redirectTo(

@@ -3,9 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { NEW_GIFT_PARAM } from "@/core/routes";
-
 import type { Gift } from "../../domain/gift.entity";
+import { NEW_GIFT_PARAM } from "../../gifts.routes";
 
 /**
  * Qué regalo tiene abierta su hoja. El nuevo vive en la dirección, para que el

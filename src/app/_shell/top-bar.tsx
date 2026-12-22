@@ -1,7 +1,8 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
-import { newGiftPath, ROUTES } from "@/core/routes";
+import { HOME_PATH } from "@/modules/auth/auth.routes";
+import { newGiftPath } from "@/modules/gifts/gifts.routes";
 import type { ThemedUser } from "@/modules/users";
 import { ButtonLink } from "@/shared/ui/actions/button-link";
 
@@ -15,7 +16,7 @@ export function TopBar({ viewer, items }: TopBarProps) {
     <header className="sticky top-0 z-20 bg-paper pt-[env(safe-area-inset-top)] text-white">
       <div className="page-width flex h-15 items-center gap-8 md:h-17">
         <Link
-          href={ROUTES.home}
+          href={HOME_PATH}
           className="font-display text-2xl focus-visible:outline-white"
         >
           Giftiva

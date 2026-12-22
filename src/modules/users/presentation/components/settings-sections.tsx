@@ -1,4 +1,3 @@
-import { SIZES_ANCHOR } from "@/core/routes";
 import { Field, Input } from "@/shared/ui/forms/field";
 import { PhotoPicker } from "@/shared/ui/forms/photo-picker";
 import { SettingsRow } from "@/shared/ui/layout/settings-row";
@@ -6,6 +5,7 @@ import { SettingsRow } from "@/shared/ui/layout/settings-row";
 import { PERSON_NAME_MAX_LENGTH } from "../../application/schemas/person-name.schema";
 import { SIZE_MAX_LENGTH } from "../../application/schemas/settings.schema";
 import { type Sizes, SIZES } from "../../domain/sizes";
+import { SIZES_ANCHOR } from "../../users.routes";
 import type { ThemedUser } from "../themed-user";
 import { ColorPicker } from "./color-picker";
 

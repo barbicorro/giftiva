@@ -1,9 +1,9 @@
 import { Gift, Settings } from "lucide-react";
 import Link from "next/link";
 
-import { personPath, ROUTES } from "@/core/routes";
 import { SignOutButton } from "@/modules/auth";
 import { PersonAvatar, type ThemedUser } from "@/modules/users";
+import { SETTINGS_PATH, personPath } from "@/modules/users/users.routes";
 import { Menu, MENU_ITEM } from "@/shared/ui/overlays/menu";
 
 export function AccountMenu({ viewer }: { viewer: ThemedUser }) {
@@ -24,7 +24,7 @@ export function AccountMenu({ viewer }: { viewer: ThemedUser }) {
         <Gift aria-hidden="true" className="size-5" />
         Mi lista
       </Link>
-      <Link href={ROUTES.settings} className={MENU_ITEM}>
+      <Link href={SETTINGS_PATH} className={MENU_ITEM}>
         <Settings aria-hidden="true" className="size-5" />
         Ajustes
       </Link>

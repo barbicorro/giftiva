@@ -1,3 +1,4 @@
+export { personPath } from "./users.routes";
 export {
   PERSON_NAME_MAX_LENGTH,
   personName,

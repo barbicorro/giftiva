@@ -30,7 +30,7 @@ function headingOf({ gift, ownerName, isMine }: GiftFormProps) {
 export function GiftForm(props: GiftFormProps) {
   const { gift, newCategoryId, ownerId, isMine, onClose } = props;
   const save = useSaveGift(ownerId, gift?.id ?? null);
-  const remove = useDeleteGift(ownerId);
+  const remove = useDeleteGift();
 
   return (
     <Sheet

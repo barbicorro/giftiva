@@ -2,10 +2,10 @@ import { expect, test, vi } from "vitest";
 
 import { ApiError } from "@/core/tanstack-query/api-error";
 
-import { getQueryClient } from "./query-client";
+import { createQueryClient } from "./create-query-client";
 
 async function attemptsWith(error: Error): Promise<number> {
-  const client = getQueryClient();
+  const client = createQueryClient();
   const queryFn = vi.fn<() => Promise<never>>().mockRejectedValue(error);
   const retry = client.getDefaultOptions().queries?.retry;
   const query = { queryKey: [error.message], queryFn, retry, retryDelay: 0 };

@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Caprasimo, Figtree } from "next/font/google";
 
-import { QueryProvider } from "@/core/tanstack-query/query-provider";
-
 import "@/shared/styles/globals.css";
+
+import { Providers } from "./providers";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const caprasimo = Caprasimo({
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${figtree.variable} ${caprasimo.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
-        <QueryProvider>{children}</QueryProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
