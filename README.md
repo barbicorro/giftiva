@@ -25,6 +25,21 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | --- | --- | --- |
 | ![Feed on a phone](docs/images/feed-phone.png) | ![Profile on a phone](docs/images/profile-phone.png) | ![Gift form with the category list open](docs/images/gift-form.png) |
 
+## Before you deploy this version
+
+> [!IMPORTANT]
+> The production database needs three migrations that have **not** been run yet. Run them before you deploy, because the new code fails without them.
+
+1. Open **SQL Editor** in the Supabase project and run each file once, in this order:
+   1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
+   2. [`20261223130000_invitaciones_y_novedades.sql`](supabase/migrations/20261223130000_invitaciones_y_novedades.sql)
+   3. [`20261223140000_precio_y_autor_de_categorias.sql`](supabase/migrations/20261223140000_precio_y_autor_de_categorias.sql)
+2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them anyone could create an account.
+3. Deploy the app.
+4. Delete this section.
+
+The [deployment guide](docs/deployment.md) explains each step and how to check that a stranger cannot join.
+
 ## Run it locally
 
 You need Node 24 or later, pnpm, the Supabase CLI and a running Docker engine such as Docker Desktop or Colima.
