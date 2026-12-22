@@ -1,15 +1,16 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
 
-import { getQueryClient } from "@/shared/query/query-client";
+import { getQueryClient } from "@/shared/tanstack-query/query-client";
 
 import { ProfileView } from "../../../_profile/profile-view";
+import { loadPeople } from "../../../_server/load-people";
 import {
   prefetchCategories,
   prefetchGifts,
   prefetchLikes,
 } from "../../../_server/prefetch";
-import { loadPeople, requireViewer } from "../../../_server/viewer";
+import { requireViewer } from "../../../_server/require-viewer";
 
 export default async function PersonPage({
   params,

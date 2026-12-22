@@ -2,7 +2,7 @@ import { expect, test, vi } from "vitest";
 
 import { fail, ok } from "@/core/result";
 
-import { EXPIRED } from "./query";
+import { EXPIRED } from "./rows";
 import { createServerSupabase } from "./server";
 import { createTestClient, json, USER_ID } from "./test-client";
 import { withSession } from "./with-session";

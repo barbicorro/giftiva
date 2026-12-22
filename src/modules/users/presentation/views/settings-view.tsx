@@ -6,8 +6,8 @@ import { useState } from "react";
 import { personPath } from "@/core/routes";
 import { submitForm } from "@/shared/hooks/use-action-mutation";
 import { themeOf, themeStyle } from "@/shared/theme/theme";
-import { Button } from "@/shared/ui/button";
-import { FormError } from "@/shared/ui/form-error";
+import { Button } from "@/shared/ui/actions/button";
+import { FormError } from "@/shared/ui/forms/form-error";
 
 import {
   ColorSection,

@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 
-import { type PresetIcon, searchIcons } from "@/shared/icons/preset-icons";
+import {
+  type PresetIcon,
+  searchIcons,
+} from "@/shared/icon-library/preset-icons";
 
 import { SearchInput } from "./search-input";
 

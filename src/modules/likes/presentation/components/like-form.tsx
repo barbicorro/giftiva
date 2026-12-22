@@ -1,8 +1,8 @@
 "use client";
 
-import { Field, Input } from "@/shared/ui/field";
-import { IconPicker } from "@/shared/ui/icon-picker";
-import { Sheet } from "@/shared/ui/sheet";
+import { Field, Input } from "@/shared/ui/forms/field";
+import { IconPicker } from "@/shared/ui/forms/icon-picker";
+import { Sheet } from "@/shared/ui/overlays/sheet";
 
 import { LIKE_MAX_LENGTH } from "../../application/schemas/like.schema";
 import type { Like } from "../../domain/like.entity";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { InfoBlock } from "@/shared/ui/info-block";
+import { InfoBlock } from "@/shared/ui/layout/info-block";
 
 import type { Like } from "../../domain/like.entity";
 import { LikeChips } from "../components/like-chips";

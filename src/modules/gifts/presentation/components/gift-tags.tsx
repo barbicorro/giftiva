@@ -1,6 +1,6 @@
 import { CategoryTag } from "@/modules/categories";
 import { PersonAvatar } from "@/modules/users";
-import { Tag } from "@/shared/ui/tag";
+import { Tag } from "@/shared/ui/display/tag";
 
 import type { GiftNote } from "../describe-gift";
 

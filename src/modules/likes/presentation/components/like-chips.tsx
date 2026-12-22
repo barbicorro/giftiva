@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 
-import { Chip, ChipButton } from "@/shared/ui/chip";
-import { EntityIcon } from "@/shared/ui/entity-icon";
+import { Chip, ChipButton } from "@/shared/ui/display/chip";
+import { EntityIcon } from "@/shared/ui/display/entity-icon";
 
 import type { Like } from "../../domain/like.entity";
 

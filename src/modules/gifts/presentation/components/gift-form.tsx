@@ -1,6 +1,6 @@
 "use client";
 
-import { Sheet } from "@/shared/ui/sheet";
+import { Sheet } from "@/shared/ui/overlays/sheet";
 
 import type { Gift } from "../../domain/gift.entity";
 import { useDeleteGift } from "../hooks/use-delete-gift";

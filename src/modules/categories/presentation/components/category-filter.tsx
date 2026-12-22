@@ -1,6 +1,6 @@
 "use client";
 
-import { MultiSelect } from "@/shared/ui/multi-select";
+import { MultiSelect } from "@/shared/ui/forms/multi-select";
 
 import { useCategories } from "../hooks/use-categories";
 import { toOption } from "./to-option";

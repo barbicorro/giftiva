@@ -1,6 +1,6 @@
 import { ROUTES } from "@/core/routes";
-import { ButtonLink } from "@/shared/ui/button-link";
-import { StatusScreen } from "@/shared/ui/status-screen";
+import { ButtonLink } from "@/shared/ui/actions/button-link";
+import { StatusScreen } from "@/shared/ui/layout/status-screen";
 
 export default function NotFoundPage() {
   return (

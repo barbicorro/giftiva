@@ -3,10 +3,10 @@
 import { Check, Copy } from "lucide-react";
 
 import { useCopy } from "@/shared/hooks/use-copy";
-import { Button } from "@/shared/ui/button";
-import { Dialog } from "@/shared/ui/dialog";
-import { Input } from "@/shared/ui/field";
-import { FormError } from "@/shared/ui/form-error";
+import { Button } from "@/shared/ui/actions/button";
+import { Input } from "@/shared/ui/forms/field";
+import { FormError } from "@/shared/ui/forms/form-error";
+import { Dialog } from "@/shared/ui/overlays/dialog";
 
 type InviteDialogProps = {
   link: string | null;

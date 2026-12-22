@@ -3,7 +3,7 @@
 import { UserPlus } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/ui/actions/button";
 
 import { useCreateInvitation } from "../hooks/use-create-invitation";
 import { InviteDialog } from "./invite-dialog";

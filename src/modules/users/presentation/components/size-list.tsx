@@ -1,6 +1,6 @@
 import { sizesPath } from "@/core/routes";
-import { ButtonLink } from "@/shared/ui/button-link";
-import { InfoBlock } from "@/shared/ui/info-block";
+import { ButtonLink } from "@/shared/ui/actions/button-link";
+import { InfoBlock } from "@/shared/ui/layout/info-block";
 
 import { type Sizes, SIZES } from "../../domain/sizes";
 

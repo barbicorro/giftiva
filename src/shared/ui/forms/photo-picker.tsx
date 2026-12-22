@@ -5,12 +5,12 @@ import { useState } from "react";
 
 import { imageUrl } from "@/core/images/image";
 import { useImagePick } from "@/shared/hooks/use-image-pick";
-import { resizeAvatar, resizePhoto } from "@/shared/images/resize-image";
 import { cx } from "@/shared/styles/cx";
+import { Button } from "@/shared/ui/actions/button";
 
-import { Button } from "./button";
 import { FormError } from "./form-error";
 import { ImageInput } from "./image-input";
+import { resizeAvatar, resizePhoto } from "./resize-image";
 
 const SHAPES = {
   circle: { frame: "size-32 rounded-full", resize: resizeAvatar },

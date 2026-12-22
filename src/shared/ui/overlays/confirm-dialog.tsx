@@ -1,8 +1,9 @@
 "use client";
 
-import { Button } from "./button";
+import { Button } from "@/shared/ui/actions/button";
+import { FormError } from "@/shared/ui/forms/form-error";
+
 import { Dialog } from "./dialog";
-import { FormError } from "./form-error";
 
 type ConfirmDialogProps = {
   title: string;

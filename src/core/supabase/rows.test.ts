@@ -1,14 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import {
-  EXPIRED,
-  FAILED,
-  getUserId,
-  MISSING,
-  readRows,
-  writeRow,
-} from "./query";
+import { getUserId } from "./get-user-id";
+import { EXPIRED, FAILED, MISSING, readRows, writeRow } from "./rows";
 import { createTestClient, json, USER_ID } from "./test-client";
 
 const add = (db: SupabaseClient) =>

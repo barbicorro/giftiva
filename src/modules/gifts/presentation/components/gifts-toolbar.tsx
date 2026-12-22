@@ -1,8 +1,8 @@
 import { Plus } from "lucide-react";
 
 import { CategoryFilter } from "@/modules/categories";
-import { Button } from "@/shared/ui/button";
-import { SearchInput } from "@/shared/ui/search-input";
+import { Button } from "@/shared/ui/actions/button";
+import { SearchInput } from "@/shared/ui/forms/search-input";
 
 import type { GiftFilter } from "../hooks/use-gift-filter";
 

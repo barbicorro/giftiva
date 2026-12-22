@@ -1,4 +1,4 @@
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/layout/empty-state";
 
 import { EmptyBox } from "./empty-box";
 

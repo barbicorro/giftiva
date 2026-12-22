@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { fail, ok } from "@/core/result";
-import { readRows } from "@/core/supabase/query";
+import { readRows } from "@/core/supabase/rows";
 
 import type { InvitationsRepository } from "../domain/invitations-repository.interface";
 

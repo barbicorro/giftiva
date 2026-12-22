@@ -1,13 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-import { updateSession } from "@/app/_server/session";
+import { refreshSession } from "@/app/_server/refresh-session";
 import { ROUTES } from "@/core/routes";
 
 const UNAUTHORIZED = 401;
 const CACHE_HEADERS = ["cache-control", "expires", "pragma"];
 
 export default async function proxy(request: NextRequest) {
-  const { response, signedIn } = await updateSession(request);
+  const { response, signedIn } = await refreshSession(request);
   const { pathname } = request.nextUrl;
   // Se abre sin sesión, y la página resuelve qué mostrar.
   if (pathname.startsWith(`${ROUTES.invitation}/`)) return response;

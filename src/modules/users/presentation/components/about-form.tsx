@@ -1,7 +1,7 @@
 "use client";
 
-import { CountedTextarea } from "@/shared/ui/field";
-import { Sheet } from "@/shared/ui/sheet";
+import { CountedTextarea } from "@/shared/ui/forms/field";
+import { Sheet } from "@/shared/ui/overlays/sheet";
 
 import { ABOUT_MAX_LENGTH } from "../../application/schemas/about.schema";
 import { useSaveAbout } from "../hooks/use-save-about";

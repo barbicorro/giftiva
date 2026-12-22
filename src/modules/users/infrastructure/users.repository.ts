@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { readRows, writeRow } from "@/core/supabase/query";
+import { readRows, writeRow } from "@/core/supabase/rows";
 
 import type { UsersRepository } from "../domain/users-repository.interface";
 import { toUser, toUserRow, USER_COLUMNS, type UserRow } from "./users.model";

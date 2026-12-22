@@ -1,11 +1,11 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
 import { FeedView } from "@/modules/feed";
-import { getQueryClient } from "@/shared/query/query-client";
+import { getQueryClient } from "@/shared/tanstack-query/query-client";
 
 import { FriendsPanel } from "../_home/friends-panel";
 import { prefetchCategories, prefetchFeed } from "../_server/prefetch";
-import { requireViewer } from "../_server/viewer";
+import { requireViewer } from "../_server/require-viewer";
 
 export default async function HomePage() {
   const { db, viewerId } = await requireViewer();

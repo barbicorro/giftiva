@@ -2,6 +2,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { fail, ok, type Result } from "@/core/result";
 
+import { getUserId } from "./get-user-id";
+
 export const EXPIRED = "Tu sesión venció. Volvé a entrar.";
 export const MISSING = "Ese elemento ya no existe o no es tuyo.";
 export const FAILED = "No se pudo guardar. Probá de nuevo.";
@@ -13,11 +15,6 @@ type Answer<T> = {
   error: { message: string } | null;
   status: number;
 };
-
-export async function getUserId(db: SupabaseClient): Promise<string | null> {
-  const { data } = await db.auth.getClaims();
-  return data?.claims.sub ?? null;
-}
 
 export async function readRows<T>(query: PromiseLike<Answer<T>>): Promise<T[]> {
   const { data, error } = await query;

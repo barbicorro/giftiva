@@ -1,7 +1,7 @@
 "use client";
 
 import type { ThemedUser } from "@/modules/users";
-import { SectionHeading } from "@/shared/ui/section-heading";
+import { SectionHeading } from "@/shared/ui/layout/section-heading";
 
 import { GiftForm } from "../components/gift-form";
 import { GiftList } from "../components/gift-list";

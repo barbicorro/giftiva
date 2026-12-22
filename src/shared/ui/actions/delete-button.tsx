@@ -3,8 +3,9 @@
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 
+import { ConfirmDialog } from "@/shared/ui/overlays/confirm-dialog";
+
 import { Button } from "./button";
-import { ConfirmDialog } from "./confirm-dialog";
 
 export type DeleteButtonProps = {
   /** Lo que se borra, por su nombre. */

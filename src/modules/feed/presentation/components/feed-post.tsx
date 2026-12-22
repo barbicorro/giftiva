@@ -1,6 +1,6 @@
 import type { ThemedUser } from "@/modules/users";
-import { Chip } from "@/shared/ui/chip";
-import { EntityIcon } from "@/shared/ui/entity-icon";
+import { Chip } from "@/shared/ui/display/chip";
+import { EntityIcon } from "@/shared/ui/display/entity-icon";
 
 import { describePost } from "../describe-post";
 import type { LikesPost, Post } from "../group-activity";

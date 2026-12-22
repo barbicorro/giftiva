@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 import { THEMES, themeStyle } from "@/shared/theme/theme";
-import { Bow } from "@/shared/ui/bow";
-import { WrappingPaper } from "@/shared/ui/wrapping-paper";
+import { Bow } from "@/shared/ui/artwork/bow";
+import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
 
 const theme = THEMES[0];
 

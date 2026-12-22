@@ -3,7 +3,7 @@ import Link from "next/link";
 import { giftPath } from "@/core/routes";
 import { CategoryTag } from "@/modules/categories";
 import { GiftBox, GiftSummary } from "@/modules/gifts";
-import { Photo } from "@/shared/ui/photo";
+import { Photo } from "@/shared/ui/display/photo";
 
 import type { GiftActivity } from "../../domain/activity.entity";
 

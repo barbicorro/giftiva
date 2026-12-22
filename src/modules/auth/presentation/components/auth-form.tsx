@@ -7,9 +7,9 @@ import {
   useState,
 } from "react";
 
-import { Button } from "@/shared/ui/button";
-import { Field, Input } from "@/shared/ui/field";
-import { FormError } from "@/shared/ui/form-error";
+import { Button } from "@/shared/ui/actions/button";
+import { Field, Input } from "@/shared/ui/forms/field";
+import { FormError } from "@/shared/ui/forms/form-error";
 
 type AuthFormProps = {
   /** Devuelve el error, o entra y cambia de página. */

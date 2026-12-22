@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { fetchJson } from "@/shared/query/fetch-json";
-import { queryKeys } from "@/shared/query/query-keys";
+import { fetchJson } from "@/shared/tanstack-query/fetch-json";
+import { queryKeys } from "@/shared/tanstack-query/query-keys";
 
 import type { Category } from "../../domain/category.entity";
 

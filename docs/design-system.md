@@ -19,7 +19,16 @@ Use the tokens from `src/shared/styles/tokens.css` instead of hex colors.
 
 ## Components
 
-They are in `src/shared/ui/`.
+They are in `src/shared/ui/`, grouped by use.
+
+| Folder | What it has |
+| --- | --- |
+| `actions/` | Buttons and links that look like buttons |
+| `forms/` | Fields, selects, pickers and the form error |
+| `overlays/` | What opens over the page |
+| `layout/` | Titles, sections and full-page notices |
+| `display/` | Photos, icons, chips and tags |
+| `artwork/` | Wrapping paper drawings |
 
 | Component | Use |
 | --- | --- |

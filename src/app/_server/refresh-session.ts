@@ -6,7 +6,7 @@ import { sessionCookieOptions } from "@/core/supabase/cookie-options";
 import { withClockSkewRetry } from "@/core/supabase/retry-fetch";
 
 /** Renueva la sesión y dice si hay alguien adentro. */
-export async function updateSession(
+export async function refreshSession(
   request: NextRequest,
 ): Promise<{ response: NextResponse; signedIn: boolean }> {
   const { url, key } = supabaseEnv();

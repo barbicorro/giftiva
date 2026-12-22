@@ -2,9 +2,9 @@
 
 import { usePeople } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
-import { Button } from "@/shared/ui/button";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { PageTitle } from "@/shared/ui/page-title";
+import { Button } from "@/shared/ui/actions/button";
+import { EmptyState } from "@/shared/ui/layout/empty-state";
+import { PageTitle } from "@/shared/ui/layout/page-title";
 
 import { FeedPost } from "../components/feed-post";
 import { useFeed } from "../hooks/use-feed";

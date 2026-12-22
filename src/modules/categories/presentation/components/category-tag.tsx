@@ -1,7 +1,7 @@
 "use client";
 
-import { EntityIcon } from "@/shared/ui/entity-icon";
-import { Tag } from "@/shared/ui/tag";
+import { EntityIcon } from "@/shared/ui/display/entity-icon";
+import { Tag } from "@/shared/ui/display/tag";
 
 import { useCategories } from "../hooks/use-categories";
 

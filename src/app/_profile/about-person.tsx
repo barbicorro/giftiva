@@ -5,7 +5,7 @@ import { useState } from "react";
 import { LikesView } from "@/modules/likes";
 import { AboutNotes, SizeList, type ThemedUser } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
-import { ToggleChevron } from "@/shared/ui/toggle-chevron";
+import { ToggleChevron } from "@/shared/ui/display/toggle-chevron";
 
 type AboutPersonProps = { person: ThemedUser; isMine: boolean };
 

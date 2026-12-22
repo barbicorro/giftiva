@@ -4,7 +4,6 @@ import { cache } from "react";
 import { ROUTES } from "@/core/routes";
 import { createServerSupabase } from "@/core/supabase/server";
 import { createAuthModule } from "@/modules/auth/auth.module";
-import { createUsersModule } from "@/modules/users/users.module";
 
 /** Quien tiene la sesión. `cache` evita repetirlo entre el layout y la página. */
 export const requireViewer = cache(async () => {
@@ -12,9 +11,4 @@ export const requireViewer = cache(async () => {
   const viewerId = await createAuthModule(db).getCurrentUserId();
   if (!viewerId) redirect(ROUTES.login);
   return { db, viewerId };
-});
-
-export const loadPeople = cache(async () => {
-  const { db } = await requireViewer();
-  return createUsersModule(db).listUsers();
 });

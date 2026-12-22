@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { Avatar } from "@/shared/ui/avatar";
+import { Avatar } from "@/shared/ui/display/avatar";
 
 import type { ThemedUser } from "../themed-user";
 

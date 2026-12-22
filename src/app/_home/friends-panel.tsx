@@ -2,7 +2,7 @@
 
 import { InviteButton } from "@/modules/invitations";
 import { PersonTile, usePeople } from "@/modules/users";
-import { SectionHeading } from "@/shared/ui/section-heading";
+import { SectionHeading } from "@/shared/ui/layout/section-heading";
 
 /** En el celular es una fila que se desliza; en la computadora, una columna. */
 export function FriendsPanel({ viewerId }: { viewerId: string }) {

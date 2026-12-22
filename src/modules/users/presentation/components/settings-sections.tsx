@@ -1,7 +1,7 @@
 import { SIZES_ANCHOR } from "@/core/routes";
-import { Field, Input } from "@/shared/ui/field";
-import { PhotoPicker } from "@/shared/ui/photo-picker";
-import { SettingsRow } from "@/shared/ui/settings-row";
+import { Field, Input } from "@/shared/ui/forms/field";
+import { PhotoPicker } from "@/shared/ui/forms/photo-picker";
+import { SettingsRow } from "@/shared/ui/layout/settings-row";
 
 import { PERSON_NAME_MAX_LENGTH } from "../../application/schemas/person-name.schema";
 import { SIZE_MAX_LENGTH } from "../../application/schemas/settings.schema";

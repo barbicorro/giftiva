@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/shared/ui/button";
-import { StatusScreen } from "@/shared/ui/status-screen";
+import { Button } from "@/shared/ui/actions/button";
+import { StatusScreen } from "@/shared/ui/layout/status-screen";
 
 export default function ErrorPage() {
   return (

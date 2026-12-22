@@ -1,5 +1,5 @@
 import { ROUTES } from "@/core/routes";
-import { ButtonLink } from "@/shared/ui/button-link";
+import { ButtonLink } from "@/shared/ui/actions/button-link";
 
 import { AuthCard } from "../components/auth-card";
 import { SignUpForm } from "../components/sign-up-form";

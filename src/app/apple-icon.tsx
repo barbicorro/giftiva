@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { GiftIcon } from "@/shared/ui/gift-icon";
+import { GiftIcon } from "@/shared/ui/artwork/gift-icon";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";

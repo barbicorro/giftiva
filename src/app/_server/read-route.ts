@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { ok, type Result } from "@/core/result";
-import { getUserId } from "@/core/supabase/query";
+import { getUserId } from "@/core/supabase/get-user-id";
 import { createServerSupabase } from "@/core/supabase/server";
 import { parseId } from "@/core/validation";
 

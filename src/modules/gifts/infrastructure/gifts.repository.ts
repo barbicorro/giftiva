@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { readRows, writeRow } from "@/core/supabase/query";
+import { readRows, writeRow } from "@/core/supabase/rows";
 
 import type { GiftsRepository } from "../domain/gifts-repository.interface";
 import { GIFT_COLUMNS, type GiftRow, toGift, toGiftRow } from "./gifts.model";

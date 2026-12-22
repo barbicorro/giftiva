@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Photo } from "@/shared/ui/photo";
+import { Photo } from "@/shared/ui/display/photo";
 
 import type { Gift } from "../../domain/gift.entity";
 import { GiftBox } from "./gift-box";

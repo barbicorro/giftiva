@@ -5,10 +5,12 @@ import { type ReactNode, useId } from "react";
 import type { ActionMutation } from "@/shared/hooks/use-action-mutation";
 import { submitForm } from "@/shared/hooks/use-action-mutation";
 import { useModalDialog } from "@/shared/hooks/use-modal-dialog";
-
-import { Button } from "./button";
-import { DeleteButton, type DeleteButtonProps } from "./delete-button";
-import { FormError } from "./form-error";
+import { Button } from "@/shared/ui/actions/button";
+import {
+  DeleteButton,
+  type DeleteButtonProps,
+} from "@/shared/ui/actions/delete-button";
+import { FormError } from "@/shared/ui/forms/form-error";
 
 type Removal = Pick<DeleteButtonProps, "item" | "label" | "note"> & {
   id: string;

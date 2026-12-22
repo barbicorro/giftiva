@@ -1,6 +1,6 @@
 import { Pencil } from "lucide-react";
 
-import { IconButton } from "@/shared/ui/icon-button";
+import { IconButton } from "@/shared/ui/actions/icon-button";
 
 import type { Gift } from "../../domain/gift.entity";
 import type { GiftNote } from "../describe-gift";

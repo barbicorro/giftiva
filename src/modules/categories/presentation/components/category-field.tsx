@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "@/shared/ui/select";
+import { Select } from "@/shared/ui/forms/select";
 
 import { useCategories } from "../hooks/use-categories";
 import { toOption } from "./to-option";

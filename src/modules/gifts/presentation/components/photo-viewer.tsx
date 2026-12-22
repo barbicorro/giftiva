@@ -4,8 +4,8 @@ import { X } from "lucide-react";
 import type { MouseEvent } from "react";
 
 import { useModalDialog } from "@/shared/hooks/use-modal-dialog";
-import { IconButton } from "@/shared/ui/icon-button";
-import { Photo } from "@/shared/ui/photo";
+import { IconButton } from "@/shared/ui/actions/icon-button";
+import { Photo } from "@/shared/ui/display/photo";
 
 type PhotoViewerProps = { path: string; name: string; onClose: () => void };
 

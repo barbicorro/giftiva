@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { PageTitle } from "@/shared/ui/page-title";
+import { PageTitle } from "@/shared/ui/layout/page-title";
 
 import { PersonTile } from "../components/person-tile";
 import { usePeople } from "../hooks/use-people";

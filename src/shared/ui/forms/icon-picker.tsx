@@ -5,13 +5,13 @@ import { useState } from "react";
 
 import type { Icon } from "@/core/icon";
 import { useImagePick } from "@/shared/hooks/use-image-pick";
-import { resizeIcon } from "@/shared/images/resize-image";
+import { Button } from "@/shared/ui/actions/button";
+import { EntityIcon } from "@/shared/ui/display/entity-icon";
 
-import { Button } from "./button";
-import { EntityIcon } from "./entity-icon";
 import { FormError } from "./form-error";
 import { IconSearch } from "./icon-search";
 import { ImageInput } from "./image-input";
+import { resizeIcon } from "./resize-image";
 
 /** `undefined` es que todavía no se tocó y `null` es sin ícono. */
 type Choice = Extract<Icon, { kind: "preset" }> | null | undefined;

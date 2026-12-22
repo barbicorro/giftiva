@@ -12,7 +12,7 @@ import {
   usePerson,
 } from "@/modules/users";
 import { themeStyle } from "@/shared/theme/theme";
-import { ButtonLink } from "@/shared/ui/button-link";
+import { ButtonLink } from "@/shared/ui/actions/button-link";
 
 import { AboutPerson } from "./about-person";
 

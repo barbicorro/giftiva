@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { newGiftPath, ROUTES } from "@/core/routes";
 import type { ThemedUser } from "@/modules/users";
-import { ButtonLink } from "@/shared/ui/button-link";
+import { ButtonLink } from "@/shared/ui/actions/button-link";
 
 import { AccountMenu } from "./account-menu";
 import type { NavItem } from "./nav-items";

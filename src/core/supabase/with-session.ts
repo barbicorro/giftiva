@@ -2,7 +2,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { fail, type Result } from "@/core/result";
 
-import { EXPIRED, getUserId } from "./query";
+import { getUserId } from "./get-user-id";
+import { EXPIRED } from "./rows";
 import { createServerSupabase } from "./server";
 
 type Session = { db: SupabaseClient; userId: string };

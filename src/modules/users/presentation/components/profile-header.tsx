@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { PageTitle } from "@/shared/ui/page-title";
-import { PaperBanner } from "@/shared/ui/paper-banner";
+import { PaperBanner } from "@/shared/ui/artwork/paper-banner";
+import { PageTitle } from "@/shared/ui/layout/page-title";
 
 import type { ThemedUser } from "../themed-user";
 import { PersonAvatar } from "./person-avatar";

@@ -1,7 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { fail, ok, type Result } from "@/core/result";
-import { EXPIRED, getUserId } from "@/core/supabase/query";
+import { getUserId } from "@/core/supabase/get-user-id";
+import { EXPIRED } from "@/core/supabase/rows";
 
 import { IMAGE_TYPES, type ImageFile } from "./image";
 import type { ImageStore } from "./image-store.interface";

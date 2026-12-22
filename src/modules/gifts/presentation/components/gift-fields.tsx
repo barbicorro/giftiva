@@ -1,6 +1,6 @@
 import { CategoryField } from "@/modules/categories";
-import { Field, Input, Textarea } from "@/shared/ui/field";
-import { PhotoPicker } from "@/shared/ui/photo-picker";
+import { Field, Input, Textarea } from "@/shared/ui/forms/field";
+import { PhotoPicker } from "@/shared/ui/forms/photo-picker";
 
 import {
   GIFT_NAME_MAX_LENGTH,

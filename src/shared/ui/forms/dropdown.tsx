@@ -3,8 +3,7 @@
 import { type ReactNode, useId } from "react";
 
 import { useDropdown } from "@/shared/hooks/use-dropdown";
-
-import { ToggleChevron } from "./toggle-chevron";
+import { ToggleChevron } from "@/shared/ui/display/toggle-chevron";
 
 type DropdownProps = {
   label: string;

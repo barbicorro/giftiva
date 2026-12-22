@@ -1,10 +1,10 @@
 import { SignOutButton } from "@/modules/auth";
 import { SettingsView } from "@/modules/users";
-import { buttonStyles } from "@/shared/ui/button";
-import { PageTitle } from "@/shared/ui/page-title";
-import { SettingsRow } from "@/shared/ui/settings-row";
+import { buttonStyles } from "@/shared/ui/actions/button";
+import { PageTitle } from "@/shared/ui/layout/page-title";
+import { SettingsRow } from "@/shared/ui/layout/settings-row";
 
-import { requireViewer } from "../../_server/viewer";
+import { requireViewer } from "../../_server/require-viewer";
 
 export default async function SettingsPage() {
   const { viewerId } = await requireViewer();

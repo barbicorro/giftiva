@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { fail, ok } from "@/core/result";
-import { getUserId } from "@/core/supabase/query";
+import { getUserId } from "@/core/supabase/get-user-id";
 
 import type { AuthGateway } from "../domain/auth-gateway.interface";
 
