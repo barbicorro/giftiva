@@ -1,0 +1,14 @@
+import { vi } from "vitest";
+
+import { ok, type Result } from "@/core/lib/result";
+
+import type { ImageStore } from "./image-store.interface";
+
+/** Un guardado de imágenes falso que anota lo que le piden. */
+export const createTestImageStore = (
+  uploaded: Result<string> = ok("nueva"),
+) => ({
+  upload: vi.fn<ImageStore["upload"]>(async () => uploaded),
+  remove: vi.fn<ImageStore["remove"]>(async () => {}),
+  download: vi.fn<ImageStore["download"]>(async () => null),
+});

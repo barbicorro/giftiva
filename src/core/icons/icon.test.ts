@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 
-import type { ImageStore } from "@/core/images/image-store.interface";
+import { createTestImageStore } from "@/core/images/test-image-store";
 import { ok, type Result } from "@/core/lib/result";
 
 import {
@@ -36,11 +36,7 @@ const findCurrent = async (): Promise<Icon> => ({
 });
 
 async function change(next: IconChange) {
-  const images = {
-    upload: vi.fn<ImageStore["upload"]>(async () => ok("nueva")),
-    remove: vi.fn<ImageStore["remove"]>(async () => {}),
-    download: vi.fn<ImageStore["download"]>(async () => null),
-  };
+  const images = createTestImageStore();
   const save = vi.fn<(icon: Icon | null | undefined) => Promise<Result<null>>>(
     async () => ok(null),
   );

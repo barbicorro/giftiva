@@ -4,6 +4,7 @@ import { Shapes } from "lucide-react";
 import { useState } from "react";
 
 import type { Icon } from "@/core/icons/icon";
+import { useImagePick } from "@/shared/hooks/use-image-pick";
 import { resizeIcon } from "@/shared/lib/resize-image";
 
 import { Button } from "./button";
@@ -11,7 +12,6 @@ import { EntityIcon } from "./entity-icon";
 import { FormError } from "./form-error";
 import { IconSearch } from "./icon-search";
 import { ImageInput } from "./image-input";
-import { useImagePick } from "@/shared/hooks/use-image-pick";
 
 /** `undefined` es que todavía no se tocó y `null` es sin ícono. */
 type Choice = Extract<Icon, { kind: "preset" }> | null | undefined;

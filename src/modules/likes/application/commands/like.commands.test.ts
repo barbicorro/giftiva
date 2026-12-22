@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
 import type { Icon } from "@/core/icons/icon";
-import type { ImageStore } from "@/core/images/image-store.interface";
+import { createTestImageStore } from "@/core/images/test-image-store";
 import { fail, ok, type Result } from "@/core/lib/result";
 
 import type { LikesRepository } from "../../domain/likes-repository.interface";
@@ -18,11 +18,7 @@ function fakes(deleted: Result<null> = ok(null)) {
     update: vi.fn<LikesRepository["update"]>(async () => ok(null)),
     delete: vi.fn<LikesRepository["delete"]>(async () => deleted),
   };
-  const images = {
-    upload: vi.fn<ImageStore["upload"]>(async () => ok("owner/user/new.png")),
-    remove: vi.fn<ImageStore["remove"]>(async () => {}),
-    download: vi.fn<ImageStore["download"]>(async () => null),
-  };
+  const images = createTestImageStore(ok("owner/user/new.png"));
   return { likes, images };
 }
 

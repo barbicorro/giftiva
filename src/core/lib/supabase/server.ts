@@ -2,8 +2,9 @@ import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
-import { sessionCookieOptions } from "./cookie-options";
 import { supabaseEnv } from "@/core/env/env";
+
+import { sessionCookieOptions } from "./cookie-options";
 import { withClockSkewRetry } from "./retry-fetch";
 
 export async function createServerSupabase(): Promise<SupabaseClient> {

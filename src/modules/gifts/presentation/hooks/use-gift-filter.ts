@@ -21,3 +21,5 @@ export function useGiftFilter(gifts: Gift[]) {
     setSelectedIds,
   };
 }
+
+export type GiftFilter = ReturnType<typeof useGiftFilter>;

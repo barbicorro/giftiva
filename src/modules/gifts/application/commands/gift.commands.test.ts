@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
 import type { ImageChange } from "@/core/images/image";
-import type { ImageStore } from "@/core/images/image-store.interface";
+import { createTestImageStore } from "@/core/images/test-image-store";
 import { fail, ok, type Result } from "@/core/lib/result";
 
 import type { GiftsRepository } from "../../domain/gifts-repository.interface";
@@ -31,11 +31,7 @@ function fakes(written: Result<null> = ok(null)) {
     update: vi.fn<GiftsRepository["update"]>(write),
     delete: vi.fn<GiftsRepository["delete"]>(write),
   };
-  const images = {
-    upload: vi.fn<ImageStore["upload"]>(async () => ok(NEW)),
-    remove: vi.fn<ImageStore["remove"]>(async () => {}),
-    download: vi.fn<ImageStore["download"]>(async () => null),
-  };
+  const images = createTestImageStore(ok(NEW));
   return { gifts, images };
 }
 

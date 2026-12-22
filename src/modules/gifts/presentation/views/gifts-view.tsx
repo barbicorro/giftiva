@@ -31,15 +31,7 @@ export function GiftsView({ owner, people, viewerId }: GiftsViewProps) {
         title="Ideas de regalo"
         count={gifts.length}
       />
-      <GiftsToolbar
-        isMine={isMine}
-        search={filter.search}
-        onSearch={filter.setSearch}
-        availableIds={filter.availableIds}
-        selectedIds={filter.selectedIds}
-        onFilter={filter.setSelectedIds}
-        onAdd={editor.create}
-      />
+      <GiftsToolbar isMine={isMine} filter={filter} onAdd={editor.create} />
       {filter.visible.length === 0 && (
         <GiftsEmptyState {...list} isFiltered={gifts.length > 0} />
       )}

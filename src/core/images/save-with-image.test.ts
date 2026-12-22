@@ -3,8 +3,8 @@ import { describe, expect, test, vi } from "vitest";
 import { fail, ok, type Result } from "@/core/lib/result";
 
 import type { ImageChange } from "./image";
-import type { ImageStore } from "./image-store.interface";
 import { saveWithImage } from "./save-with-image";
+import { createTestImageStore } from "./test-image-store";
 
 const REPLACE: ImageChange = {
   kind: "replace",
@@ -16,11 +16,7 @@ async function run(
   saved: Result<null> = ok(null),
   uploaded: Result<string> = ok("nueva"),
 ) {
-  const images = {
-    upload: vi.fn<ImageStore["upload"]>(async () => uploaded),
-    remove: vi.fn<ImageStore["remove"]>(async () => {}),
-    download: vi.fn<ImageStore["download"]>(async () => null),
-  };
+  const images = createTestImageStore(uploaded);
   const findCurrent = vi.fn<() => Promise<string>>(async () => "vieja");
   const save = vi.fn<
     (path: string | null | undefined) => Promise<Result<null>>

@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import type { ImageStore } from "@/core/images/image-store.interface";
+import { createTestImageStore } from "@/core/images/test-image-store";
 import { fail, ok, type Result } from "@/core/lib/result";
 
 import type { UsersRepository } from "../../domain/users-repository.interface";
@@ -22,18 +22,13 @@ const settings: SaveSettingsInput = {
 
 function fakes(saved: Result<null>) {
   const update = vi.fn<UsersRepository["update"]>(async () => saved);
-  const remove = vi.fn<ImageStore["remove"]>(async () => {});
   const users: UsersRepository = {
     findAll: async () => [],
     findAvatarPath: async () => OLD_PATH,
     update,
   };
-  const images: ImageStore = {
-    upload: async () => ok(NEW_PATH),
-    remove,
-    download: async () => null,
-  };
-  return { deps: { users, images }, update, remove };
+  const images = createTestImageStore(ok(NEW_PATH));
+  return { deps: { users, images }, update, remove: images.remove };
 }
 
 describe("saveSettings", () => {

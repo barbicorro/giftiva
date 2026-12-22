@@ -1,7 +1,13 @@
 import { z } from "zod";
 
-import { parseWithIcon } from "@/core/icons/parse-with-icon";
-import { requiredText, textField } from "@/core/lib/forms/parse-form";
+import type { IconChange } from "@/core/icons/icon";
+import { parseIconChange } from "@/core/icons/parse-icon-change";
+import {
+  parseWith,
+  requiredText,
+  textField,
+} from "@/core/lib/forms/parse-form";
+import { ok, type Result } from "@/core/lib/result";
 
 export const LIKE_MAX_LENGTH = 60;
 
@@ -13,5 +19,11 @@ const likeSchema = z.object({
   ),
 });
 
-export const parseLike = (form: FormData) =>
-  parseWithIcon(likeSchema, { label: textField(form, "label") }, form);
+type LikeFormData = z.infer<typeof likeSchema> & { icon: IconChange };
+
+export async function parseLike(form: FormData): Promise<Result<LikeFormData>> {
+  const like = parseWith(likeSchema, { label: textField(form, "label") });
+  if (!like.ok) return like;
+  const icon = await parseIconChange(form);
+  return icon.ok ? ok({ ...like.data, icon: icon.data }) : icon;
+}
