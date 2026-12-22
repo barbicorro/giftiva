@@ -1,87 +1,39 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
 
-const A = "00000000-0000-0000-0000-00000000000a";
-const B = "00000000-0000-0000-0000-00000000000b";
-const C = "00000000-0000-0000-0000-00000000000c";
-
-// Lo mínimo de Supabase que la migración necesita. Los permisos por defecto
-// imitan los de Supabase, que le da todo a los dos roles.
-const SUPABASE_SHIM = `
-  create role anon;
-  create role authenticated;
-  create schema auth;
-  grant usage on schema auth, public to anon, authenticated;
-  alter default privileges in schema public
-    grant all on tables to anon, authenticated;
-  create table auth.users (
-    id uuid primary key,
-    email text,
-    raw_user_meta_data jsonb
-  );
-  create function auth.uid() returns uuid language sql stable as $$
-    select nullif(current_setting('test.uid', true), '')::uuid
-  $$;
-`;
+import { A, B, C, invite, migrate, queryAs, seed, startDb } from "./test-db";
 
 let db: PGlite;
 let peopleAfterMigration: unknown[];
 let oldGift: unknown;
 
-const migrate = (file: string) =>
-  db.exec(readFileSync(join(__dirname, file), "utf8"));
-
-async function as<T>(
+const as = <T>(
   role: "anon" | "authenticated",
   uid: string,
   sql: string,
-  params: unknown[] = [],
-): Promise<T[]> {
-  return db.transaction(async (tx) => {
-    await tx.query("select set_config('test.uid', $1, true)", [uid]);
-    await tx.exec(`set local role ${role}`);
-    return (await tx.query<T>(sql, params)).rows;
-  });
-}
+  params?: unknown[],
+) => queryAs<T>(db, role, uid, sql, params);
 
 const asA = <T>(sql: string, params?: unknown[]) =>
   as<T>("authenticated", A, sql, params);
 
 beforeAll(async () => {
-  db = new PGlite();
-  await db.exec(SUPABASE_SHIM);
+  db = await startDb();
   await db.query("insert into auth.users values ($1, 'c@example.com', null)", [
     C,
   ]);
-  await migrate("20261222120000_init.sql");
+  await migrate(db, "20261222120000_init.sql");
   await db.exec(
     "insert into public.gifts (owner_id, name) select id, 'Viejo' from public.people",
   );
-  await migrate("20261222170000_perfil_y_anotados.sql");
+  await migrate(db, "20261222170000_perfil_y_anotados.sql");
+  await migrate(db, "20261223120000_fotos_categorias_e_iconos.sql");
+  await migrate(db, "20261223130000_invitaciones_y_novedades.sql");
   oldGift = (await db.query("select owner_id, added_by from gifts")).rows[0];
   peopleAfterMigration = (await db.query("select name from people")).rows;
 });
 
-beforeEach(async () => {
-  await db.exec("delete from auth.users");
-  await db.query(
-    `insert into auth.users values
-      ($1, 'a@example.com', '{"name":"Ana"}'),
-      ($2, 'b@example.com', null)`,
-    [A, B],
-  );
-  await db.query(
-    "insert into public.gifts (owner_id, added_by, name) values ($1, $1, 'De A'), ($2, $2, 'De B')",
-    [A, B],
-  );
-  await db.query(
-    "insert into public.likes (owner_id, label) values ($1, 'Leer'), ($2, 'Marvel')",
-    [A, B],
-  );
-});
+beforeEach(() => seed(db));
 
 describe("personas", () => {
   test("una cuenta creada antes de la migración también tiene persona", () => {
@@ -95,10 +47,10 @@ describe("personas", () => {
     ]);
   });
 
-  test("nadie cambia nombres desde la app", async () => {
-    await expect(asA("update people set name = 'X'")).rejects.toThrow(
-      /permission denied/,
-    );
+  test("cada persona cambia solo su nombre", async () => {
+    expect(await asA("update people set name = 'X' returning id")).toEqual([
+      { id: A },
+    ]);
   });
 
   test("nadie crea ni borra personas desde la app", async () => {
@@ -134,7 +86,10 @@ describe("permisos", () => {
 
   test("edito y borro lo mío", async () => {
     expect(
-      await asA("update gifts set name = 'Z' where owner_id = $1 returning name", [A]),
+      await asA(
+        "update gifts set name = 'Z' where owner_id = $1 returning name",
+        [A],
+      ),
     ).toEqual([{ name: "Z" }]);
     expect(
       await asA("delete from gifts where owner_id = $1 returning name", [A]),
@@ -146,10 +101,9 @@ describe("permisos", () => {
 
   test("no puedo agregar a nombre de otra persona", async () => {
     await expect(
-      asA(
-        "insert into gifts (owner_id, added_by, name) values ($1, $1, 'X')",
-        [B],
-      ),
+      asA("insert into gifts (owner_id, added_by, name) values ($1, $1, 'X')", [
+        B,
+      ]),
     ).rejects.toThrow(/row-level security/);
     await expect(
       asA("insert into likes (owner_id, label) values ($1, 'X')", [B]),
@@ -158,7 +112,10 @@ describe("permisos", () => {
 
   test("no puedo editar ni borrar lo de otra persona", async () => {
     expect(
-      await asA("update gifts set name = 'X' where owner_id = $1 returning id", [B]),
+      await asA(
+        "update gifts set name = 'X' where owner_id = $1 returning id",
+        [B],
+      ),
     ).toEqual([]);
     expect(
       await asA("delete from gifts where owner_id = $1 returning id", [B]),
@@ -195,7 +152,11 @@ describe("permisos", () => {
   });
 
   test("si quien anotó borra su cuenta, el regalo queda para el dueño", async () => {
-    await db.query("insert into auth.users values ($1, null, null)", [C]);
+    await invite(db, "carla");
+    await db.query(
+      `insert into auth.users values ($1, null, '{"invitation":"carla"}')`,
+      [C],
+    );
     await db.query(
       "insert into gifts (owner_id, added_by, name) values ($1, $2, 'X')",
       [B, C],
@@ -279,7 +240,10 @@ describe("datos válidos", () => {
       asA("update people set about = $1 where id = $2", ["a".repeat(1001), A]),
     ).rejects.toThrow(/check constraint/);
     await expect(
-      asA("update people set size_ring = $1 where id = $2", ["a".repeat(21), A]),
+      asA("update people set size_ring = $1 where id = $2", [
+        "a".repeat(21),
+        A,
+      ]),
     ).rejects.toThrow(/check constraint/);
   });
 });

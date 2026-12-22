@@ -1,0 +1,49 @@
+"use server";
+
+import { parseImageChange } from "@/core/images/parse-image-change";
+import { parseId, parseOptionalId } from "@/core/lib/forms/parse-form";
+import { ok, type Result } from "@/core/lib/result";
+import { withSession } from "@/core/lib/supabase/with-session";
+
+import type { SaveGiftInput } from "../../application/commands/save-gift.command";
+import { parseGift } from "../../application/schemas/gift.schema";
+import { createGiftsModule } from "../../gifts.module";
+
+async function readSaveGift(
+  id: string | null,
+  ownerId: string,
+  form: FormData,
+): Promise<Result<SaveGiftInput>> {
+  const target = parseOptionalId(id);
+  if (!target.ok) return target;
+  const owner = parseId(ownerId);
+  if (!owner.ok) return owner;
+  const gift = parseGift(form);
+  if (!gift.ok) return gift;
+  const photo = await parseImageChange(form, "photo");
+  if (!photo.ok) return photo;
+  return ok({
+    id: target.data,
+    ownerId: owner.data,
+    gift: gift.data,
+    photo: photo.data,
+  });
+}
+
+export async function saveGiftAction(
+  id: string | null,
+  ownerId: string,
+  form: FormData,
+): Promise<Result<null>> {
+  const input = await readSaveGift(id, ownerId, form);
+  if (!input.ok) return input;
+
+  return withSession(({ db }) => createGiftsModule(db).saveGift(input.data));
+}
+
+export async function deleteGiftAction(id: string): Promise<Result<null>> {
+  const target = parseId(id);
+  if (!target.ok) return target;
+
+  return withSession(({ db }) => createGiftsModule(db).deleteGift(target.data));
+}

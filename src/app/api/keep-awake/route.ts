@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { handleSchedule } from "@vercel/schedules";
 
-import { keepAwake } from "@/lib/keep-awake";
-import { supabaseEnv } from "@/lib/supabase/env";
+import { keepAwake } from "@/core/lib/supabase/keep-awake";
+import { supabaseEnv } from "@/core/env/env";
 
 /** Visita diaria para que Supabase no pause el proyecto por falta de uso. */
 export const POST = handleSchedule(async () => {

@@ -1,0 +1,76 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y", "import", "promise", "vitest"],
+  "options": { "typeAware": true },
+  "categories": { "correctness": "error", "suspicious": "error", "perf": "warn" },
+  "ignorePatterns": [".next/**", "next-env.d.ts"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/consistent-type-imports": "error",
+    "import/no-cycle": "error",
+    "eslint/no-console": ["error", { "allow": ["error"] }],
+    "eslint/no-await-in-loop": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "react/react-in-jsx-scope": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/core/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/modules/**", "@/shared/**", "react", "react-dom"], "message": "core no depende de nadie más." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/modules/**", "@/core/lib/supabase/**", "@supabase/*"], "message": "shared no conoce el negocio ni la base." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/modules/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**"], "message": "Un módulo no conoce las rutas." },
+          { "group": ["@/modules/*/**"], "message": "Importá otro módulo solo por su index.ts." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/modules/*/presentation/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "**/*.module", "@supabase/*", "@/core/lib/supabase/**"], "message": "presentation llega a la base solo por actions y la API." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/modules/*/presentation/actions/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "@supabase/*"], "message": "Las actions usan el módulo, no sus repositorios." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/modules/*/application/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/lib/supabase/**", "next", "next/**", "react", "@tanstack/*"], "message": "application solo conoce las interfaces de domain." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/modules/*/domain/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app/**", "@/modules/*/**", "@/shared/**", "**/application/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/lib/supabase/**", "next", "next/**", "react", "@tanstack/*"], "message": "domain no depende de ninguna otra capa." }
+        ] }]
+      }
+    }
+  ]
+}

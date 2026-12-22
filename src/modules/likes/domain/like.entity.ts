@@ -1,0 +1,6 @@
+import type { Icon } from "@/core/icons/icon";
+
+export type Like = { id: string; label: string; icon: Icon | null };
+
+/** `icon` sin definir deja el que ya tenía. */
+export type LikeInput = { label: string; icon?: Icon | null };

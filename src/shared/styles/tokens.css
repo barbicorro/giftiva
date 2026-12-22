@@ -1,0 +1,27 @@
+@theme {
+  --color-ink: #2b1b52;
+  --color-ink-soft: #5a4f7c;
+  --color-line: #857ba6;
+  --color-danger: #b01030;
+  --color-danger-soft: #fdecef;
+
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-caprasimo);
+
+  --radius-control: 0.875rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.1;
+  --text-heading: 2rem;
+  --text-heading--line-height: 1.1;
+}
+
+/* `inline`: el color sale de la variable del elemento, no de :root. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-dark: var(--paper-dark);
+  --color-paper-soft: var(--paper-soft);
+  --color-ribbon: var(--ribbon);
+}

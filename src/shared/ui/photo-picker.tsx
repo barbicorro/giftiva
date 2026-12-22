@@ -1,0 +1,111 @@
+"use client";
+
+import { ImagePlus } from "lucide-react";
+import { useState } from "react";
+
+import { imageUrl } from "@/core/images/image";
+import { cx } from "@/shared/lib/cx";
+import { resizeAvatar, resizePhoto } from "@/shared/lib/resize-image";
+
+import { Button } from "./button";
+import { FormError } from "./form-error";
+import { ImageInput } from "./image-input";
+import { useImagePick } from "@/shared/hooks/use-image-pick";
+
+const SHAPES = {
+  circle: { frame: "size-32 rounded-full", resize: resizeAvatar },
+  square: { frame: "size-40 rounded-card", resize: resizePhoto },
+};
+
+type Shape = keyof typeof SHAPES;
+
+type PhotoPickerProps = {
+  name: string;
+  label: string;
+  currentPath: string | null;
+  shape: Shape;
+};
+
+export function PhotoPicker({
+  name,
+  label,
+  currentPath,
+  shape,
+}: PhotoPickerProps) {
+  const pick = useImagePick(SHAPES[shape].resize);
+  const [removed, setRemoved] = useState(false);
+  const saved = currentPath && !removed ? imageUrl(currentPath) : null;
+  const change = pick.preview ? "replace" : removed ? "remove" : "keep";
+  const src = pick.preview ?? saved;
+
+  function remove() {
+    pick.reset();
+    setRemoved(currentPath !== null);
+  }
+
+  return (
+    <fieldset className="flex min-w-0 flex-col items-start gap-2">
+      <legend className="mb-1.5 font-bold">{label}</legend>
+      <input type="hidden" name={`${name}_change`} value={change} />
+      <ImageInput name={name} label={label} pick={pick} />
+      <Preview src={src} shape={shape} onPick={pick.open} />
+      <PickerButtons
+        hasPhoto={src !== null}
+        onPick={pick.open}
+        onRemove={remove}
+      />
+      <FormError message={pick.error} />
+    </fieldset>
+  );
+}
+
+type PreviewProps = {
+  src: string | null;
+  shape: Shape;
+  onPick: () => void;
+};
+
+function Preview({ src, shape, onPick }: PreviewProps) {
+  // Repite el botón de abajo, así que queda fuera del teclado y del lector.
+  return (
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-hidden="true"
+      onClick={onPick}
+      className={cx(
+        "grid place-items-center overflow-hidden border-2 border-line bg-paper-soft text-paper",
+        !src && "border-dashed",
+        SHAPES[shape].frame,
+      )}
+    >
+      {src ? (
+        // oxlint-disable-next-line nextjs/no-img-element -- vista previa de un archivo local
+        <img src={src} alt="" className="size-full object-cover" />
+      ) : (
+        <ImagePlus className="size-8" />
+      )}
+    </button>
+  );
+}
+
+type PickerButtonsProps = {
+  hasPhoto: boolean;
+  onPick: () => void;
+  onRemove: () => void;
+};
+
+function PickerButtons({ hasPhoto, onPick, onRemove }: PickerButtonsProps) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button variant="secondary" onClick={onPick}>
+        {hasPhoto ? "Cambiar foto" : "Elegir foto"}
+      </Button>
+      {hasPhoto && (
+        <Button variant="ghost" onClick={onRemove}>
+          Quitar foto
+        </Button>
+      )}
+    </div>
+  );
+}

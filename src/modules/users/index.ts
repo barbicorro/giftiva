@@ -1,0 +1,12 @@
+export { AboutNotes } from "./presentation/components/about-notes";
+export { summaryOf } from "./presentation/list-summary";
+export { PersonAvatar } from "./presentation/components/person-avatar";
+export { PersonTile } from "./presentation/components/person-tile";
+export { ProfileHeader } from "./presentation/components/profile-header";
+export { SizeList } from "./presentation/components/size-list";
+export { usePeople } from "./presentation/hooks/use-people";
+export { usePerson } from "./presentation/hooks/use-person";
+export { usersQueryOptions } from "./presentation/hooks/users.query-options";
+export type { ThemedUser } from "./presentation/themed-user";
+export { PeopleView } from "./presentation/views/people-view";
+export { SettingsView } from "./presentation/views/settings-view";

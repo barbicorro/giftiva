@@ -1,10 +1,14 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-import { updateSession } from "@/lib/supabase/session";
+import { updateSession } from "@/core/lib/supabase/session";
+import { ROUTES } from "@/shared/lib/routes";
 
 export default async function proxy(request: NextRequest) {
   const { response, signedIn } = await updateSession(request);
-  const onLogin = request.nextUrl.pathname === "/login";
+  // Se abre sin sesión, y la página resuelve qué mostrar.
+  if (request.nextUrl.pathname.startsWith(`${ROUTES.invitation}/`))
+    return response;
+  const onLogin = request.nextUrl.pathname === ROUTES.login;
 
   // Al guardar con la sesión vencida, la acción contesta con un aviso. Mandar
   // a /login acá borraría lo que la persona escribió. Cada acción revisa la
@@ -18,8 +22,13 @@ export default async function proxy(request: NextRequest) {
 
   if (isAction || signedIn !== onLogin) return response;
 
+  // La API la lee el código del navegador, que espera un error y no una página.
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return new NextResponse(null, { status: 401 });
+  }
+
   const url = request.nextUrl.clone();
-  url.pathname = signedIn ? "/" : "/login";
+  url.pathname = signedIn ? ROUTES.home : ROUTES.login;
   url.search = "";
   const redirect = NextResponse.redirect(url);
   // Sin esto se perdería la sesión recién renovada.

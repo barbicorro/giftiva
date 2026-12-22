@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Caprasimo, Figtree } from "next/font/google";
 
-import "./globals.css";
+import { QueryProvider } from "@/shared/providers/query-provider";
+import "@/shared/styles/globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const caprasimo = Caprasimo({
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${figtree.variable} ${caprasimo.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 }
