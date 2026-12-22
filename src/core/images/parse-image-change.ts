@@ -1,5 +1,5 @@
-import { fail, ok, type Result } from "@/core/lib/result";
 import { textField } from "@/core/lib/forms/parse-form";
+import { fail, ok, type Result } from "@/core/lib/result";
 
 import {
   type ImageChange,

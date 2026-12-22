@@ -1,4 +1,4 @@
-import { ROUTES } from "@/shared/lib/routes";
+import { ROUTES } from "@/core/lib/routes";
 import { ButtonLink } from "@/shared/ui/button-link";
 import { StatusScreen } from "@/shared/ui/status-screen";
 

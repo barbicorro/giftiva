@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { personPath } from "@/shared/lib/routes";
-import { submitForm } from "@/shared/lib/submit-form";
+import { personPath } from "@/core/lib/routes";
+import { submitForm } from "@/shared/hooks/use-action-mutation";
 import { themeOf, themeStyle } from "@/shared/theme/theme";
 import { Button } from "@/shared/ui/button";
 import { FormError } from "@/shared/ui/form-error";

@@ -4,7 +4,7 @@ import { buttonStyles } from "@/shared/ui/button";
 import { PageTitle } from "@/shared/ui/page-title";
 import { SettingsRow } from "@/shared/ui/settings-row";
 
-import { requireViewer } from "../../_lib/viewer";
+import { requireViewer } from "../../_server/viewer";
 
 export default async function SettingsPage() {
   const { viewerId } = await requireViewer();

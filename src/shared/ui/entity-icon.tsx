@@ -1,6 +1,6 @@
 import type { Icon } from "@/core/icons/icon";
+import { cx } from "@/core/lib/cx";
 import { findPresetIcon } from "@/shared/icons/preset-icons";
-import { cx } from "@/shared/lib/cx";
 
 import { Photo } from "./photo";
 

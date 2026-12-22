@@ -1,5 +1,5 @@
 import { PERSON_NAME_MAX_LENGTH } from "@/core/lib/forms/person-name";
-import { SIZES_ANCHOR } from "@/shared/lib/routes";
+import { SIZES_ANCHOR } from "@/core/lib/routes";
 import { Field, Input } from "@/shared/ui/field";
 import { PhotoPicker } from "@/shared/ui/photo-picker";
 import { SettingsRow } from "@/shared/ui/settings-row";

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caprasimo, Figtree } from "next/font/google";
 
 import { QueryProvider } from "@/shared/providers/query-provider";
+
 import "@/shared/styles/globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });

@@ -2,11 +2,11 @@
 
 import { redirect } from "next/navigation";
 
+import { ROUTES } from "@/core/lib/routes";
 import { createServerSupabase } from "@/core/lib/supabase/server";
-import { ROUTES } from "@/shared/lib/routes";
 
-import { parseSignUp } from "../../application/schemas/sign-up.schema";
 import { parseSignIn } from "../../application/schemas/sign-in.schema";
+import { parseSignUp } from "../../application/schemas/sign-up.schema";
 import { createAuthModule } from "../../auth.module";
 
 export async function signInAction(

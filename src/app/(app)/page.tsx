@@ -4,8 +4,8 @@ import { FeedView } from "@/modules/feed";
 import { getQueryClient } from "@/shared/providers/query-client";
 
 import { FriendsPanel } from "../_home/friends-panel";
-import { prefetchCategories, prefetchFeed } from "../_lib/prefetch";
-import { requireViewer } from "../_lib/viewer";
+import { prefetchCategories, prefetchFeed } from "../_server/prefetch";
+import { requireViewer } from "../_server/viewer";
 
 export default async function HomePage() {
   const { db, viewerId } = await requireViewer();

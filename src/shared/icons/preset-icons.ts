@@ -1,4 +1,4 @@
-import { normalizeText } from "@/shared/lib/normalize-text";
+import { normalizeText } from "@/core/lib/normalize-text";
 
 import { LEISURE_ICONS } from "./groups/leisure";
 import { LIVING_ICONS } from "./groups/living";

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { personPath } from "@/core/lib/routes";
+import { timeAgo } from "@/core/lib/time-ago";
 import { PersonAvatar, type ThemedUser } from "@/modules/users";
-import { personPath } from "@/shared/lib/routes";
-import { timeAgo } from "@/shared/lib/time-ago";
 
 type PostHeaderProps = { actor: ThemedUser; text: string; createdAt: string };
 

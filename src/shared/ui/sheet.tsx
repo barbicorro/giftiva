@@ -3,8 +3,8 @@
 import { type ReactNode, useId } from "react";
 
 import type { ActionMutation } from "@/shared/hooks/use-action-mutation";
+import { submitForm } from "@/shared/hooks/use-action-mutation";
 import { useModalDialog } from "@/shared/hooks/use-modal-dialog";
-import { submitForm } from "@/shared/lib/submit-form";
 
 import { Button } from "./button";
 import { DeleteButton, type DeleteButtonProps } from "./delete-button";

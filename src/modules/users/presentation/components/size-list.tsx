@@ -1,4 +1,4 @@
-import { sizesPath } from "@/shared/lib/routes";
+import { sizesPath } from "@/core/lib/routes";
 import { ButtonLink } from "@/shared/ui/button-link";
 import { InfoBlock } from "@/shared/ui/info-block";
 

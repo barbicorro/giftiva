@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { NEW_GIFT_PARAM } from "@/shared/lib/routes";
+import { NEW_GIFT_PARAM } from "@/core/lib/routes";
 
 import type { Gift } from "../../domain/gift.entity";
 

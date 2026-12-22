@@ -1,7 +1,7 @@
 "use client";
 
+import { invitationPath } from "@/core/lib/routes";
 import { useActionMutation } from "@/shared/hooks/use-action-mutation";
-import { invitationPath } from "@/shared/lib/routes";
 
 import { createInvitationAction } from "../actions/invitations.actions";
 

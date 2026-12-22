@@ -2,6 +2,7 @@
 
 import { Settings } from "lucide-react";
 
+import { ROUTES } from "@/core/lib/routes";
 import { GiftsView, useGifts } from "@/modules/gifts";
 import { useLikes } from "@/modules/likes";
 import {
@@ -10,7 +11,6 @@ import {
   usePeople,
   usePerson,
 } from "@/modules/users";
-import { ROUTES } from "@/shared/lib/routes";
 import { themeStyle } from "@/shared/theme/theme";
 import { ButtonLink } from "@/shared/ui/button-link";
 

@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 
-import type { Activity } from "../../domain/activity.entity";
 import type { ActivityRepository } from "../../domain/activity-repository.interface";
+import type { Activity } from "../../domain/activity.entity";
 import { listActivity, PAGE_SIZE } from "./list-activity.query";
 
 const person = (_: unknown, index: number): Activity => ({

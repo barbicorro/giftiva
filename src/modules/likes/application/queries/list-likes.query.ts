@@ -1,5 +1,5 @@
-import type { LikesRepository } from "../../domain/likes-repository.interface";
 import type { Like } from "../../domain/like.entity";
+import type { LikesRepository } from "../../domain/likes-repository.interface";
 
 type Deps = { likes: LikesRepository };
 

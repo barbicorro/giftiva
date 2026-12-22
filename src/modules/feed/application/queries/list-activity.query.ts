@@ -1,8 +1,8 @@
+import type { ActivityRepository } from "../../domain/activity-repository.interface";
 import type {
   ActivityCursor,
   ActivityPage,
 } from "../../domain/activity.entity";
-import type { ActivityRepository } from "../../domain/activity-repository.interface";
 
 export const PAGE_SIZE = 20;
 

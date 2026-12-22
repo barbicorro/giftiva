@@ -1,5 +1,5 @@
 import { imageUrl } from "@/core/images/image";
-import { cx } from "@/shared/lib/cx";
+import { cx } from "@/core/lib/cx";
 
 type PhotoProps = {
   path: string;

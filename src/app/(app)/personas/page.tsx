@@ -1,7 +1,7 @@
 import { InviteButton } from "@/modules/invitations";
 import { PeopleView } from "@/modules/users";
 
-import { requireViewer } from "../../_lib/viewer";
+import { requireViewer } from "../../_server/viewer";
 
 export default async function PeoplePage() {
   const { viewerId } = await requireViewer();

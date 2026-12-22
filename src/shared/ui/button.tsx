@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cx } from "@/shared/lib/cx";
+import { cx } from "@/core/lib/cx";
 
 type ButtonVariant =
   | "primary"

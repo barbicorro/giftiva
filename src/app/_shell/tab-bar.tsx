@@ -1,7 +1,7 @@
 import { type LucideIcon, Plus } from "lucide-react";
 import Link from "next/link";
 
-import { newGiftPath } from "@/shared/lib/routes";
+import { newGiftPath } from "@/core/lib/routes";
 
 import type { NavItem } from "./nav-items";
 

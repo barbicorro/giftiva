@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
 
+import { ROUTES } from "@/core/lib/routes";
 import { getUserId } from "@/core/lib/supabase/query";
 import { createServerSupabase } from "@/core/lib/supabase/server";
 import { ExpiredInvitationView, SignUpView } from "@/modules/auth";
 import { createInvitationsModule } from "@/modules/invitations/invitations.module";
-import { ROUTES } from "@/shared/lib/routes";
 
 export default async function InvitationPage({
   params,

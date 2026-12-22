@@ -1,6 +1,6 @@
 import { Gift, House, type LucideIcon, Users } from "lucide-react";
 
-import { personPath, ROUTES } from "@/shared/lib/routes";
+import { personPath, ROUTES } from "@/core/lib/routes";
 
 export type NavItem = {
   href: string;

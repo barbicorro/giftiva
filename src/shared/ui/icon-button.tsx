@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 
-import { cx } from "@/shared/lib/cx";
+import { cx } from "@/core/lib/cx";
 
 type IconButtonProps = ComponentProps<"button"> & {
   label: string;

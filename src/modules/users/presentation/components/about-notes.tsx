@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { InfoBlock } from "@/shared/ui/info-block";
 import { Button } from "@/shared/ui/button";
+import { InfoBlock } from "@/shared/ui/info-block";
 
 import { AboutForm } from "./about-form";
 

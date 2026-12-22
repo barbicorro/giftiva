@@ -1,8 +1,8 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
+import { newGiftPath, ROUTES } from "@/core/lib/routes";
 import type { ThemedUser } from "@/modules/users";
-import { newGiftPath, ROUTES } from "@/shared/lib/routes";
 import { ButtonLink } from "@/shared/ui/button-link";
 
 import { AccountMenu } from "./account-menu";

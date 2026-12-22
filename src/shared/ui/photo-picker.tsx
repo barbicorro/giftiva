@@ -4,9 +4,9 @@ import { ImagePlus } from "lucide-react";
 import { useState } from "react";
 
 import { imageUrl } from "@/core/images/image";
-import { cx } from "@/shared/lib/cx";
+import { resizeAvatar, resizePhoto } from "@/core/images/resize-image";
+import { cx } from "@/core/lib/cx";
 import { useImagePick } from "@/shared/hooks/use-image-pick";
-import { resizeAvatar, resizePhoto } from "@/shared/lib/resize-image";
 
 import { Button } from "./button";
 import { FormError } from "./form-error";

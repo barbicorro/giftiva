@@ -1,4 +1,4 @@
-import { cx } from "@/shared/lib/cx";
+import { cx } from "@/core/lib/cx";
 import { wrapOf } from "@/shared/theme/wraps";
 import { Bow } from "@/shared/ui/bow";
 

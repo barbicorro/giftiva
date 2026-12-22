@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 
 import { getQueryClient } from "@/shared/providers/query-client";
 
+import { ProfileView } from "../../../_profile/profile-view";
 import {
   prefetchCategories,
   prefetchGifts,
   prefetchLikes,
-} from "../../../_lib/prefetch";
-import { loadPeople, requireViewer } from "../../../_lib/viewer";
-import { ProfileView } from "../../../_profile/profile-view";
+} from "../../../_server/prefetch";
+import { loadPeople, requireViewer } from "../../../_server/viewer";
 
 export default async function PersonPage({
   params,

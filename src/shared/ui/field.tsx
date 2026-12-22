@@ -2,7 +2,7 @@
 
 import { type ComponentProps, type ReactNode, useState } from "react";
 
-import { cx } from "@/shared/lib/cx";
+import { cx } from "@/core/lib/cx";
 
 // 16px o más: con menos, el iPhone hace zoom al tocar el campo.
 const CONTROL =
