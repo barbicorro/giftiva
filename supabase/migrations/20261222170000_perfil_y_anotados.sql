@@ -3,7 +3,7 @@
 
 begin;
 
--- El color es un nombre de la lista de src/lib/theme.ts. Sin elegir, es null y
+-- El color es un nombre de la lista de src/shared/theme/theme.ts. Sin elegir, es null y
 -- la app reparte uno distinto a cada persona.
 alter table public.people
   add column color text check (color ~ '^[a-z]{1,20}$'),

@@ -1,0 +1,17 @@
+# Una versión recién publicada espera 3 días: casi todos los paquetes
+# comprometidos se detectan y se bajan antes.
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+
+# Falla si un paquete pierde la firma o procedencia que tenía antes.
+trustPolicy: no-downgrade
+
+# Ninguna dependencia indirecta puede venir de git o de una URL suelta.
+blockExoticSubdeps: true
+
+# Ningún paquete ejecuta scripts al instalarse, salvo los que se listen acá.
+strictDepBuilds: true
+allowBuilds: {}
+
+overrides:
+  "@vercel/cli-config>zod": ^4.6.7

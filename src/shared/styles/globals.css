@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * Papel de regalo: cada persona tiene su color. Las variables --paper y
+ * compañía salen de shared/theme/theme.ts y cambian según de quién es la lista.
+ * Las de :root (frambuesa) son para las pantallas sin persona.
+ */
+@utility page-width {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@layer base {
+  :root {
+    --paper: #c2134f;
+    --paper-dark: #8c0a38;
+    --paper-soft: #fdebf1;
+    --ribbon: #ffc94d;
+    --paper-dot: #ffc94d;
+  }
+
+  html {
+    background: white;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+
+  /* Con una hoja abierta, lo de atrás no se mueve. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+  }
+}
+
+@layer components {
+  /* Hoja para cargar datos: sube desde abajo en el celular. */
+  .sheet {
+    width: 100%;
+    max-width: 36rem;
+    height: 88dvh;
+    max-height: none;
+    margin: auto auto 0;
+    border-radius: 1.75rem 1.75rem 0 0;
+    background: white;
+    color: var(--color-ink);
+    animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .dialog {
+    width: calc(100% - 2.5rem);
+    max-width: 24rem;
+    margin: auto;
+    padding: 1.5rem;
+    border-radius: var(--radius-panel);
+    background: white;
+    color: var(--color-ink);
+  }
+
+  .dialog::backdrop,
+  .sheet::backdrop {
+    background: rgb(43 27 82 / 0.6);
+  }
+
+  .dotted-ribbon {
+    flex: none;
+    height: 1.625rem;
+    background: radial-gradient(
+        circle,
+        var(--paper-dot) 0 5px,
+        transparent 5.5px
+      )
+      center / 1.625rem 1.625rem var(--paper);
+  }
+
+  @media (width >= 40rem) {
+    .sheet {
+      height: fit-content;
+      max-height: 90dvh;
+      margin: auto;
+      border-radius: 1.75rem;
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      transform: translateY(4rem);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet {
+      animation: none;
+    }
+  }
+}

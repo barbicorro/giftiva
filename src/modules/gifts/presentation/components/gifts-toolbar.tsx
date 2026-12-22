@@ -1,0 +1,39 @@
+import { Plus } from "lucide-react";
+
+import { CategoryFilter } from "@/modules/categories";
+import { Button } from "@/shared/ui/actions/button";
+import { SearchInput } from "@/shared/ui/forms/search-input";
+
+import type { GiftFilter } from "../hooks/use-gift-filter";
+
+type GiftsToolbarProps = {
+  isMine: boolean;
+  filter: GiftFilter;
+  onAdd: () => void;
+};
+
+/** En el celular el buscador ocupa toda una fila, así se lee lo que se escribe. */
+export function GiftsToolbar({ isMine, filter, onAdd }: GiftsToolbarProps) {
+  return (
+    <div className="mt-4 flex flex-wrap gap-3">
+      <div className="w-full md:w-auto md:flex-1">
+        <SearchInput
+          label="Buscar regalos"
+          value={filter.search}
+          onChange={filter.setSearch}
+        />
+      </div>
+      <div className="min-w-0 flex-1 empty:hidden md:max-w-64">
+        <CategoryFilter
+          availableIds={filter.availableIds}
+          selectedIds={filter.selectedIds}
+          onChange={filter.setSelectedIds}
+        />
+      </div>
+      <Button className="min-h-13" onClick={onAdd}>
+        <Plus aria-hidden="true" className="size-5" />
+        {isMine ? "Agregar" : "Anotar"}
+      </Button>
+    </div>
+  );
+}

@@ -12,10 +12,11 @@ const COOKIE = "sb-test-auth-token";
 
 const now = () => Math.floor(Date.now() / 1000);
 
+const encode = (value: object) =>
+  Buffer.from(JSON.stringify(value)).toString("base64url");
+
 /** Una sesión como la guarda Supabase, vencida o vigente. */
 function session(expiresAt: number) {
-  const encode = (value: object) =>
-    Buffer.from(JSON.stringify(value)).toString("base64url");
   const header = encode({ alg: "HS256", typ: "JWT" });
   return {
     access_token: `${header}.${encode({ sub: "a", exp: expiresAt })}.c2ln`,
@@ -46,7 +47,8 @@ function request(
 /** Simula la red de Supabase. `renews` dice si acepta renovar la sesión. */
 function stubAuth({ renews }: { renews: boolean }) {
   vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
-    if (!String(input).includes("/token")) return Response.json({ id: "a" });
+    if (!new Request(input).url.includes("/token"))
+      return Response.json({ id: "a" });
     return renews
       ? Response.json(session(now() + 3600))
       : Response.json(
@@ -74,6 +76,12 @@ test("sin sesión, cualquier pantalla manda a login", async () => {
 
 test("sin sesión se puede ver login", async () => {
   expect(getRedirectUrl(await proxy(request("/login")))).toBeNull();
+});
+
+test("sin sesión, la API contesta 401 y no redirige", async () => {
+  const response = await proxy(request("/api/gifts"));
+  expect(response.status).toBe(401);
+  expect(getRedirectUrl(response)).toBeNull();
 });
 
 test("con sesión se puede ver la lista", async () => {
@@ -109,10 +117,18 @@ test.each([
   ["/", true],
   ["/configuracion", true],
   ["/login", true],
+  ["/api/gifts", true],
+  ["/api/images/x", true],
   ["/api/keep-awake", false],
   ["/manifest.webmanifest", false],
   ["/icon", false],
   ["/apple-icon", false],
 ])("la revisión de sesión en %s: %s", (url, expected) => {
   expect(unstable_doesMiddlewareMatch({ config, url })).toBe(expected);
+});
+
+test("una invitación se abre sin sesión", async () => {
+  const response = await proxy(request("/invitacion/abc"));
+  expect(getRedirectUrl(response)).toBeNull();
+  expect(response.status).toBe(200);
 });

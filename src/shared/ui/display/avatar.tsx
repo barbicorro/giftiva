@@ -1,0 +1,37 @@
+import { cx } from "@/shared/styles/cx";
+
+import { Photo } from "./photo";
+
+const SIZES = {
+  xs: "size-5 text-[0.625rem]",
+  sm: "size-7 text-xs",
+  md: "size-11 text-lg",
+  tile: "size-16 text-2xl",
+  lg: "size-20 text-3xl sm:size-24",
+};
+
+type AvatarProps = {
+  name: string;
+  imagePath: string | null;
+  color: string;
+  size?: keyof typeof SIZES;
+};
+
+export function Avatar({ name, imagePath, color, size = "sm" }: AvatarProps) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cx(
+        "grid flex-none place-items-center overflow-hidden rounded-full font-bold text-white uppercase",
+        SIZES[size],
+      )}
+      style={{ background: color }}
+    >
+      {imagePath ? (
+        <Photo path={imagePath} alt="" className="size-full" />
+      ) : (
+        name.trim().charAt(0)
+      )}
+    </span>
+  );
+}

@@ -12,7 +12,14 @@ La intención (acertar con los regalos sin tener que preguntar) es una lectura d
 
 - **Personas:** una pestaña por persona. Una persona nueva aparece sola cuando se crea su cuenta.
 - **Regalos:** nombre obligatorio, link y motivo opcionales. Se pueden agregar, editar y borrar.
-- **Gustos:** textos cortos que se ven como etiquetas ("Marvel", "Leer"). Se pueden agregar y borrar.
+- **Fotos:** foto de perfil por persona y una foto opcional por regalo.
+- **Inicio:** novedades de los demás, y desde cada una se entra a la lista de esa persona.
+- **Invitaciones:** un link por persona, de un solo uso, que vence en 7 días. Sin invitación la base no crea la cuenta.
+- **Precio:** opcional, en pesos.
+- **Categorías:** son 20, fijas y las mismas para todos, cada una con su ícono. Un regalo usa una o ninguna. Desde la app no se crean, cambian ni borran.
+- **Gustos:** textos cortos que se ven como etiquetas ("Marvel", "Leer"), con ícono opcional. Se pueden agregar, editar y borrar.
+- **Íconos:** uno de la librería o una imagen propia, para los gustos.
+- **Imágenes:** quedan en un bucket privado. Acepta JPG y PNG de hasta 1 MB. Sube quien tiene sesión, a su nombre. Borra quien subió la imagen o el dueño de la lista.
 - **Párrafo:** un texto libre por persona, de hasta 1000 letras, junto a los gustos.
 - **Configuración:** color de la lista (10 opciones) y talles opcionales.
 - **Regalos anotados:** cualquiera puede anotar un regalo en la lista de otra persona. El dueño lo ve, con el nombre de quien lo anotó.
@@ -37,14 +44,16 @@ La intención (acertar con los regalos sin tener que preguntar) es una lectura d
 
 ## Enfoques
 
-- **A. App nueva con la base de Clozzy, simplificada. Elegido por Barbara.** Se reutilizan el login, la conexión a Supabase y la instalación en el celular. No se copian las capas ni las reglas de lint propias, porque esta app es mucho más chica.
+- **A. App nueva con la base de Clozzy, simplificada. Elegido por Barbara.** Se reutilizan el login, la conexión a Supabase y la instalación en el celular. No se copian las capas ni las reglas de lint propias, porque esta app es mucho más chica (reemplazado, ver la nota de abajo).
 - **B. Copiar Clozzy entera y borrar lo que sobra.** Ya está probada, pero arrastra mucha estructura innecesaria.
+
+**Nota del 2026-12-22.** El usuario pidió la estructura en capas. Reemplaza la elección anterior de "no se copian las capas". El detalle está en [architecture.md](../../architecture.md).
 
 ## Cómo se construye
 
 - Next (App Router), TypeScript, Tailwind y Supabase, igual que Clozzy.
 - Login con email y contraseña. Las cuentas se crean a mano en Supabase.
-- Tres tablas: personas, regalos y gustos. Cada regalo y cada gusto tiene un dueño.
+- Cuatro tablas: personas, regalos, gustos y categorías. Cada regalo y cada gusto tiene un dueño. Las categorías son de todos.
 - Los permisos se aplican con row level security en la base, no solo en la pantalla.
 - Los links aceptan solo `http` y `https`.
 - Una visita automática diaria consulta la base para reducir el riesgo de que Supabase pause el proyecto por falta de uso.
@@ -53,4 +62,4 @@ La intención (acertar con los regalos sin tener que preguntar) es una lectura d
 ## A criterio de quien construye
 
 - Detalles visuales, textos de error y estados vacíos
-- Organización de archivos, siempre que sea simple
+- Organización de archivos dentro de cada capa, siempre que sea simple
