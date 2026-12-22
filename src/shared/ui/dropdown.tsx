@@ -36,7 +36,7 @@ export function Dropdown({ label, value, children }: DropdownProps) {
         ref={panel}
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full z-20 scroll-mb-24 sm:scroll-mb-4 mt-1.5 max-h-80 overflow-y-auto rounded-control border-2 border-line bg-white p-1.5 shadow-xl"
+        className="absolute top-full left-0 z-20 scroll-mb-24 sm:scroll-mb-4 mt-1.5 max-h-76 w-max max-w-[calc(100vw-2.5rem)] min-w-full overflow-y-auto rounded-control border-2 border-line bg-white p-1.5 shadow-xl"
       >
         {typeof children === "function" ? children(close) : children}
       </div>

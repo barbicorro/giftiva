@@ -8,6 +8,7 @@ type GiftsToolbarProps = {
   isMine: boolean;
   search: string;
   onSearch: (text: string) => void;
+  availableIds: string[];
   selectedIds: string[];
   onFilter: (ids: string[]) => void;
   onAdd: () => void;
@@ -15,7 +16,7 @@ type GiftsToolbarProps = {
 
 /** En el celular el buscador ocupa toda una fila, así se lee lo que se escribe. */
 export function GiftsToolbar(props: GiftsToolbarProps) {
-  const { isMine, search, onSearch, selectedIds, onFilter, onAdd } = props;
+  const { isMine, search, onSearch, onFilter, onAdd } = props;
 
   return (
     <div className="mt-4 flex flex-wrap gap-3">
@@ -26,8 +27,12 @@ export function GiftsToolbar(props: GiftsToolbarProps) {
           onChange={onSearch}
         />
       </div>
-      <div className="min-w-0 flex-1 md:max-w-64">
-        <CategoryFilter selectedIds={selectedIds} onChange={onFilter} />
+      <div className="min-w-0 flex-1 empty:hidden md:max-w-64">
+        <CategoryFilter
+          availableIds={props.availableIds}
+          selectedIds={props.selectedIds}
+          onChange={onFilter}
+        />
       </div>
       <Button className="min-h-13" onClick={onAdd}>
         <Plus aria-hidden="true" className="size-5" />

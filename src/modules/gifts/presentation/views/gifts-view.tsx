@@ -35,6 +35,7 @@ export function GiftsView({ owner, people, viewerId }: GiftsViewProps) {
         isMine={isMine}
         search={filter.search}
         onSearch={filter.setSearch}
+        availableIds={filter.availableIds}
         selectedIds={filter.selectedIds}
         onFilter={filter.setSelectedIds}
         onAdd={editor.create}

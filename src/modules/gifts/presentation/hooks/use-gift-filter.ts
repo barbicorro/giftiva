@@ -2,24 +2,21 @@
 
 import { useState } from "react";
 
-import { useCategories } from "@/modules/categories";
-
 import type { Gift } from "../../domain/gift.entity";
 import { filterGifts } from "../filter-gifts";
 
 export function useGiftFilter(gifts: Gift[]) {
-  const categories = useCategories();
   const [search, setSearch] = useState("");
   const [picked, setSelectedIds] = useState<string[]>([]);
-  // Una categoría elegida se pudo haber borrado.
-  const selectedIds = picked.filter((id) =>
-    categories.some((category) => category.id === id),
-  );
+  const availableIds = gifts.flatMap(({ categoryId }) => categoryId ?? []);
+  // Al borrar el último regalo de una categoría elegida, deja de filtrar.
+  const selectedIds = picked.filter((id) => availableIds.includes(id));
 
   return {
     visible: filterGifts(gifts, { search, categoryIds: selectedIds }),
     search,
     setSearch,
+    availableIds,
     selectedIds,
     setSelectedIds,
   };
