@@ -1,4 +1,4 @@
-import { ownerRoute } from "@/core/lib/api/read-route";
+import { ownerRoute } from "@/core/api/read-route";
 import { createLikesModule } from "@/modules/likes/likes.module";
 
 export const GET = ownerRoute(({ db }, ownerId) =>

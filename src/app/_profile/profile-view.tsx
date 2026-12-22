@@ -2,7 +2,7 @@
 
 import { Settings } from "lucide-react";
 
-import { ROUTES } from "@/core/lib/routes";
+import { ROUTES } from "@/core/routes";
 import { GiftsView, useGifts } from "@/modules/gifts";
 import { useLikes } from "@/modules/likes";
 import {

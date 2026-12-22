@@ -2,8 +2,8 @@
 
 import { redirect } from "next/navigation";
 
-import { ROUTES } from "@/core/lib/routes";
-import { createServerSupabase } from "@/core/lib/supabase/server";
+import { ROUTES } from "@/core/routes";
+import { createServerSupabase } from "@/core/supabase/server";
 
 import { parseSignIn } from "../../application/schemas/sign-in.schema";
 import { parseSignUp } from "../../application/schemas/sign-up.schema";

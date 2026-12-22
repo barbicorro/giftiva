@@ -1,5 +1,5 @@
 import type { Icon } from "@/core/icons/icon";
-import type { Result } from "@/core/lib/result";
+import type { Result } from "@/core/result";
 
 import type { Like, LikeInput } from "./like.entity";
 

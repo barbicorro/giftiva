@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { readRows } from "@/core/lib/supabase/query";
+import { readRows } from "@/core/supabase/query";
 
 import type { CategoriesRepository } from "../domain/categories-repository.interface";
 import {

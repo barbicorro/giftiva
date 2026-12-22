@@ -1,7 +1,7 @@
 import { iconImagePath } from "@/core/icons/icon";
 import { deleteWithImage } from "@/core/images/delete-with-image";
 import type { ImageStore } from "@/core/images/image-store.interface";
-import type { Result } from "@/core/lib/result";
+import type { Result } from "@/core/result";
 
 import type { LikesRepository } from "../../domain/likes-repository.interface";
 

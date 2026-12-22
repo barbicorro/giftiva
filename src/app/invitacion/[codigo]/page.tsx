@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 
-import { ROUTES } from "@/core/lib/routes";
-import { getUserId } from "@/core/lib/supabase/query";
-import { createServerSupabase } from "@/core/lib/supabase/server";
+import { ROUTES } from "@/core/routes";
+import { getUserId } from "@/core/supabase/query";
+import { createServerSupabase } from "@/core/supabase/server";
 import { ExpiredInvitationView, SignUpView } from "@/modules/auth";
 import { createInvitationsModule } from "@/modules/invitations/invitations.module";
 

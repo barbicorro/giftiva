@@ -1,13 +1,9 @@
 import { z } from "zod";
 
+import { parseWith, requiredText, textField } from "@/core/forms/parse-form";
 import type { IconChange } from "@/core/icons/icon";
 import { parseIconChange } from "@/core/icons/parse-icon-change";
-import {
-  parseWith,
-  requiredText,
-  textField,
-} from "@/core/lib/forms/parse-form";
-import { ok, type Result } from "@/core/lib/result";
+import { ok, type Result } from "@/core/result";
 
 export const LIKE_MAX_LENGTH = 60;
 

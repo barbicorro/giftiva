@@ -1,4 +1,4 @@
-import { ROUTES } from "@/core/lib/routes";
+import { ROUTES } from "@/core/routes";
 import { ButtonLink } from "@/shared/ui/button-link";
 
 import { AuthCard } from "../components/auth-card";

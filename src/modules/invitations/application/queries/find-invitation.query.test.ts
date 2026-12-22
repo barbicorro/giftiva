@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 
-import { ok } from "@/core/lib/result";
+import { ok } from "@/core/result";
 
 import type { InvitationsRepository } from "../../domain/invitations-repository.interface";
 import { findInvitation } from "./find-invitation.query";

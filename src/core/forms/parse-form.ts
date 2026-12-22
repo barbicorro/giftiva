@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { fail, ok, type Result } from "@/core/lib/result";
+import { fail, ok, type Result } from "@/core/result";
 
 export function parseWith<T>(schema: z.ZodType<T>, values: unknown): Result<T> {
   const parsed = schema.safeParse(values);

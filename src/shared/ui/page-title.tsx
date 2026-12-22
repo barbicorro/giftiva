@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cx } from "@/core/lib/cx";
+import { cx } from "@/shared/styles/cx";
 
 type PageTitleProps = { id?: string; children: ReactNode };
 

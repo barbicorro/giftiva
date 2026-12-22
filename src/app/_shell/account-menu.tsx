@@ -1,7 +1,7 @@
 import { Gift, Settings } from "lucide-react";
 import Link from "next/link";
 
-import { personPath, ROUTES } from "@/core/lib/routes";
+import { personPath, ROUTES } from "@/core/routes";
 import { SignOutButton } from "@/modules/auth";
 import { PersonAvatar, type ThemedUser } from "@/modules/users";
 import { Menu, MENU_ITEM } from "@/shared/ui/menu";

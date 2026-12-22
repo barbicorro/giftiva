@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import type { Icon } from "@/core/icons/icon";
 import { createTestImageStore } from "@/core/images/test-image-store";
-import { fail, ok, type Result } from "@/core/lib/result";
+import { fail, ok, type Result } from "@/core/result";
 
 import type { LikesRepository } from "../../domain/likes-repository.interface";
 import { deleteLike } from "./delete-like.command";

@@ -1,6 +1,6 @@
+import { textField } from "@/core/forms/parse-form";
 import { parseImageFile } from "@/core/images/parse-image-change";
-import { textField } from "@/core/lib/forms/parse-form";
-import { fail, ok, type Result } from "@/core/lib/result";
+import { fail, ok, type Result } from "@/core/result";
 
 import type { IconChange } from "./icon";
 

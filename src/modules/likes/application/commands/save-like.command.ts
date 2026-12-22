@@ -1,7 +1,7 @@
 import type { IconChange } from "@/core/icons/icon";
 import { saveWithIcon } from "@/core/icons/save-with-icon";
 import type { ImageStore } from "@/core/images/image-store.interface";
-import type { Result } from "@/core/lib/result";
+import type { Result } from "@/core/result";
 
 import type { LikesRepository } from "../../domain/likes-repository.interface";
 

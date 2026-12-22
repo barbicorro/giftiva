@@ -1,6 +1,6 @@
 import { isImagePath } from "@/core/images/image";
 import { createImageStore } from "@/core/images/supabase-image-store";
-import { createServerSupabase } from "@/core/lib/supabase/server";
+import { createServerSupabase } from "@/core/supabase/server";
 
 const HEADERS = {
   // El lugar de cada imagen es único y su contenido nunca cambia.

@@ -1,7 +1,7 @@
 "use client";
 
-import { cx } from "@/core/lib/cx";
 import { usePeople } from "@/modules/users";
+import { cx } from "@/shared/styles/cx";
 import { Button } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { PageTitle } from "@/shared/ui/page-title";

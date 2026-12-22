@@ -1,8 +1,8 @@
 "use server";
 
 import { parseImageChange } from "@/core/images/parse-image-change";
-import type { Result } from "@/core/lib/result";
-import { withSession } from "@/core/lib/supabase/with-session";
+import type { Result } from "@/core/result";
+import { withSession } from "@/core/supabase/with-session";
 
 import { parseAbout } from "../../application/schemas/about.schema";
 import { parseSettings } from "../../application/schemas/settings.schema";

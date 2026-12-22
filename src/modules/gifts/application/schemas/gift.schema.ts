@@ -5,8 +5,8 @@ import {
   parseWith,
   requiredText,
   textField,
-} from "@/core/lib/forms/parse-form";
-import type { Result } from "@/core/lib/result";
+} from "@/core/forms/parse-form";
+import type { Result } from "@/core/result";
 
 import type { GiftInput } from "../../domain/gift.entity";
 

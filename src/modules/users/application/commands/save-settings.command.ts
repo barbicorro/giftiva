@@ -1,7 +1,7 @@
 import type { ImageChange } from "@/core/images/image";
 import type { ImageStore } from "@/core/images/image-store.interface";
 import { saveWithImage } from "@/core/images/save-with-image";
-import type { Result } from "@/core/lib/result";
+import type { Result } from "@/core/result";
 
 import type { UsersRepository } from "../../domain/users-repository.interface";
 import type { SettingsInput } from "../schemas/settings.schema";

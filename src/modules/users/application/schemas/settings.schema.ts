@@ -1,15 +1,11 @@
 import { z } from "zod";
 
-import {
-  optionalText,
-  parseWith,
-  textField,
-} from "@/core/lib/forms/parse-form";
-import { personName } from "@/core/lib/forms/person-name";
-import type { Result } from "@/core/lib/result";
+import { optionalText, parseWith, textField } from "@/core/forms/parse-form";
+import type { Result } from "@/core/result";
 import { THEMES } from "@/shared/theme/theme";
 
 import type { Sizes } from "../../domain/sizes";
+import { personName } from "./person-name.schema";
 
 export const SIZE_MAX_LENGTH = 20;
 

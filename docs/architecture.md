@@ -15,10 +15,10 @@ flowchart LR
 | --- | --- | --- |
 | `src/app` | Routes, pages and the read API | Builds pages from modules |
 | `src/modules` | One module per topic | Imports another module only through its `index.ts` |
-| `src/shared` | UI, styles, theme and hooks | Knows nothing about gifts, users or the database |
-| `src/core` | Supabase, images, icons, environment and `lib` | Depends on no other layer |
+| `src/shared` | UI, styles, theme, hooks and query keys | Never imports a module or the database |
+| `src/core` | Supabase, images, icons, forms, routes, the read API and `Result` | Depends on no other layer |
 
-`src/core/lib` is the only `lib` folder. It holds plain functions without React, such as routes, form parsing and `Result`. Code that only one module uses stays in that module, and code that only runs in the pages of the server is in `src/app/_server`.
+There is no `lib` or `utils` folder because those names accept anything. Each folder is named after what it does, and code that only one module uses stays in that module.
 
 ## Inside a module
 
@@ -47,7 +47,7 @@ flowchart LR
   module --> query --> repository --> db[("Supabase + RLS")]
 ```
 
-Query keys live in `src/core/lib/api/query-keys.ts` so that one module can refresh what another one shows. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
+Query keys live in `src/shared/query/query-keys.ts` so that one module can refresh what another one shows. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
 
 ## Writes
 
@@ -84,7 +84,7 @@ Categories are fixed and the same for everyone. A migration loads them and the a
 | Write data | A `use-save-<name>.ts` or `use-delete-<name>.ts` hook built on `useActionMutation` |
 | Submit a form that saves data | `submitForm` from `src/shared/hooks/use-action-mutation.ts` |
 | Save or delete a row with an image | `saveWithImage`, `saveWithIcon` or `deleteWithImage` from `src/core` |
-| Link to a page | `src/core/lib/routes.ts` |
+| Link to a page | `src/core/routes.ts` |
 
 The login and sign-up forms use `useActionState` because they end in a redirect and have no query to refresh.
 

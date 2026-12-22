@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-import { ok, type Result } from "@/core/lib/result";
+import { ok, type Result } from "@/core/result";
 
 import type { ImageStore } from "./image-store.interface";
 

@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
-import { supabaseEnv } from "@/core/env/env";
+import { supabaseEnv } from "@/core/env";
 
 import { sessionCookieOptions } from "./cookie-options";
 import { withClockSkewRetry } from "./retry-fetch";

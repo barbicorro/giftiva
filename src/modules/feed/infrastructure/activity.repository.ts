@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { readRows } from "@/core/lib/supabase/query";
+import { readRows } from "@/core/supabase/query";
 
 import type { ActivityRepository } from "../domain/activity-repository.interface";
 import type { ActivityCursor } from "../domain/activity.entity";

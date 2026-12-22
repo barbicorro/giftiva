@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { personPath } from "@/core/lib/routes";
+import { personPath } from "@/core/routes";
 
 import type { ThemedUser } from "../themed-user";
 import { PersonAvatar } from "./person-avatar";

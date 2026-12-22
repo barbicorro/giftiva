@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { createTestImageStore } from "@/core/images/test-image-store";
-import { fail, ok, type Result } from "@/core/lib/result";
+import { fail, ok, type Result } from "@/core/result";
 
 import type { UsersRepository } from "../../domain/users-repository.interface";
 import { saveSettings, type SaveSettingsInput } from "./save-settings.command";

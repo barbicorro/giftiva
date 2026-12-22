@@ -1,15 +1,15 @@
 import { beforeEach, expect, test, vi } from "vitest";
 
-import { getUserId } from "@/core/lib/supabase/query";
-import { createServerSupabase } from "@/core/lib/supabase/server";
+import { getUserId } from "@/core/supabase/query";
+import { createServerSupabase } from "@/core/supabase/server";
 
 import { ownerRoute } from "./read-route";
 
-vi.mock("@/core/lib/supabase/server", () => ({
+vi.mock("@/core/supabase/server", () => ({
   createServerSupabase: vi.fn<() => Promise<object>>(async () => ({})),
 }));
 
-vi.mock("@/core/lib/supabase/query", () => ({
+vi.mock("@/core/supabase/query", () => ({
   getUserId: vi.fn<() => Promise<string | null>>(async () => "viewer"),
 }));
 

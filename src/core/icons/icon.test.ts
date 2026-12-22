@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 
 import { createTestImageStore } from "@/core/images/test-image-store";
-import { ok, type Result } from "@/core/lib/result";
+import { ok, type Result } from "@/core/result";
 
 import {
   deserializeIcon,

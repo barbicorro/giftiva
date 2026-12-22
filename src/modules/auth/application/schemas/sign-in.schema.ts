@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { parseWith, textField } from "@/core/lib/forms/parse-form";
-import type { Result } from "@/core/lib/result";
+import { parseWith, textField } from "@/core/forms/parse-form";
+import type { Result } from "@/core/result";
 
 import type { Credentials } from "../../domain/auth-gateway.interface";
 

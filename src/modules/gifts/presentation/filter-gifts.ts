@@ -1,4 +1,4 @@
-import { normalizeText } from "@/core/lib/normalize-text";
+import { normalizeText } from "@/shared/search/normalize-text";
 
 import type { Gift } from "../domain/gift.entity";
 

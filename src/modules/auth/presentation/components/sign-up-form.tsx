@@ -1,4 +1,4 @@
-import { PERSON_NAME_MAX_LENGTH } from "@/core/lib/forms/person-name";
+import { PERSON_NAME_MAX_LENGTH } from "@/modules/users";
 
 import { PASSWORD_MIN_LENGTH } from "../../application/schemas/sign-up.schema";
 import { signUpAction } from "../actions/auth.actions";

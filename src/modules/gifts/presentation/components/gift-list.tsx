@@ -1,4 +1,4 @@
-import { giftAnchor } from "@/core/lib/routes";
+import { giftAnchor } from "@/core/routes";
 import type { ThemedUser } from "@/modules/users";
 
 import type { Gift } from "../../domain/gift.entity";

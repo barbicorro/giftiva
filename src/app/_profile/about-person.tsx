@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { cx } from "@/core/lib/cx";
 import { LikesView } from "@/modules/likes";
 import { AboutNotes, SizeList, type ThemedUser } from "@/modules/users";
+import { cx } from "@/shared/styles/cx";
 import { ToggleChevron } from "@/shared/ui/toggle-chevron";
 
 type AboutPersonProps = { person: ThemedUser; isMine: boolean };

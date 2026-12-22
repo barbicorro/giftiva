@@ -1,3 +1,7 @@
+export {
+  PERSON_NAME_MAX_LENGTH,
+  personName,
+} from "./application/schemas/person-name.schema";
 export { AboutNotes } from "./presentation/components/about-notes";
 export { summaryOf } from "./presentation/list-summary";
 export { PersonAvatar } from "./presentation/components/person-avatar";

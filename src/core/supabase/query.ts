@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { fail, ok, type Result } from "@/core/lib/result";
+import { fail, ok, type Result } from "@/core/result";
 
 export const EXPIRED = "Tu sesión venció. Volvé a entrar.";
 export const MISSING = "Ese elemento ya no existe o no es tuyo.";

@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
 import { FeedView } from "@/modules/feed";
-import { getQueryClient } from "@/shared/providers/query-client";
+import { getQueryClient } from "@/shared/query/query-client";
 
 import { FriendsPanel } from "../_home/friends-panel";
 import { prefetchCategories, prefetchFeed } from "../_server/prefetch";

@@ -1,7 +1,7 @@
 "use client";
 
-import { queryKeys } from "@/core/lib/api/query-keys";
 import { useActionMutation } from "@/shared/hooks/use-action-mutation";
+import { queryKeys } from "@/shared/query/query-keys";
 
 import { deleteLikeAction } from "../actions/likes.actions";
 

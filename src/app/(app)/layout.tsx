@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
 import { usersQueryOptions } from "@/modules/users";
-import { getQueryClient } from "@/shared/providers/query-client";
+import { getQueryClient } from "@/shared/query/query-client";
 
 import { loadPeople, requireViewer } from "../_server/viewer";
 import { AppShell } from "../_shell/app-shell";

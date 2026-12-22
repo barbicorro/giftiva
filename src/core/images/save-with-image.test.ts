@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { fail, ok, type Result } from "@/core/lib/result";
+import { fail, ok, type Result } from "@/core/result";
 
 import type { ImageChange } from "./image";
 import { saveWithImage } from "./save-with-image";

@@ -1,4 +1,4 @@
-import type { Result } from "@/core/lib/result";
+import type { Result } from "@/core/result";
 
 export type Credentials = { email: string; password: string };
 

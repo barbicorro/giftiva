@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 
-import { cx } from "@/core/lib/cx";
+import { cx } from "@/shared/styles/cx";
 
 /** La flecha de lo que se abre y se cierra. */
 export function ToggleChevron({ open }: { open: boolean }) {

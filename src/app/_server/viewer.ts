@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
-import { ROUTES } from "@/core/lib/routes";
-import { createServerSupabase } from "@/core/lib/supabase/server";
+import { ROUTES } from "@/core/routes";
+import { createServerSupabase } from "@/core/supabase/server";
 import { createAuthModule } from "@/modules/auth/auth.module";
 import { createUsersModule } from "@/modules/users/users.module";
 

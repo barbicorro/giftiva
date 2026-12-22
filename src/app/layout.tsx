@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caprasimo, Figtree } from "next/font/google";
 
-import { QueryProvider } from "@/shared/providers/query-provider";
+import { QueryProvider } from "@/shared/query/query-provider";
 
 import "@/shared/styles/globals.css";
 

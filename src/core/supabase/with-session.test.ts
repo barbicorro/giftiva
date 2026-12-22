@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 
-import { fail, ok } from "@/core/lib/result";
+import { fail, ok } from "@/core/result";
 
 import { EXPIRED } from "./query";
 import { createServerSupabase } from "./server";

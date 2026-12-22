@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cx } from "@/core/lib/cx";
+import { cx } from "@/shared/styles/cx";
 
 const BASE =
   "inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border-2 px-4 font-semibold wrap-anywhere";

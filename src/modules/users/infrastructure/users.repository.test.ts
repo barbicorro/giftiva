@@ -1,10 +1,6 @@
 import { expect, test } from "vitest";
 
-import {
-  createTestClient,
-  json,
-  USER_ID,
-} from "@/core/lib/supabase/test-client";
+import { createTestClient, json, USER_ID } from "@/core/supabase/test-client";
 
 import { createUsersRepository } from "./users.repository";
 

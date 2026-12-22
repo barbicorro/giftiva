@@ -1,4 +1,4 @@
-import { requiredText } from "./parse-form";
+import { requiredText } from "@/core/forms/parse-form";
 
 export const PERSON_NAME_MAX_LENGTH = 60;
 

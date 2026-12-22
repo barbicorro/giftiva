@@ -1,7 +1,7 @@
 "use server";
 
-import type { Result } from "@/core/lib/result";
-import { withSession } from "@/core/lib/supabase/with-session";
+import type { Result } from "@/core/result";
+import { withSession } from "@/core/supabase/with-session";
 
 import { createInvitationsModule } from "../../invitations.module";
 

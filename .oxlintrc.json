@@ -27,7 +27,7 @@
       "files": ["src/shared/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [
-          { "group": ["@/app/**", "@/modules/**", "@/core/lib/supabase/**", "@supabase/*"], "message": "shared no conoce el negocio ni la base." }
+          { "group": ["@/app/**", "@/modules/**", "@/core/supabase/**", "@supabase/*"], "message": "shared no conoce el negocio ni la base." }
         ] }]
       }
     },
@@ -44,7 +44,7 @@
       "files": ["src/modules/*/presentation/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [
-          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "**/*.module", "@supabase/*", "@/core/lib/supabase/**"], "message": "presentation llega a la base solo por actions y la API." }
+          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "**/*.module", "@supabase/*", "@/core/supabase/**"], "message": "presentation llega a la base solo por actions y la API." }
         ] }]
       }
     },
@@ -60,7 +60,7 @@
       "files": ["src/modules/*/application/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [
-          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/lib/supabase/**", "next", "next/**", "react", "@tanstack/*"], "message": "application solo conoce las interfaces de domain." }
+          { "group": ["@/app/**", "@/modules/*/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/supabase/**", "next", "next/**", "react", "@tanstack/*"], "message": "application solo conoce las interfaces de domain." }
         ] }]
       }
     },
@@ -68,7 +68,7 @@
       "files": ["src/modules/*/domain/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [
-          { "group": ["@/app/**", "@/modules/*/**", "@/shared/**", "**/application/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/lib/supabase/**", "next", "next/**", "react", "@tanstack/*"], "message": "domain no depende de ninguna otra capa." }
+          { "group": ["@/app/**", "@/modules/*/**", "@/shared/**", "**/application/**", "**/infrastructure/**", "**/presentation/**", "@supabase/*", "@/core/supabase/**", "next", "next/**", "react", "@tanstack/*"], "message": "domain no depende de ninguna otra capa." }
         ] }]
       }
     }

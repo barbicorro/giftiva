@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { personPath } from "@/core/lib/routes";
+import { personPath } from "@/core/routes";
 import { usePeople, usePerson } from "@/modules/users";
 import { themeStyle } from "@/shared/theme/theme";
 

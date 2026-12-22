@@ -1,9 +1,9 @@
-import { PERSON_NAME_MAX_LENGTH } from "@/core/lib/forms/person-name";
-import { SIZES_ANCHOR } from "@/core/lib/routes";
+import { SIZES_ANCHOR } from "@/core/routes";
 import { Field, Input } from "@/shared/ui/field";
 import { PhotoPicker } from "@/shared/ui/photo-picker";
 import { SettingsRow } from "@/shared/ui/settings-row";
 
+import { PERSON_NAME_MAX_LENGTH } from "../../application/schemas/person-name.schema";
 import { SIZE_MAX_LENGTH } from "../../application/schemas/settings.schema";
 import { type Sizes, SIZES } from "../../domain/sizes";
 import type { ThemedUser } from "../themed-user";

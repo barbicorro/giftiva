@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { createTestClient, json } from "@/core/lib/supabase/test-client";
+import { createTestClient, json } from "@/core/supabase/test-client";
 
 import { createGiftsRepository } from "./gifts.repository";
 

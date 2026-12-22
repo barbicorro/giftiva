@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { fail, type Result } from "@/core/lib/result";
+import { fail, type Result } from "@/core/result";
 
 import { EXPIRED, getUserId } from "./query";
 import { createServerSupabase } from "./server";

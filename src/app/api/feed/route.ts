@@ -1,4 +1,4 @@
-import { readRoute } from "@/core/lib/api/read-route";
+import { readRoute } from "@/core/api/read-route";
 import { parseActivityCursor } from "@/modules/feed";
 import { createFeedModule } from "@/modules/feed/feed.module";
 

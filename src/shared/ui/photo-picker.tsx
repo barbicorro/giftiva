@@ -5,8 +5,8 @@ import { useState } from "react";
 
 import { imageUrl } from "@/core/images/image";
 import { resizeAvatar, resizePhoto } from "@/core/images/resize-image";
-import { cx } from "@/core/lib/cx";
 import { useImagePick } from "@/shared/hooks/use-image-pick";
+import { cx } from "@/shared/styles/cx";
 
 import { Button } from "./button";
 import { FormError } from "./form-error";

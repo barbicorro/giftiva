@@ -7,7 +7,7 @@ import {
 } from "@tanstack/react-query";
 import type { SubmitEvent } from "react";
 
-import type { Result } from "@/core/lib/result";
+import type { Result } from "@/core/result";
 
 const CONNECTION_ERROR =
   "No se pudo guardar. Revisá tu conexión. Si sigue igual, copiá lo que escribiste y recargá la página.";

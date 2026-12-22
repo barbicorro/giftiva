@@ -1,4 +1,4 @@
-import { cx } from "@/core/lib/cx";
+import { cx } from "@/shared/styles/cx";
 
 import { Photo } from "./photo";
 

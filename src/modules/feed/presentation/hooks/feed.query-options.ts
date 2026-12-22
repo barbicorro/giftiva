@@ -1,7 +1,7 @@
 import { infiniteQueryOptions } from "@tanstack/react-query";
 
-import { fetchJson } from "@/core/lib/api/fetch-json";
-import { queryKeys } from "@/core/lib/api/query-keys";
+import { fetchJson } from "@/core/api/fetch-json";
+import { queryKeys } from "@/shared/query/query-keys";
 
 import type {
   ActivityCursor,

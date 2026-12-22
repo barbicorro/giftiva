@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
-import { supabaseEnv } from "@/core/env/env";
+import { supabaseEnv } from "@/core/env";
 
 import { sessionCookieOptions } from "./cookie-options";
 import { withClockSkewRetry } from "./retry-fetch";

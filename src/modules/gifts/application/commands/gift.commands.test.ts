@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import type { ImageChange } from "@/core/images/image";
 import { createTestImageStore } from "@/core/images/test-image-store";
-import { fail, ok, type Result } from "@/core/lib/result";
+import { fail, ok, type Result } from "@/core/result";
 
 import type { GiftsRepository } from "../../domain/gifts-repository.interface";
 import { deleteGift } from "./delete-gift.command";
