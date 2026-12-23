@@ -43,6 +43,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `MultiSelect` | Several options, such as a filter |
 | `Chip`, `ChipButton` | A taste, read-only or editable |
 | `Tag` | Short read-only fact without a background, such as the category of a gift |
+| `TimeAgo` | How long ago something was added, such as "hace 5 horas" |
 | `Avatar` | Photo or initial of a person |
 | `Photo` | Saved image |
 | `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs |
