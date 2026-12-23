@@ -24,6 +24,8 @@ type SheetProps = {
   /** Solo al editar algo que ya existe. */
   removal?: Removal;
   onClose: () => void;
+  /** Si hay que hacer algo distinto que cerrar. */
+  onSaved?: () => void;
   children: ReactNode;
 };
 
@@ -32,7 +34,7 @@ type SheetProps = {
  * arriba para que el teclado del celular no lo tape.
  */
 export function Sheet(props: SheetProps) {
-  const { save, removal, onClose, children, ...heading } = props;
+  const { save, removal, onClose, onSaved, children, ...heading } = props;
   const locked = save.isPending || Boolean(removal?.mutation.isPending);
   const dialog = useModalDialog({ locked, onClose });
   const titleId = useId();
@@ -40,7 +42,7 @@ export function Sheet(props: SheetProps) {
   return (
     <dialog {...dialog} aria-labelledby={titleId} className="sheet">
       <form
-        onSubmit={submitForm(save, onClose)}
+        onSubmit={submitForm(save, onSaved ?? onClose)}
         className="flex h-full flex-col sm:h-auto sm:max-h-[90dvh]"
       >
         <div aria-hidden="true" className="dotted-ribbon" />
@@ -94,7 +96,7 @@ type SheetBodyProps = {
 
 function SheetBody({ titleId, title, note, error, children }: SheetBodyProps) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-3.5 pb-[calc(1.75rem+env(safe-area-inset-bottom))]">
+    <div className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-3.5 pb-[calc(1.75rem+env(safe-area-inset-bottom))]">
       <div>
         <h2 id={titleId} className="font-display text-heading">
           {title}

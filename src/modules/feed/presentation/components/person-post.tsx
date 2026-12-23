@@ -1,0 +1,35 @@
+import { PersonAvatar, personPath, type ThemedUser } from "@/modules/users";
+import { cx } from "@/shared/styles/cx";
+import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
+
+import { PICTURE, PostCard, type PostFrame } from "./post-card";
+
+type PersonPostProps = PostFrame & { person: ThemedUser };
+
+export function PersonPost({ person, ...frame }: PersonPostProps) {
+  const picture = (
+    <div
+      className={cx(
+        PICTURE,
+        "relative grid place-items-center overflow-hidden",
+      )}
+    >
+      <WrappingPaper theme={person.theme} />
+      <span className="relative rounded-full ring-4 ring-white">
+        <PersonAvatar
+          person={person}
+          size={frame.mode === "cards" ? "lg" : "md"}
+        />
+      </span>
+    </div>
+  );
+
+  return (
+    <PostCard
+      href={personPath(person.id)}
+      {...frame}
+      picture={picture}
+      title={`La lista de ${person.name}`}
+    />
+  );
+}

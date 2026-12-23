@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { olderThan } from "@/core/supabase/older-than";
 import { readRows, writeRow } from "@/core/supabase/rows";
 
 import type { GiftsRepository } from "../domain/gifts-repository.interface";
@@ -7,18 +8,37 @@ import { GIFT_COLUMNS, type GiftRow, toGift, toGiftRow } from "./gifts.model";
 
 const TABLE = "gifts";
 
+type GiftsSummaryRow = { total: number; category_ids: string[] };
+
+/**
+ * En `like`, el % y el _ son comodines: acá se buscan tal cual. El * no se puede
+ * escapar en PostgREST, así que vale por una letra cualquiera.
+ */
+const containing = (text: string) =>
+  `%${text.replaceAll(/[\\%_]/g, String.raw`\$&`).replaceAll("*", "_")}%`;
+
 export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
   const table = () => db.from(TABLE);
 
   return {
-    async findByOwner(ownerId) {
-      const rows = await readRows<GiftRow>(
-        table()
-          .select(GIFT_COLUMNS)
-          .eq("owner_id", ownerId)
-          .order("created_at", { ascending: false }),
+    async find({ ownerId, search, categoryIds, before, limit }) {
+      let query = table()
+        .select(GIFT_COLUMNS)
+        .eq("owner_id", ownerId)
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .limit(limit);
+      if (search) query = query.like("search_text", containing(search));
+      if (categoryIds.length > 0) query = query.in("category_id", categoryIds);
+      if (before) query = query.or(olderThan(before));
+      return (await readRows<GiftRow>(query)).map(toGift);
+    },
+
+    async summarize(ownerId) {
+      const [row] = await readRows<GiftsSummaryRow>(
+        db.rpc("summarize_gifts", { owner: ownerId }),
       );
-      return rows.map(toGift);
+      return { total: row.total, categoryIds: row.category_ids };
     },
 
     async findPhotoPath(id) {

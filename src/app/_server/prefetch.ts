@@ -5,10 +5,16 @@ import { categoriesQueryOptions } from "@/modules/categories";
 import { createCategoriesModule } from "@/modules/categories/categories.module";
 import { feedQueryOptions } from "@/modules/feed";
 import { createFeedModule } from "@/modules/feed/feed.module";
-import { giftsQueryOptions } from "@/modules/gifts";
+import {
+  EVERY_GIFT,
+  giftsQueryOptions,
+  giftsSummaryQueryOptions,
+} from "@/modules/gifts";
 import { createGiftsModule } from "@/modules/gifts/gifts.module";
 import { likesQueryOptions } from "@/modules/likes";
 import { createLikesModule } from "@/modules/likes/likes.module";
+import { commonFriendsQueryOptions } from "@/modules/users";
+import { createUsersModule } from "@/modules/users/users.module";
 
 /*
  * Cada función lee en el servidor lo mismo que después pide el navegador, con
@@ -19,6 +25,16 @@ export const prefetchCategories = (client: QueryClient, db: SupabaseClient) =>
   client.fetchQuery({
     ...categoriesQueryOptions(),
     queryFn: createCategoriesModule(db).listCategories,
+  });
+
+export const prefetchCommonFriends = (
+  client: QueryClient,
+  db: SupabaseClient,
+  ownerId: string,
+) =>
+  client.fetchQuery({
+    ...commonFriendsQueryOptions(ownerId),
+    queryFn: () => createUsersModule(db).listCommonFriendIds(ownerId),
   });
 
 export const prefetchFeed = (
@@ -37,9 +53,24 @@ export const prefetchGifts = (
   db: SupabaseClient,
   ownerId: string,
 ) =>
+  client.fetchInfiniteQuery({
+    ...giftsQueryOptions(ownerId, EVERY_GIFT),
+    queryFn: ({ pageParam }) =>
+      createGiftsModule(db).listGifts({
+        ownerId,
+        ...EVERY_GIFT,
+        before: pageParam,
+      }),
+  });
+
+export const prefetchGiftsSummary = (
+  client: QueryClient,
+  db: SupabaseClient,
+  ownerId: string,
+) =>
   client.fetchQuery({
-    ...giftsQueryOptions(ownerId),
-    queryFn: () => createGiftsModule(db).listGifts(ownerId),
+    ...giftsSummaryQueryOptions(ownerId),
+    queryFn: () => createGiftsModule(db).summarizeGifts(ownerId),
   });
 
 export const prefetchLikes = (

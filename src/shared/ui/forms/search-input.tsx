@@ -1,5 +1,7 @@
 import { Search } from "lucide-react";
 
+import { SEARCH_MAX_LENGTH } from "@/shared/search/normalize-text";
+
 import { Input } from "./field";
 
 type SearchInputProps = {
@@ -20,6 +22,7 @@ export function SearchInput({ label, value, onChange }: SearchInputProps) {
         aria-label={label}
         placeholder={label}
         className="pl-12"
+        maxLength={SEARCH_MAX_LENGTH}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         // Enter busca: no tiene que guardar el formulario que lo contiene.

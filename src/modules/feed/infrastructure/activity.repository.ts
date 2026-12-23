@@ -1,9 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { olderThan } from "@/core/supabase/older-than";
 import { readRows } from "@/core/supabase/rows";
 
 import type { ActivityRepository } from "../domain/activity-repository.interface";
-import type { ActivityCursor } from "../domain/activity.entity";
 import {
   ACTIVITY_COLUMNS,
   type ActivityRow,
@@ -11,9 +11,6 @@ import {
 } from "./activity.model";
 
 const VIEW = "activity";
-
-const olderThan = ({ createdAt, id }: ActivityCursor) =>
-  `created_at.lt."${createdAt}",and(created_at.eq."${createdAt}",id.lt.${id})`;
 
 export function createActivityRepository(
   db: SupabaseClient,

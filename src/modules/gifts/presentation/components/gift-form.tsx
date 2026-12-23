@@ -3,38 +3,32 @@
 import { Sheet } from "@/shared/ui/overlays/sheet";
 
 import type { Gift } from "../../domain/gift.entity";
+import type { ListContext } from "../describe-audience";
 import { useDeleteGift } from "../hooks/use-delete-gift";
 import { useSaveGift } from "../hooks/use-save-gift";
 import { GiftFields } from "./gift-fields";
 
-type GiftFormProps = {
-  gift: Gift | undefined;
+type GiftFormProps = ListContext & {
+  gift?: Gift;
   /** La categoría con la que empieza un regalo nuevo. */
-  newCategoryId: string | null;
-  ownerId: string;
-  ownerName: string;
-  isMine: boolean;
+  newCategoryId?: string;
   onClose: () => void;
+  onSaved?: () => void;
 };
 
-function headingOf({ gift, ownerName, isMine }: GiftFormProps) {
-  const title = isMine ? "Nuevo regalo" : `Anotar para ${ownerName}`;
-  return {
-    title: gift ? "Editar regalo" : title,
-    note: isMine
-      ? undefined
-      : `${ownerName} lo va a ver en su lista, con tu nombre.`,
-  };
+function titleOf({ gift, owner, viewerId }: GiftFormProps): string {
+  if (gift) return "Editar regalo";
+  return owner.id === viewerId ? "Nuevo regalo" : `Anotar para ${owner.name}`;
 }
 
 export function GiftForm(props: GiftFormProps) {
-  const { gift, newCategoryId, ownerId, isMine, onClose } = props;
-  const save = useSaveGift(ownerId, gift?.id ?? null);
+  const { gift, newCategoryId, onClose, onSaved, ...context } = props;
+  const save = useSaveGift(context.owner.id, gift?.id ?? null);
   const remove = useDeleteGift();
 
   return (
     <Sheet
-      {...headingOf(props)}
+      title={titleOf(props)}
       save={save}
       removal={
         gift && {
@@ -45,11 +39,12 @@ export function GiftForm(props: GiftFormProps) {
         }
       }
       onClose={onClose}
+      onSaved={onSaved}
     >
       <GiftFields
+        {...context}
         gift={gift}
-        categoryId={gift ? gift.categoryId : newCategoryId}
-        isMine={isMine}
+        categoryId={gift ? gift.categoryId : (newCategoryId ?? null)}
       />
     </Sheet>
   );

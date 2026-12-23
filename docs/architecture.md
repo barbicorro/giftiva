@@ -48,7 +48,17 @@ flowchart LR
   module --> query --> repository --> db[("Supabase + RLS")]
 ```
 
-Each module keeps its own query keys next to its hooks. After a write, `useActionMutation` refreshes what is on the screen and marks the rest as old, so no module needs the keys of another one. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
+Each module keeps its own query keys next to its hooks. After a write, `useActionMutation` refreshes what is on the screen and marks the rest as old, so no module needs the keys of another one. `withSession` also clears the pages that Next.js loaded ahead, because they hold the data from before the write. An expired session sends the person to `/login` unless a sheet is open, because leaving would lose what they typed.
+
+### Pages of data
+
+The feed and the gifts arrive in pages because a long list makes the first view slow. `src/core/pagination` has the cursor, which is the date and the id of the last row. A cursor stays correct when someone adds a row while another person scrolls.
+
+The database searches and filters the gifts because the browser has only some of them. `gifts.search_text` holds the text without accents, and `normalize_text()` must give the same result as `normalizeText`. `summarize_gifts()` returns the count and the categories of the whole list without its rows.
+
+Friends load all at once because the name and color of each author come from that list.
+
+`Hydration` gives the browser what the server loaded, except the queries that are on the screen. Those refresh by themselves, and replacing them would cut a long list back to its first page.
 
 ## Writes
 
@@ -72,9 +82,9 @@ sequenceDiagram
   H->>H: refresh what is on the screen
 ```
 
-Row level security decides who can change each row. Supabase reports no error when a policy blocks an edit, so `writeRow` treats zero changed rows as a failure. If the row is not saved, the command deletes the new image.
+Row level security decides who can see and change each row. Supabase reports no error when a policy blocks an edit, so `writeRow` treats zero changed rows as a failure. If the row is not saved, the command deletes the new image.
 
-Categories are fixed and the same for everyone. A migration loads them and the app can only read them, so a new one needs a new migration. The storage policy lets a signed-in person delete an image only when no row uses it.
+Categories are fixed and the same for everyone. A migration loads them and the app can only read them, so a new one needs a new migration. The storage policy lets a person delete an image from their list or the list of a friend only when no row uses it.
 
 ## Standard ways to do things
 
@@ -83,27 +93,50 @@ Categories are fixed and the same for everyone. A migration loads them and the a
 | Read data in the browser | A `use-<name>.ts` hook with its `<name>.query-options.ts` |
 | Read data before the page renders | A function from `src/app/_server/prefetch.ts` |
 | Write data | A `use-save-<name>.ts` or `use-delete-<name>.ts` hook built on `useActionMutation` |
+| Read a list that can grow | `toPage` on the server and `pagesOf` with `LoadMore` in the browser |
 | Submit a form that saves data | `submitForm` from `src/shared/hooks/use-action-mutation.ts` |
 | Save or delete a row with an image | `saveWithImage` or `deleteWithImage` from `src/core/images` |
 | Link to a page | The `<name>.routes.ts` file of the module that owns the page |
 
-The login and sign-up forms use `useActionState` because they end in a redirect and have no query to refresh.
+The login, sign-up and accept invitation forms use `RedirectForm` because they end in a redirect and have no query to refresh.
 
 ## Pages
 
 | Route | What it shows |
 | --- | --- |
 | `/` | Feed with what other people added |
-| `/personas` | Everyone in the app |
-| `/personas/[id]` | The gifts of a person and what to know about them. `?nuevo` opens the form for a new gift |
-| `/configuracion` | Profile settings and sign out |
-| `/invitacion/[codigo]` | Sign-up page for an invitation link |
+| `/personas` | Your friends |
+| `/personas/[id]` | The gifts of a friend or your own and what to know about them. `?nuevo` opens the form for a new gift in that list |
+| `/configuracion` | Form to edit your profile, with a live preview of your paper |
+| `/invitacion/[codigo]` | Sign-up page for an invitation link, or a button to accept it with an open session |
+
+`?agregar` opens the form for a gift in your own list over any page with the menu. It is a parameter so the back button closes the form.
 
 The feed reads the `activity` view and it joins gifts, tastes and new people. The query leaves out the actions of the person who is looking.
 
+## Friends and visibility
+
+A person sees only their own data and the data of their friends. `visible_people()` returns those ids and every read policy uses it, so a new table that belongs to a person needs the same check.
+
+Whoever added a gift always sees it, and so does the owner of the list unless `is_surprise` is on. `gifts.visibility` decides who else sees it.
+
+| `visibility` | Who else sees the gift |
+| --- | --- |
+| `friends` | Every friend of the owner |
+| `chosen` | The people in `viewer_ids` who are friends of the owner |
+| `private` | Nobody |
+
+A surprise exists only in the list of someone else. The policy hides it from the owner, so it is also missing from their feed and their gift count. The form offers only friends in common because the others could not open the list. `describeAudience` writes who sees each gift with their names, both in the form and in the list.
+
+A photo follows the rule of the row that uses it. `is_image_visible` runs with the permissions of the person who looks, and `is_image_used` ignores them. Without that difference a hidden photo would look unused and a friend could delete it.
+
+The app never writes to `friendships` directly. A friendship starts with an invitation and ends with `remove_friend()`.
+
 ## Invitations
 
-`create_invitation()` returns a random code and stores only its hash, so a copy of the database does not let anyone join. The `create_person` trigger runs for every new account and uses up the code in the same transaction. If the code is missing, expired or used, the account is not created.
+`create_invitation()` returns a random code and stores only its hash, so a copy of the database does not let anyone join. The `create_person` trigger runs for every new account and uses up the code in the same transaction. If the code is missing, expired or used, the account is not created. The new person becomes a friend of whoever invited them.
+
+Someone who already has an account opens the same link and `accept_invitation()` makes the friendship. The link of a friend, or your own, opens the list and does not use up the code.
 
 The check lives in the database because anyone can call the Supabase sign-up endpoint without the app.
 

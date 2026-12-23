@@ -1,4 +1,5 @@
-import { expect, test, vi } from "vitest";
+import { revalidatePath } from "next/cache";
+import { beforeEach, expect, test, vi } from "vitest";
 
 import { fail, ok } from "@/core/result";
 
@@ -12,6 +13,12 @@ type Run = Parameters<typeof withSession>[0];
 vi.mock("./server", () => ({
   createServerSupabase: vi.fn<typeof createServerSupabase>(),
 }));
+
+vi.mock("next/cache", () => ({
+  revalidatePath: vi.fn<typeof revalidatePath>(),
+}));
+
+beforeEach(() => vi.clearAllMocks());
 
 async function signIn(signedIn: boolean) {
   const { db } = await createTestClient({ signedIn, answer: () => json([]) });
@@ -32,4 +39,17 @@ test("con sesión pasa quién es la persona", async () => {
   expect(run).toHaveBeenCalledWith(
     expect.objectContaining({ userId: USER_ID }),
   );
+  expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+});
+
+test("si no se guardó, las páginas ya pedidas siguen valiendo", async () => {
+  await signIn(true);
+  await withSession(async () => fail("No se pudo guardar."));
+  expect(revalidatePath).not.toHaveBeenCalled();
+});
+
+test("una acción puede pedir que no se refresque nada", async () => {
+  await signIn(true);
+  await withSession(async () => ok(null), { refreshes: false });
+  expect(revalidatePath).not.toHaveBeenCalled();
 });

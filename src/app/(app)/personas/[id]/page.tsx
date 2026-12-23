@@ -1,13 +1,15 @@
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { dehydrate } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
 
 import { getQueryClient } from "@/app/get-query-client";
+import { Hydration } from "@/app/hydration";
 
 import { ProfileView } from "../../../_profile/profile-view";
 import { loadPeople } from "../../../_server/load-people";
 import {
-  prefetchCategories,
+  prefetchCommonFriends,
   prefetchGifts,
+  prefetchGiftsSummary,
   prefetchLikes,
 } from "../../../_server/prefetch";
 import { requireViewer } from "../../../_server/require-viewer";
@@ -23,13 +25,14 @@ export default async function PersonPage({
   const client = getQueryClient();
   await Promise.all([
     prefetchGifts(client, db, id),
+    prefetchGiftsSummary(client, db, id),
     prefetchLikes(client, db, id),
-    prefetchCategories(client, db),
+    prefetchCommonFriends(client, db, id),
   ]);
 
   return (
-    <HydrationBoundary state={dehydrate(client)}>
+    <Hydration state={dehydrate(client)}>
       <ProfileView key={id} personId={id} viewerId={viewerId} />
-    </HydrationBoundary>
+    </Hydration>
   );
 }

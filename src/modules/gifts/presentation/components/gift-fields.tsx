@@ -7,16 +7,19 @@ import {
   GIFT_REASON_MAX_LENGTH,
 } from "../../application/schemas/gift.schema";
 import type { Gift } from "../../domain/gift.entity";
+import type { ListContext } from "../describe-audience";
 import { priceToText } from "../format-price";
+import { AudienceFields } from "./audience-fields";
 
-type GiftFieldsProps = {
+type GiftFieldsProps = ListContext & {
   gift: Gift | undefined;
   categoryId: string | null;
-  isMine: boolean;
 };
 
 export function GiftFields(props: GiftFieldsProps) {
-  const { gift, categoryId, isMine } = props;
+  const { categoryId, ...context } = props;
+  const { gift, owner, viewerId } = context;
+  const isMine = owner.id === viewerId;
 
   return (
     <>
@@ -38,6 +41,7 @@ export function GiftFields(props: GiftFieldsProps) {
       <PriceField defaultValue={priceToText(gift?.price ?? null)} />
       <CategoryField defaultValue={categoryId} />
       <LinkField defaultValue={gift?.url ?? ""} />
+      <AudienceFields {...context} />
       <Field
         label={isMine ? "Por qué te gusta" : "Por qué le gustaría"}
         optional

@@ -2,15 +2,19 @@ import { expect, test } from "vitest";
 
 import { createTestClient, json } from "@/core/supabase/test-client";
 
+import type { GiftInput } from "../domain/gift.entity";
 import { createGiftsRepository } from "./gifts.repository";
 
 const OTHER_ID = "00000000-0000-0000-0000-00000000000b";
-const GIFT = {
+const GIFT: GiftInput = {
   name: "Libro",
   url: null,
   reason: null,
   price: null,
   categoryId: null,
+  visibility: "chosen",
+  viewerIds: [OTHER_ID],
+  isSurprise: true,
 };
 const ROW = {
   name: "Libro",
@@ -18,6 +22,9 @@ const ROW = {
   reason: null,
   price: null,
   category_id: null,
+  visibility: "chosen",
+  viewer_ids: [OTHER_ID],
+  is_surprise: true,
 };
 
 const setup = async () => {
@@ -52,4 +59,38 @@ test("editar y borrar tocan solo el regalo pedido", async () => {
     ["PATCH", "eq.7"],
     ["DELETE", "eq.7"],
   ]);
+});
+
+const ALL = {
+  ownerId: OTHER_ID,
+  search: "",
+  categoryIds: [],
+  before: null,
+  limit: 25,
+};
+
+test("sin filtros pide solo una página de esa lista", async () => {
+  const { gifts, requests } = await setup();
+  await gifts.find(ALL);
+  const params = new URL(requests[0].url).searchParams;
+  expect(params.get("owner_id")).toBe(`eq.${OTHER_ID}`);
+  expect(params.get("order")).toBe("created_at.desc,id.desc");
+  expect(params.get("limit")).toBe("25");
+  expect(params.has("search_text")).toBe(false);
+  expect(params.has("category_id")).toBe(false);
+});
+
+test("filtra en la base, y los comodines se buscan tal cual", async () => {
+  const { gifts, requests } = await setup();
+  const before = { createdAt: "2026-12-22T21:00:00+00:00", id: OTHER_ID };
+  await gifts.find({
+    ...ALL,
+    search: "100% *",
+    categoryIds: [OTHER_ID],
+    before,
+  });
+  const params = new URL(requests[0].url).searchParams;
+  expect(params.get("search_text")).toBe(String.raw`like.%100\% _%`);
+  expect(params.get("category_id")).toBe(`in.(${OTHER_ID})`);
+  expect(params.get("or")).toContain(before.createdAt);
 });

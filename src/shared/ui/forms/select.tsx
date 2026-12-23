@@ -10,12 +10,19 @@ type SelectProps = {
   name: string;
   options: Option[];
   defaultValue: string;
+  onChange?: (value: string) => void;
 };
 
 /** Elegir una opción dentro de un formulario. Muestra íconos, a diferencia del nativo. */
 export function Select(props: SelectProps) {
-  const { label, name, options, defaultValue } = props;
+  const { label, name, options, defaultValue, onChange } = props;
   const [value, setValue] = useState(defaultValue);
+
+  function choose(next: string) {
+    setValue(next);
+    onChange?.(next);
+  }
+
   const selected = options.find((option) => option.value === value);
 
   return (
@@ -30,10 +37,9 @@ export function Select(props: SelectProps) {
               name={name}
               option={option}
               checked={option.value === value}
-              onChange={() => setValue(option.value)}
+              onChange={() => choose(option.value)}
               onKeyDown={(event) => closeOnEnter(event, close)}
-              // Las flechas también disparan `click`, pero sin puntero.
-              onClick={({ detail }) => detail > 0 && close()}
+              onPick={close}
             />
           ))
         }

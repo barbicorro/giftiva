@@ -26,6 +26,8 @@ function messageOf(error: Error | null): string | null {
 type Options = {
   /** Falso cuando la acción no cambia nada de lo que se ve. */
   refreshes?: boolean;
+  /** Corre aunque el componente ya no esté, a diferencia del de `mutate`. */
+  onSuccess?: () => void;
 };
 
 /**
@@ -35,7 +37,7 @@ type Options = {
  */
 export function useActionMutation<Input = void, Output = null>(
   action: (input: Input) => Promise<Result<Output>>,
-  { refreshes = true }: Options = {},
+  { refreshes = true, onSuccess }: Options = {},
 ): ActionMutation<Input, Output> {
   const client = useQueryClient();
   const { data, error, isPending, mutate } = useMutation({
@@ -44,6 +46,7 @@ export function useActionMutation<Input = void, Output = null>(
       if (!result.ok) throw new ActionError(result.error);
       return result.data;
     },
+    onSuccess: () => onSuccess?.(),
     onSettled: (_data, failure) => {
       if (!refreshes) return undefined;
       const refreshed = client.invalidateQueries();

@@ -13,8 +13,16 @@ import { ImageInput } from "./image-input";
 import { resizeAvatar, resizePhoto } from "./resize-image";
 
 const SHAPES = {
-  circle: { frame: "size-32 rounded-full", resize: resizeAvatar },
-  square: { frame: "size-40 rounded-card", resize: resizePhoto },
+  circle: {
+    frame: "size-32 rounded-full ring-5 ring-white",
+    layout: "flex-row items-end gap-4",
+    resize: resizeAvatar,
+  },
+  square: {
+    frame: "size-40 rounded-card",
+    layout: "flex-col items-start gap-2",
+    resize: resizePhoto,
+  },
 };
 
 type Shape = keyof typeof SHAPES;
@@ -44,16 +52,20 @@ export function PhotoPicker({
   }
 
   return (
-    <fieldset className="flex min-w-0 flex-col items-start gap-2">
-      <legend className="mb-1.5 font-bold">{label}</legend>
+    <fieldset className="min-w-0">
+      <legend className={shape === "circle" ? "sr-only" : "mb-1.5 font-bold"}>
+        {label}
+      </legend>
       <input type="hidden" name={`${name}_change`} value={change} />
       <ImageInput name={name} label={label} pick={pick} />
-      <Preview src={src} shape={shape} onPick={pick.open} />
-      <PickerButtons
-        hasPhoto={src !== null}
-        onPick={pick.open}
-        onRemove={remove}
-      />
+      <div className={cx("flex", SHAPES[shape].layout)}>
+        <Preview src={src} shape={shape} onPick={pick.open} />
+        <PickerButtons
+          hasPhoto={src !== null}
+          onPick={pick.open}
+          onRemove={remove}
+        />
+      </div>
       <FormError message={pick.error} />
     </fieldset>
   );
@@ -74,7 +86,7 @@ function Preview({ src, shape, onPick }: PreviewProps) {
       aria-hidden="true"
       onClick={onPick}
       className={cx(
-        "grid place-items-center overflow-hidden border-2 border-line bg-paper-soft text-paper",
+        "grid flex-none place-items-center overflow-hidden border-2 border-line bg-paper-soft text-paper",
         !src && "border-dashed",
         SHAPES[shape].frame,
       )}
@@ -99,11 +111,12 @@ function PickerButtons({ hasPhoto, onPick, onRemove }: PickerButtonsProps) {
   return (
     <div className="flex flex-wrap gap-2">
       <Button variant="secondary" onClick={onPick}>
-        {hasPhoto ? "Cambiar foto" : "Elegir foto"}
+        {hasPhoto ? "Cambiar" : "Elegir"}
+        <span className="sr-only"> foto</span>
       </Button>
       {hasPhoto && (
         <Button variant="ghost" onClick={onRemove}>
-          Quitar foto
+          Quitar<span className="sr-only"> foto</span>
         </Button>
       )}
     </div>

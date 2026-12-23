@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 
+import { isPattern, type PatternId } from "./patterns";
+
 export type Theme = {
   id: string;
   name: string;
@@ -11,7 +13,8 @@ export type Theme = {
   ribbonDark: string;
   light: string;
   dot: string;
-  pattern: "flowers" | "shapes";
+  /** El que viene con el color, si la persona no eligió otro. */
+  pattern: PatternId;
 };
 
 /** Los colores que cada persona puede elegir. Los `id` se guardan en la base. */
@@ -26,7 +29,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#eda91c",
     light: "#ffb3cd",
     dot: "#ffc94d",
-    pattern: "flowers",
+    pattern: "lunares",
   },
   {
     id: "rojo",
@@ -38,7 +41,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#ecae22",
     light: "#ffb8a8",
     dot: "#ffd35c",
-    pattern: "shapes",
+    pattern: "formas",
   },
   {
     id: "naranja",
@@ -50,7 +53,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#ecae22",
     light: "#ffc394",
     dot: "#ffffff",
-    pattern: "flowers",
+    pattern: "ondas",
   },
   {
     id: "mostaza",
@@ -62,7 +65,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#e5683a",
     light: "#ffd86b",
     dot: "#ffffff",
-    pattern: "shapes",
+    pattern: "rayas",
   },
   {
     id: "verde",
@@ -74,7 +77,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#eda91c",
     light: "#a9e0a4",
     dot: "#ffc94d",
-    pattern: "flowers",
+    pattern: "estrellas",
   },
   {
     id: "turquesa",
@@ -86,7 +89,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#e5674a",
     light: "#96e0dc",
     dot: "#ffd35c",
-    pattern: "shapes",
+    pattern: "formas",
   },
   {
     id: "azul",
@@ -98,7 +101,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#e2592a",
     light: "#9cc8ff",
     dot: "#ffc94d",
-    pattern: "shapes",
+    pattern: "ondas",
   },
   {
     id: "violeta",
@@ -110,7 +113,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#eda91c",
     light: "#d3b5ff",
     dot: "#ffc94d",
-    pattern: "flowers",
+    pattern: "estrellas",
   },
   {
     id: "chocolate",
@@ -122,7 +125,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#ec8ba2",
     light: "#f0c19c",
     dot: "#ffb3c4",
-    pattern: "flowers",
+    pattern: "cuadros",
   },
   {
     id: "grafito",
@@ -134,7 +137,7 @@ export const THEMES: Theme[] = [
     ribbonDark: "#e5674a",
     light: "#b4bdd6",
     dot: "#ffd35c",
-    pattern: "shapes",
+    pattern: "rayas",
   },
 ];
 
@@ -148,9 +151,12 @@ const DEFAULTS = [
   "turquesa",
 ];
 
-export function themeOf(color: string | null, position: number): Theme {
+type Paper = { color: string | null; pattern: string | null };
+
+export function themeOf({ color, pattern }: Paper, position: number): Theme {
   const id = color ?? DEFAULTS[position % DEFAULTS.length];
-  return THEMES.find((theme) => theme.id === id) ?? THEMES[0];
+  const theme = THEMES.find((option) => option.id === id) ?? THEMES[0];
+  return isPattern(pattern) ? { ...theme, pattern } : theme;
 }
 
 /** Los colores como variables de CSS, para todo lo que quede adentro. */

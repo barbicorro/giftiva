@@ -15,7 +15,7 @@ type MenuProps = {
 /** Un botón que abre una lista corta de links y acciones. */
 export function Menu(props: MenuProps) {
   const { label, trigger, triggerClassName, children } = props;
-  const { root, trigger: button, panel, open, setOpen } = useDropdown();
+  const { root, trigger: button, panel, open, setOpen, close } = useDropdown();
   const panelId = useId();
 
   return (
@@ -36,7 +36,7 @@ export function Menu(props: MenuProps) {
         id={panelId}
         hidden={!open}
         // Al elegir algo se cierra. El teclado también dispara este clic.
-        onClickCapture={() => setOpen(false)}
+        onClickCapture={close}
         className="absolute top-full right-0 z-30 mt-2 max-h-96 w-60 overflow-y-auto rounded-card border border-line/40 bg-white p-1.5 text-ink shadow-xl"
       >
         {children}

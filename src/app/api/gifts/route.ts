@@ -1,7 +1,8 @@
+import { parseGiftsPage } from "@/modules/gifts";
 import { createGiftsModule } from "@/modules/gifts/gifts.module";
 
-import { ownerRoute } from "../../_server/read-route";
+import { readRoute } from "../../_server/read-route";
 
-export const GET = ownerRoute(({ db }, ownerId) =>
-  createGiftsModule(db).listGifts(ownerId),
+export const GET = readRoute(parseGiftsPage, ({ db }, input) =>
+  createGiftsModule(db).listGifts(input),
 );

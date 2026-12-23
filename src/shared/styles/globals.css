@@ -31,6 +31,10 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     overscroll-behavior: none;
+    /* La barra ocupa siempre su lugar, también con una hoja abierta: así nada
+       se corre al cambiar de página o de vista. */
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
   }
 
   /* Con una hoja abierta, lo de atrás no se mueve. */

@@ -8,7 +8,7 @@ import {
   textField,
 } from "@/core/validation";
 
-import type { GiftInput } from "../../domain/gift.entity";
+import { type GiftInput, VISIBILITIES } from "../../domain/gift.entity";
 
 export const GIFT_NAME_MAX_LENGTH = 120;
 const URL_MAX = 2000;
@@ -20,6 +20,8 @@ const PRICE = /^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?$/;
 const PRICE_MAX = 9_999_999_999;
 const BAD_PRICE = "Escribí el precio así: 45.000 o 1.250,50.";
 const BAD_CATEGORY = "Elegí una categoría de la lista.";
+const BAD_VISIBILITY = "Elegí quién lo ve.";
+const NO_VIEWERS = "Elegí al menos una persona.";
 
 /** Completa `https://` si falta y rechaza todo lo que no sea un link web. */
 function normaliseUrl(value: string): string | null {
@@ -78,10 +80,20 @@ const giftSchema = z
     ),
     price,
     category_id: category,
+    visibility: z.enum(VISIBILITIES, BAD_VISIBILITY),
+    viewer_ids: z.array(z.guid(NO_VIEWERS)),
+    is_surprise: z.boolean(),
   })
-  .transform(({ category_id, ...gift }) => ({
+  .refine(
+    ({ visibility, viewer_ids }) =>
+      visibility !== "chosen" || viewer_ids.length > 0,
+    NO_VIEWERS,
+  )
+  .transform(({ category_id, viewer_ids, is_surprise, ...gift }) => ({
     ...gift,
     categoryId: category_id,
+    viewerIds: gift.visibility === "chosen" ? viewer_ids : [],
+    isSurprise: is_surprise,
   }));
 
 export function parseGift(form: FormData): Result<GiftInput> {
@@ -91,5 +103,8 @@ export function parseGift(form: FormData): Result<GiftInput> {
     reason: textField(form, "reason"),
     price: textField(form, "price"),
     category_id: textField(form, "category_id"),
+    visibility: textField(form, "visibility"),
+    viewer_ids: form.getAll("viewer_ids"),
+    is_surprise: form.has("is_surprise"),
   });
 }

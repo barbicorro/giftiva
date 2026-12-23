@@ -7,8 +7,7 @@ type ColorPickerProps = { value: string; onChange: (id: string) => void };
 
 export function ColorPicker({ value, onChange }: ColorPickerProps) {
   return (
-    <fieldset className="grid max-w-md grid-cols-5 gap-x-1.5 gap-y-4">
-      <legend className="sr-only">Color</legend>
+    <div className="grid max-w-md grid-cols-5 gap-x-1.5 gap-y-4">
       {THEMES.map((theme) => (
         <Swatch
           key={theme.id}
@@ -17,7 +16,7 @@ export function ColorPicker({ value, onChange }: ColorPickerProps) {
           onSelect={() => onChange(theme.id)}
         />
       ))}
-    </fieldset>
+    </div>
   );
 }
 

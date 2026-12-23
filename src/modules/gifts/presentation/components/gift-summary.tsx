@@ -7,7 +7,9 @@ export function GiftSummary({ price, reason }: GiftSummaryProps) {
   return (
     <>
       {price !== null && (
-        <p className="mt-0.5 font-bold">{formatPrice(price)}</p>
+        <p className="mt-1 text-lg leading-snug font-bold">
+          {formatPrice(price)}
+        </p>
       )}
       {reason && (
         <p className="mt-0.5 whitespace-pre-line text-ink-soft wrap-anywhere">

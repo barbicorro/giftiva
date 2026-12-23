@@ -6,10 +6,10 @@ import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
 
 const theme = THEMES[0];
 
-type AuthCardProps = { title: string; note: string; children: ReactNode };
+type WrappedCardProps = { title: string; note: string; children: ReactNode };
 
-/** Las pantallas sin sesión: un regalo envuelto, con el formulario adentro. */
-export function AuthCard({ title, note, children }: AuthCardProps) {
+/** Una pantalla entera, sin menú: un regalo envuelto con el contenido adentro. */
+export function WrappedCard({ title, note, children }: WrappedCardProps) {
   return (
     <main
       style={themeStyle(theme)}

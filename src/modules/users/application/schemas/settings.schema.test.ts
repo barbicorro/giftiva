@@ -4,7 +4,11 @@ import { parseSettings } from "./settings.schema";
 
 function parse(values: Record<string, string>) {
   const form = new FormData();
-  for (const [key, value] of Object.entries({ name: "Ana", ...values }))
+  for (const [key, value] of Object.entries({
+    name: "Ana",
+    pattern: "rayas",
+    ...values,
+  }))
     form.set(key, value);
   return parseSettings(form);
 }
@@ -19,6 +23,7 @@ describe("parseSettings", () => {
       data: {
         name: "Ana",
         color: "verde",
+        pattern: "rayas",
         sizes: { top: "M", pants: null, shoes: null },
       },
     });
@@ -28,6 +33,20 @@ describe("parseSettings", () => {
     expect(parse({ color: "fucsia" })).toEqual({
       ok: false,
       error: "Elegí un color de la lista.",
+    });
+  });
+
+  test("sin elegir patrón queda el que viene con el color", () => {
+    expect(parse({ color: "verde", pattern: "" })).toMatchObject({
+      ok: true,
+      data: { pattern: null },
+    });
+  });
+
+  test("rechaza un patrón que no está en la lista", () => {
+    expect(parse({ color: "verde", pattern: "calaveras" })).toEqual({
+      ok: false,
+      error: "Elegí un patrón de la lista.",
     });
   });
 

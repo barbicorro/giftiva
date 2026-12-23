@@ -4,6 +4,8 @@ import { createTestClient, json, USER_ID } from "@/core/supabase/test-client";
 
 import { createUsersRepository } from "./users.repository";
 
+const FRIEND_ID = "00000000-0000-0000-0000-00000000000b";
+
 const setup = async () => {
   const { db, requests } = await createTestClient({
     signedIn: true,
@@ -26,4 +28,11 @@ test("guarda solo lo que cambió, y solo en esa persona", async () => {
   await users.update(USER_ID, { about: "Hola", avatarPath: undefined });
   expect(paramOf(requests[0], "id")).toBe(`eq.${USER_ID}`);
   expect(await requests[0].json()).toEqual({ about: "Hola" });
+});
+
+test("dejar de ser amigos nombra solo a la otra persona", async () => {
+  const { users, requests } = await setup();
+  expect(await users.removeFriend(FRIEND_ID)).toEqual({ ok: true, data: null });
+  expect(new URL(requests[0].url).pathname).toMatch(/remove_friend$/);
+  expect(await requests[0].json()).toEqual({ friend: FRIEND_ID });
 });

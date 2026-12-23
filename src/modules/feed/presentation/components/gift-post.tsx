@@ -1,32 +1,31 @@
-import Link from "next/link";
-
 import { CategoryTag } from "@/modules/categories";
-import { giftPath } from "@/modules/gifts";
-import { GiftBox, GiftSummary } from "@/modules/gifts";
+import { GiftBox, giftPath, GiftSummary, SurpriseTag } from "@/modules/gifts";
 import { Photo } from "@/shared/ui/display/photo";
 
 import type { GiftActivity } from "../../domain/activity.entity";
+import { PICTURE, PostCard, type PostFrame } from "./post-card";
 
-const PICTURE = "aspect-4/3 w-full rounded-card";
+type GiftPostProps = PostFrame & { gift: GiftActivity };
 
-export function GiftPost({ gift }: { gift: GiftActivity }) {
+export function GiftPost({ gift, ...frame }: GiftPostProps) {
+  const picture = gift.photoPath ? (
+    <Photo path={gift.photoPath} alt="" className={PICTURE} />
+  ) : (
+    <GiftBox giftId={gift.id} className={PICTURE} />
+  );
+
   return (
-    <Link
+    <PostCard
       href={giftPath(gift.ownerId, gift.id)}
-      className="group block rounded-card"
+      {...frame}
+      picture={picture}
+      title={gift.name}
     >
-      {gift.photoPath ? (
-        <Photo path={gift.photoPath} alt="" className={PICTURE} />
-      ) : (
-        <GiftBox giftId={gift.id} className={PICTURE} />
-      )}
-      <h2 className="mt-3 text-xl leading-tight font-bold underline-offset-4 wrap-anywhere group-hover:underline">
-        {gift.name}
-      </h2>
       <GiftSummary price={gift.price} reason={gift.reason} />
-      <div className="mt-2 flex empty:hidden">
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 empty:hidden">
         <CategoryTag id={gift.categoryId} />
+        {gift.isSurprise && <SurpriseTag />}
       </div>
-    </Link>
+    </PostCard>
   );
 }

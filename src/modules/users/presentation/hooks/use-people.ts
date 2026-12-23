@@ -10,7 +10,7 @@ import { usersQueryOptions } from "./users.query-options";
 
 const withTheme = (user: User, position: number): ThemedUser => ({
   ...user,
-  theme: themeOf(user.color, position),
+  theme: themeOf(user, position),
 });
 
 export function usePeople(): ThemedUser[] {

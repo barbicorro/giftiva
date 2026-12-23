@@ -3,6 +3,7 @@
 import { parseImageChange } from "@/core/images/parse-image-change";
 import type { Result } from "@/core/result";
 import { withSession } from "@/core/supabase/with-session";
+import { parseId } from "@/core/validation";
 
 import { parseAbout } from "../../application/schemas/about.schema";
 import { parseSettings } from "../../application/schemas/settings.schema";
@@ -31,5 +32,15 @@ export async function saveSettingsAction(
       userId,
       avatar: avatar.data,
     }),
+  );
+}
+
+export async function removeFriendAction(id: string): Promise<Result<null>> {
+  const friend = parseId(id);
+  if (!friend.ok) return friend;
+
+  return withSession(
+    ({ db }) => createUsersModule(db).removeFriend(friend.data),
+    { refreshes: false },
   );
 }

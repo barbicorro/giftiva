@@ -9,6 +9,7 @@ export type GiftActivity = Base & {
   price: number | null;
   photoPath: string | null;
   categoryId: string | null;
+  isSurprise: boolean;
 };
 export type LikeActivity = Base & {
   kind: "like";
@@ -19,8 +20,3 @@ export type LikeActivity = Base & {
 export type PersonActivity = Base & { kind: "person" };
 
 export type Activity = GiftActivity | LikeActivity | PersonActivity;
-
-/** Desde dónde seguir. El id desempata lo que se guardó en el mismo momento. */
-export type ActivityCursor = Pick<Base, "createdAt" | "id">;
-
-export type ActivityPage = { items: Activity[]; next: ActivityCursor | null };

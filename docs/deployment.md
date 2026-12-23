@@ -15,8 +15,13 @@ Open **SQL Editor** and run each file from `supabase/migrations/` once, in this 
 3. `20261223120000_fotos_categorias_e_iconos.sql`
 4. `20261223130000_invitaciones_y_novedades.sql`
 5. `20261223140000_precio.sql`
+6. `20261224120000_amistades_y_visibilidad.sql`
+7. `20261224130000_patron_del_papel.sql`
+8. `20261224140000_paginado_de_regalos.sql`
 
 To update an existing app, run only the files that you have not run yet and do it **before** you deploy the new version.
+
+The sixth file makes friends of everyone who already has an account, so nobody loses access to a list.
 
 The third file also creates the private `images` bucket for photos and icons. It accepts JPG and PNG files of up to 1 MB and the app shrinks each photo before the upload. Keep the bucket private because a public one shows every photo to anyone with its address.
 
@@ -48,7 +53,7 @@ curl -i -X POST 'https://YOUR-PROJECT.supabase.co/auth/v1/signup' \
 
 The response must be an error such as `invitation_required` and **Authentication > Users** must not show the test account. If the account exists, turn off sign-ups and check that you ran the fourth migration.
 
-To add someone, open the app and select **Invitar**. Each link works for one person and expires after 7 days.
+To add someone, open the app and select **Invitar**. Each link works for one person and expires after 7 days. A new person is friends only with whoever invited them, so they need a link from each other person they want to see.
 
 ## 5. Deploy to Vercel
 

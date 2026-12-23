@@ -12,14 +12,15 @@ type GiftDetailsProps = {
   gift: Gift;
   canEdit: boolean;
   note: GiftNote | null;
+  audience: string;
   onEdit: () => void;
 };
 
 export function GiftDetails(props: GiftDetailsProps) {
-  const { gift, canEdit, note, onEdit } = props;
+  const { gift, canEdit, note, audience, onEdit } = props;
 
   return (
-    <div className="mt-3">
+    <div className="min-w-0 flex-1">
       <div className="flex items-start justify-between gap-1">
         <h3 className="pt-0.5 text-lg leading-tight font-bold wrap-anywhere">
           {gift.name}
@@ -28,13 +29,14 @@ export function GiftDetails(props: GiftDetailsProps) {
           <IconButton
             label={`Editar ${gift.name}`}
             icon={Pencil}
-            className="-my-2 -mr-3 flex-none"
+            // Aparece al pasar por el regalo. En el celular no hay hover: se ve siempre.
+            className="-my-2 -mr-3 flex-none group-hover/gift:opacity-100 focus-visible:opacity-100 pointer-fine:opacity-0"
             onClick={onEdit}
           />
         )}
       </div>
       <GiftSummary price={gift.price} reason={gift.reason} />
-      <GiftTags categoryId={gift.categoryId} note={note} />
+      <GiftTags gift={gift} note={note} audience={audience} />
       {gift.url && <StoreLink url={gift.url} giftName={gift.name} />}
     </div>
   );

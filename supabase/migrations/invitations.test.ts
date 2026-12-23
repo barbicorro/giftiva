@@ -81,7 +81,9 @@ describe("invitaciones", () => {
   test("si la cuenta falla, el código sigue sirviendo", async () => {
     const invitation = await createCode();
     await expect(signUp(B, { invitation })).rejects.toThrow(/duplicate key/);
-    expect(await anon(FIND, [invitation])).toEqual([{ inviter_name: "Ana" }]);
+    expect(await anon(FIND, [invitation])).toEqual([
+      { inviter_id: A, inviter_name: "Ana" },
+    ]);
   });
 
   test("la primera cuenta no necesita código", async () => {

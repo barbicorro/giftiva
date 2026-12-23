@@ -23,6 +23,9 @@ export function createUsersRepository(db: SupabaseClient): UsersRepository {
       return rows.map(toUser);
     },
 
+    findCommonFriendIds: (personId) =>
+      readRows<string>(db.rpc("common_friends", { person: personId })),
+
     async findAvatarPath(id) {
       const [row] = await readRows<Pick<UserRow, "avatar_path">>(
         table().select("avatar_path").eq("id", id),
@@ -34,5 +37,8 @@ export function createUsersRepository(db: SupabaseClient): UsersRepository {
       writeRow(db, () =>
         table().update(toUserRow(changes)).eq("id", id).select("id"),
       ),
+
+    removeFriend: (friendId) =>
+      writeRow(db, () => db.rpc("remove_friend", { friend: friendId })),
   };
 }

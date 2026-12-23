@@ -20,7 +20,7 @@ export function IconButton({
       type={type}
       aria-label={label}
       className={cx(
-        "grid size-11 flex-none place-items-center rounded-full transition-colors not-disabled:hover:bg-current/10",
+        "grid size-11 flex-none place-items-center rounded-full transition-colors not-disabled:hover:text-paper",
         className,
       )}
       {...props}

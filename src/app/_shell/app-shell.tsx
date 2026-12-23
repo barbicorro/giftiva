@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { NewGift } from "@/modules/gifts";
 import { usePeople, usePerson } from "@/modules/users";
 import { personPath } from "@/modules/users/users.routes";
 import { themeStyle } from "@/shared/theme/theme";
@@ -30,7 +31,8 @@ export function AppShell({ viewerId, children }: AppShellProps) {
       <meta name="theme-color" content={theme.paper} />
       <TopBar viewer={viewer} items={items} />
       <main className="flex flex-1 flex-col">{children}</main>
-      <TabBar viewerId={viewerId} items={items} />
+      <TabBar items={items} />
+      <NewGift viewerId={viewerId} />
     </div>
   );
 }

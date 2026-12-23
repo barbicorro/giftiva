@@ -1,9 +1,22 @@
+import type { Cursor } from "@/core/pagination/page";
 import type { Result } from "@/core/result";
 
-import type { Gift, GiftInput } from "./gift.entity";
+import type { Gift, GiftInput, GiftsSummary } from "./gift.entity";
+
+export type GiftsFilter = {
+  ownerId: string;
+  /** Sin mayúsculas ni tildes. Vacío no filtra. */
+  search: string;
+  /** Vacío no filtra. */
+  categoryIds: string[];
+  before: Cursor | null;
+  limit: number;
+};
 
 export interface GiftsRepository {
-  findByOwner(ownerId: string): Promise<Gift[]>;
+  /** De lo más nuevo a lo más viejo. */
+  find(filter: GiftsFilter): Promise<Gift[]>;
+  summarize(ownerId: string): Promise<GiftsSummary>;
   findPhotoPath(id: string): Promise<string | null>;
   create(ownerId: string, input: GiftInput): Promise<Result<null>>;
   update(id: string, input: GiftInput): Promise<Result<null>>;

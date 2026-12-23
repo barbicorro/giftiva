@@ -1,26 +1,18 @@
 import { infiniteQueryOptions } from "@tanstack/react-query";
 
+import { type Cursor, cursorParams, type Page } from "@/core/pagination/page";
 import { fetchJson } from "@/core/tanstack-query/fetch-json";
 
-import type {
-  ActivityCursor,
-  ActivityPage,
-} from "../../domain/activity.entity";
+import type { Activity } from "../../domain/activity.entity";
 
-function urlOf(before: ActivityCursor | null): string {
-  if (!before) return "/api/feed";
-  const params = new URLSearchParams({
-    before: before.createdAt,
-    beforeId: before.id,
-  });
-  return `/api/feed?${params}`;
-}
+const urlOf = (before: Cursor | null) =>
+  `/api/feed?${new URLSearchParams(cursorParams(before))}`;
 
 export const feedQueryOptions = () =>
   infiniteQueryOptions({
     queryKey: ["feed"],
-    queryFn: ({ pageParam }: { pageParam: ActivityCursor | null }) =>
-      fetchJson<ActivityPage>(urlOf(pageParam)),
+    queryFn: ({ pageParam }: { pageParam: Cursor | null }) =>
+      fetchJson<Page<Activity>>(urlOf(pageParam)),
     initialPageParam: null,
     getNextPageParam: (page) => page.next,
   });

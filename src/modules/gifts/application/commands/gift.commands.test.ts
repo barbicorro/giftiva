@@ -4,18 +4,22 @@ import type { ImageChange } from "@/core/images/image";
 import { createTestImageStore } from "@/core/images/test-image-store";
 import { fail, ok, type Result } from "@/core/result";
 
+import type { GiftInput } from "../../domain/gift.entity";
 import type { GiftsRepository } from "../../domain/gifts-repository.interface";
 import { deleteGift } from "./delete-gift.command";
 import { saveGift } from "./save-gift.command";
 
 const OLD = "old.jpg";
 const NEW = "new.jpg";
-const gift = {
+const gift: GiftInput = {
   name: "Libro",
   url: null,
   reason: null,
   price: null,
   categoryId: null,
+  visibility: "friends",
+  viewerIds: [],
+  isSurprise: false,
 };
 const replace: ImageChange = {
   kind: "replace",
@@ -25,7 +29,11 @@ const replace: ImageChange = {
 function fakes(written: Result<null> = ok(null)) {
   const write = async () => written;
   const gifts = {
-    findByOwner: vi.fn<GiftsRepository["findByOwner"]>(async () => []),
+    find: vi.fn<GiftsRepository["find"]>(async () => []),
+    summarize: vi.fn<GiftsRepository["summarize"]>(async () => ({
+      total: 0,
+      categoryIds: [],
+    })),
     findPhotoPath: vi.fn<GiftsRepository["findPhotoPath"]>(async () => OLD),
     create: vi.fn<GiftsRepository["create"]>(write),
     update: vi.fn<GiftsRepository["update"]>(write),

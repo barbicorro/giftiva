@@ -1,15 +1,17 @@
-import { signInAction } from "../actions/auth.actions";
-import { AuthForm, EmailField, PasswordField } from "./auth-form";
+import { RedirectForm } from "@/shared/ui/forms/redirect-form";
 
-export function LoginForm() {
+import { signInAction } from "../actions/auth.actions";
+import { EmailField, PasswordField } from "./auth-fields";
+
+export function LoginForm({ invitation }: { invitation: string | null }) {
   return (
-    <AuthForm
-      action={signInAction}
+    <RedirectForm
+      action={signInAction.bind(null, invitation)}
       submitLabel="Entrar"
       pendingLabel="Entrando…"
     >
       <EmailField />
       <PasswordField autoComplete="current-password" />
-    </AuthForm>
+    </RedirectForm>
   );
 }

@@ -1,4 +1,4 @@
-import { Gift, Settings } from "lucide-react";
+import { Gift, UserPen } from "lucide-react";
 import Link from "next/link";
 
 import { SignOutButton } from "@/modules/auth";
@@ -25,8 +25,8 @@ export function AccountMenu({ viewer }: { viewer: ThemedUser }) {
         Mi lista
       </Link>
       <Link href={SETTINGS_PATH} className={MENU_ITEM}>
-        <Settings aria-hidden="true" className="size-5" />
-        Ajustes
+        <UserPen aria-hidden="true" className="size-5" />
+        Editar perfil
       </Link>
       <SignOutButton className={MENU_ITEM} />
     </Menu>

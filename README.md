@@ -1,6 +1,6 @@
 # Giftiva
 
-Giftiva is a private wish list app for a small group of people. Each person saves the gifts and tastes they like, sees everyone else's list and follows what is new in a feed. New people join with an invitation link.
+Giftiva is a private wish list app for a small group of people. Each person saves the gifts and tastes they like, sees the lists of their friends and follows what is new in a feed. People become friends with an invitation link.
 
 It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in Spanish.
 
@@ -9,11 +9,13 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | Part | What you can do |
 | --- | --- |
 | Feed | See what your friends added and open their list from there |
-| Gifts | Save a photo, price, link, reason and category, then search and filter them |
-| Lists of other people | Add a gift idea to someone else's list, with your name on it |
-| Profile | Set your photo, name, color, sizes, tastes and notes |
+| Gifts | Save a photo, price, link, reason and category, then search and filter them. See them as cards or as a list |
+| Visibility | Show each gift to all your friends, to some of them or to nobody |
+| Surprises | Save an idea for a friend that they never see and plan it with the friends you choose |
+| Friends | See the list of a friend, add a gift idea with your name on it or stop being friends |
+| Profile | Set your photo, name, sizes, tastes, notes and the color and pattern of your paper |
 | Categories | Pick one of 20 fixed categories, such as books, art or video games |
-| Invitations | Copy a link that works for one person and expires after 7 days |
+| Invitations | Copy a link that makes you friends with one person, who can have an account or create one. It expires after 7 days |
 
 ## Screenshots
 
@@ -21,19 +23,22 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 
 ![Feed on a computer, with what friends added](docs/images/feed.png)
 
-| Feed | Profile | Edit a gift |
-| --- | --- | --- |
-| ![Feed on a phone](docs/images/feed-phone.png) | ![Profile on a phone](docs/images/profile-phone.png) | ![Gift form with the category list open](docs/images/gift-form.png) |
+| Feed | Profile | Edit a gift | Edit your profile |
+| --- | --- | --- | --- |
+| ![Feed on a phone](docs/images/feed-phone.png) | ![Profile on a phone](docs/images/profile-phone.png) | ![Gift form with the friends who can see the gift](docs/images/gift-form.png) | ![Form to edit your profile, with your paper at the top](docs/images/edit-profile-phone.png) |
 
 ## Before you deploy this version
 
 > [!IMPORTANT]
-> The production database needs three migrations that have **not** been run yet. Run them before you deploy, because the new code fails without them.
+> The production database needs these six migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
 
-1. Open **SQL Editor** in the Supabase project and run each file once, in this order:
+1. Open **SQL Editor** in the Supabase project and run each pending file once, in this order:
    1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
    2. [`20261223130000_invitaciones_y_novedades.sql`](supabase/migrations/20261223130000_invitaciones_y_novedades.sql)
    3. [`20261223140000_precio.sql`](supabase/migrations/20261223140000_precio.sql)
+   4. [`20261224120000_amistades_y_visibilidad.sql`](supabase/migrations/20261224120000_amistades_y_visibilidad.sql)
+   5. [`20261224130000_patron_del_papel.sql`](supabase/migrations/20261224130000_patron_del_papel.sql)
+   6. [`20261224140000_paginado_de_regalos.sql`](supabase/migrations/20261224140000_paginado_de_regalos.sql)
 2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them anyone could create an account.
 3. Deploy the app.
 4. Delete this section.

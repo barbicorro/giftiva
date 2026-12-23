@@ -8,7 +8,11 @@ function form(values: Record<string, string>): FormData {
   return data;
 }
 
-const gift = (values: Record<string, string>) => parseGift(form(values));
+const gift = (values: Record<string, string>) =>
+  parseGift(form({ visibility: "friends", ...values }));
+
+const ANA = "00000000-0000-0000-0000-00000000000a";
+const BETO = "00000000-0000-0000-0000-00000000000b";
 
 const longUrl = (length: number) => "https://t.com/".padEnd(length, "a");
 
@@ -22,7 +26,58 @@ describe("parseGift", () => {
         reason: null,
         price: null,
         categoryId: null,
+        visibility: "friends",
+        viewerIds: [],
+        isSurprise: false,
       },
+    });
+  });
+
+  test("acepta un regalo privado", () => {
+    expect(gift({ name: "Libro", visibility: "private" })).toMatchObject({
+      ok: true,
+      data: { visibility: "private" },
+    });
+  });
+
+  test("guarda a quiénes eligió, y los olvida si ya no hace falta", () => {
+    const data = form({ name: "Libro", visibility: "chosen" });
+    data.append("viewer_ids", ANA);
+    data.append("viewer_ids", BETO);
+    expect(parseGift(data)).toMatchObject({
+      ok: true,
+      data: { visibility: "chosen", viewerIds: [ANA, BETO] },
+    });
+    data.set("visibility", "friends");
+    expect(parseGift(data)).toMatchObject({
+      ok: true,
+      data: { viewerIds: [] },
+    });
+  });
+
+  test.each<Record<string, string>>([{}, { viewer_ids: "x" }])(
+    "pide al menos una persona válida: %j",
+    (viewers) => {
+      expect(gift({ name: "Libro", visibility: "chosen", ...viewers })).toEqual(
+        {
+          ok: false,
+          error: "Elegí al menos una persona.",
+        },
+      );
+    },
+  );
+
+  test("lee si es una sorpresa", () => {
+    expect(gift({ name: "Libro", is_surprise: "on" })).toMatchObject({
+      ok: true,
+      data: { isSurprise: true },
+    });
+  });
+
+  test.each(["", "public"])("rechaza la visibilidad %j", (visibility) => {
+    expect(gift({ name: "Libro", visibility })).toEqual({
+      ok: false,
+      error: "Elegí quién lo ve.",
     });
   });
 

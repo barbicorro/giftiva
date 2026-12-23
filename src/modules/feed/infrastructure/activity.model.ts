@@ -12,12 +12,13 @@ export type ActivityRow = {
   price: number | null;
   photo_path: string | null;
   category_id: string | null;
+  is_surprise: boolean;
   icon: string | null;
   created_at: string;
 };
 
 export const ACTIVITY_COLUMNS =
-  "id, kind, actor_id, owner_id, title, reason, price, photo_path, category_id, icon, created_at";
+  "id, kind, actor_id, owner_id, title, reason, price, photo_path, category_id, is_surprise, icon, created_at";
 
 export function toActivity(row: ActivityRow): Activity {
   const base = {
@@ -36,6 +37,7 @@ export function toActivity(row: ActivityRow): Activity {
       price: row.price,
       photoPath: row.photo_path,
       categoryId: row.category_id,
+      isSurprise: row.is_surprise,
     };
   }
   if (row.kind === "like") {

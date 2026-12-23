@@ -1,30 +1,30 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import type { Gift } from "../../domain/gift.entity";
 import { NEW_GIFT_PARAM } from "../../gifts.routes";
+import { useSheetParam } from "./use-sheet-param";
 
 /**
- * Qué regalo tiene abierta su hoja. El nuevo vive en la dirección, para que el
- * botón de la barra lo abra desde cualquier pantalla y "atrás" lo cierre.
+ * Qué regalo tiene abierta su hoja. Guarda el regalo y no su id: al editarlo
+ * puede dejar de coincidir con lo que se busca, y la hoja se cerraría sola.
  */
-export function useGiftEditor(gifts: Gift[]) {
-  const isNew = useSearchParams().has(NEW_GIFT_PARAM);
-  const [openId, setOpenId] = useState<string | null>(null);
-  const gift = isNew ? undefined : gifts.find(({ id }) => id === openId);
+export function useGiftEditor() {
+  const creation = useSheetParam(NEW_GIFT_PARAM);
+  const [edited, setEdited] = useState<Gift>();
+  const gift = creation.isOpen ? undefined : edited;
 
   function close() {
-    setOpenId(null);
-    if (isNew) window.history.replaceState(null, "", window.location.pathname);
+    setEdited(undefined);
+    if (creation.isOpen) creation.close();
   }
 
   return {
     gift,
-    isOpen: isNew || gift !== undefined,
-    create: () => window.history.pushState(null, "", `?${NEW_GIFT_PARAM}`),
-    edit: setOpenId,
+    isOpen: creation.isOpen || gift !== undefined,
+    create: creation.open,
+    edit: setEdited,
     close,
   };
 }

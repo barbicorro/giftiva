@@ -2,47 +2,51 @@
 
 import { usePeople } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
-import { Button } from "@/shared/ui/actions/button";
+import { LoadMore } from "@/shared/ui/actions/load-more";
 import { EmptyState } from "@/shared/ui/layout/empty-state";
 import { PageTitle } from "@/shared/ui/layout/page-title";
+import { useViewMode } from "@/shared/view-mode/view-mode-provider";
+import { ViewToggle } from "@/shared/view-mode/view-toggle";
 
 import { FeedPost } from "../components/feed-post";
 import { useFeed } from "../hooks/use-feed";
 
 export function FeedView({ viewerId }: { viewerId: string }) {
   const people = usePeople();
-  const { posts, hasMore, isLoadingMore, loadMore } = useFeed();
+  const { posts, more } = useFeed();
+  const { mode } = useViewMode();
 
   return (
     <section aria-labelledby="novedades">
-      <PageTitle id="novedades">Novedades</PageTitle>
+      <div className="flex items-center justify-between gap-4">
+        <PageTitle id="novedades">Novedades</PageTitle>
+        <ViewToggle />
+      </div>
       {posts.length === 0 && (
         <EmptyState>
           Acá vas a ver lo que agreguen tus amigos. Invitá a alguien para
           empezar.
         </EmptyState>
       )}
-      <ul className="mt-6 grid grid-flow-dense gap-x-6 gap-y-10 empty:hidden sm:grid-cols-2">
+      <ul
+        className={cx(
+          "mt-6 empty:hidden",
+          mode === "cards"
+            ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-6 gap-y-10"
+            : "divide-y divide-line/30",
+        )}
+      >
         {posts.map((post) => (
-          <li
+          <FeedPost
             key={post.id}
-            // Lo que no tiene foto ocupa toda la fila, para no dejar un hueco.
-            className={cx("min-w-0", post.kind !== "gift" && "sm:col-span-2")}
-          >
-            <FeedPost post={post} people={people} viewerId={viewerId} />
-          </li>
+            post={post}
+            people={people}
+            viewerId={viewerId}
+            mode={mode}
+          />
         ))}
       </ul>
-      {hasMore && (
-        <Button
-          variant="secondary"
-          className="mt-5 w-full"
-          disabled={isLoadingMore}
-          onClick={loadMore}
-        >
-          {isLoadingMore ? "Cargando…" : "Ver más"}
-        </Button>
-      )}
+      <LoadMore {...more} />
     </section>
   );
 }

@@ -15,7 +15,7 @@ export type SaveSettingsInput = SettingsInput & {
 
 export function saveSettings(
   { users, images }: Deps,
-  { userId, avatar, name, color, sizes }: SaveSettingsInput,
+  { userId, avatar, ...changes }: SaveSettingsInput,
 ): Promise<Result<null>> {
   return saveWithImage(
     images,
@@ -24,6 +24,6 @@ export function saveSettings(
       change: avatar,
       findCurrent: () => users.findAvatarPath(userId),
     },
-    (avatarPath) => users.update(userId, { name, color, sizes, avatarPath }),
+    (avatarPath) => users.update(userId, { ...changes, avatarPath }),
   );
 }

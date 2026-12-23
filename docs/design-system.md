@@ -39,6 +39,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `SectionHeading` | Section title |
 | `Field`, `Input`, `Textarea`, `CountedTextarea` | Form fields |
 | `Select` | One option in a form |
+| `Checkbox` | Yes or no option with a hint |
 | `MultiSelect` | Several options, such as a filter |
 | `Chip`, `ChipButton` | A taste, read-only or editable |
 | `Tag` | Short read-only fact without a background, such as the category of a gift |
@@ -46,20 +47,25 @@ They are in `src/shared/ui/`, grouped by use.
 | `Photo` | Saved image |
 | `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs |
 | `EntityIcon` | Library icon or uploaded icon |
+| `LoadMore` | Loads the next page near the end of a list |
+| `Toast` | Short notice when the result of an action is not on the screen |
 | `Sheet` | Panel with a form. `removal` adds the delete button |
 | `Dialog` | Small box in the middle of the screen |
+| `RedirectForm` | Form that ends on another page |
+| `WrappedCard` | Full page without the menu, such as the login |
 | `StatusScreen` | Page that only shows a notice, such as an error |
 | `ConfirmDialog` | Question before an action that cannot be undone |
 | `DeleteButton` | Delete action that opens a `ConfirmDialog` |
 | `Menu` | Button that opens a short list of links and actions |
 | `InfoBlock` | One topic inside a panel |
-| `SettingsRow` | Settings section with its title at the side |
 | `SearchInput` | Search field |
 | `FormError` | Error message |
 | `EmptyState` | Empty list |
 | `PaperBanner` | Header with the paper of a person, its ribbon and its bow |
 | `ToggleChevron` | Arrow of something that opens and closes |
-| `Bow`, `WrappingPaper`, `GiftIcon` | Wrapping paper artwork |
+| `Logo` | Name of the app with a wrapped G as its first letter. It goes on `bg-paper` because the ribbon is a cut |
+| `AppIcon` | The wrapped G for the browser tab and the home screen |
+| `Bow`, `WrappingPaper` | Wrapping paper artwork |
 
 ## Button variants
 
@@ -68,7 +74,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `primary` | Main action, in the color of the person |
 | `secondary` | Alternative to the main action |
 | `inverse` | Action on a colored background |
-| `ghost` | Minor action, such as cancel or edit |
+| `ghost` | Minor action, such as cancel or edit. It has no background and takes the color of the person on hover |
 | `danger` | Confirmed delete inside a `ConfirmDialog` |
 | `danger-ghost` | Button that opens the delete question |
 
@@ -82,8 +88,22 @@ The navigation uses the color of the person who is signed in. On a profile the w
 
 Use `PaperBanner` once per page at most because several patterns together are hard to read. Everything else sits directly on white. Photos and gifts bring the color.
 
+## Paper
+
+Each person chooses a color and a pattern. The colors are in `src/shared/theme/theme.ts` and the patterns are in `src/shared/theme/patterns.ts`. Each color brings a pattern for people who have not chosen one, and none of those is `flores`.
+
+To add a pattern, add it to `PATTERNS` and draw its tile in `src/shared/ui/artwork/paper-tiles.tsx`. The tile must join with itself on its four sides. The database accepts any lowercase name, so a new pattern needs no migration.
+
+## Cards and list
+
+Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture and its title. The number of columns depends on the space that is free, and not on the device.
+
+`ViewToggle` switches the feed and the gifts between cards and a list. `useViewMode` reads the choice, and a cookie keeps it so the server renders the right view from the start.
+
 ## Rules
 
+- The gift is what people look at first. Who added it and when is context, so it stays small.
+- Minor actions on a card appear on hover or with the keyboard. Touch screens always show them.
 - Touch controls are at least 44 px high.
 - Fields use text of at least 16 px because iPhones zoom in on smaller text.
 - Every icon button has an accessible name.

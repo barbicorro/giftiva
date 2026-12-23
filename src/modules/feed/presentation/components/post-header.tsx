@@ -1,23 +1,33 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { personPath } from "@/modules/users";
-import { PersonAvatar, type ThemedUser } from "@/modules/users";
+import { PersonAvatar, personPath, type ThemedUser } from "@/modules/users";
+import type { ViewMode } from "@/shared/view-mode/view-mode";
 
 import { timeAgo } from "../time-ago";
 
-type PostHeaderProps = { actor: ThemedUser; text: string; createdAt: string };
+type PostHeaderProps = {
+  actor: ThemedUser;
+  text: string;
+  createdAt: string;
+  mode: ViewMode;
+};
 
-export function PostHeader({ actor, text, createdAt }: PostHeaderProps) {
+/** Quién y cuándo, en chico: lo que importa es lo que agregó. */
+export function PostHeader(props: PostHeaderProps) {
+  const { actor, text, createdAt, mode } = props;
   const [now] = useState(Date.now);
 
   return (
-    <div className="flex items-center gap-3">
-      <PersonAvatar person={actor} size="md" />
-      <p className="min-w-0 leading-snug">
+    <div className="flex items-center gap-2.5 text-sm leading-snug">
+      {/* En una lista angosta, al lado de la foto no entran los dos. */}
+      <span className={mode === "list" ? "max-sm:hidden" : undefined}>
+        <PersonAvatar person={actor} size="base" />
+      </span>
+      <p className="min-w-0 text-ink-soft">
         <Link
           href={personPath(actor.id)}
-          className="font-bold underline-offset-4 hover:underline"
+          className="relative z-10 font-bold text-ink underline-offset-4 hover:underline"
         >
           {actor.name}
         </Link>{" "}
@@ -26,7 +36,7 @@ export function PostHeader({ actor, text, createdAt }: PostHeaderProps) {
         <time
           dateTime={createdAt}
           suppressHydrationWarning
-          className="block text-sm text-ink-soft"
+          className="block text-xs first-letter:uppercase"
         >
           {timeAgo(createdAt, now)}
         </time>

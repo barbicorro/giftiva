@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { createServerSupabase } from "@/core/supabase/server";
+import { invitationPath } from "@/modules/invitations";
 
 import { parseSignIn } from "../../application/schemas/sign-in.schema";
 import { parseSignUp } from "../../application/schemas/sign-up.schema";
@@ -10,6 +11,7 @@ import { createAuthModule } from "../../auth.module";
 import { HOME_PATH, LOGIN_PATH } from "../../auth.routes";
 
 export async function signInAction(
+  invitation: string | null,
   _previous: string | null,
   form: FormData,
 ): Promise<string | null> {
@@ -19,7 +21,7 @@ export async function signInAction(
   const auth = createAuthModule(await createServerSupabase());
   const result = await auth.signIn(credentials.data);
   if (!result.ok) return result.error;
-  return redirect(HOME_PATH);
+  return redirect(invitation ? invitationPath(invitation) : HOME_PATH);
 }
 
 export async function signUpAction(

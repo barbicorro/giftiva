@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 
-import { GiftIcon } from "@/shared/ui/artwork/gift-icon";
+import { AppIcon } from "@/shared/ui/artwork/logo";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 export default function AppleIcon() {
-  return new ImageResponse(<GiftIcon size={size.width} />, size);
+  return new ImageResponse(<AppIcon size={size.width} />, size);
 }

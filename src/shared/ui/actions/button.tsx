@@ -20,9 +20,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
   secondary:
     "border-2 border-line bg-white text-ink not-disabled:hover:bg-paper-soft",
   inverse: "bg-white text-ink not-disabled:hover:bg-paper-soft",
-  ghost: "not-disabled:hover:bg-current/10",
+  ghost: "not-disabled:hover:text-paper",
   danger: "bg-danger text-white not-disabled:hover:bg-danger/90",
-  "danger-ghost": "text-danger not-disabled:hover:bg-danger-soft",
+  "danger-ghost": "text-danger underline-offset-4 not-disabled:hover:underline",
 };
 
 const SIZES = {

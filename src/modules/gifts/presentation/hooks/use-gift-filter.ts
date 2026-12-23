@@ -2,18 +2,25 @@
 
 import { useState } from "react";
 
-import type { Gift } from "../../domain/gift.entity";
-import { filterGifts } from "../filter-gifts";
+import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 
-export function useGiftFilter(gifts: Gift[]) {
+import type { GiftCriteria } from "./gifts.query-options";
+
+const TYPING_MS = 250;
+
+export function useGiftFilter(availableIds: string[]) {
   const [search, setSearch] = useState("");
   const [picked, setSelectedIds] = useState<string[]>([]);
-  const availableIds = gifts.flatMap(({ categoryId }) => categoryId ?? []);
   // Al borrar el último regalo de una categoría elegida, deja de filtrar.
-  const selectedIds = picked.filter((id) => availableIds.includes(id));
+  const available = (id: string) => availableIds.includes(id);
+  const selectedIds = picked.filter(available);
+  const criteria: GiftCriteria = {
+    search: useDebouncedValue(search, TYPING_MS).trim(),
+    categoryIds: selectedIds,
+  };
 
   return {
-    visible: filterGifts(gifts, { search, categoryIds: selectedIds }),
+    criteria,
     search,
     setSearch,
     availableIds,

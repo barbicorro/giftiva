@@ -1,5 +1,14 @@
+/**
+ * El dueño de la lista y quien lo anotó lo ven siempre. Esto dice quién más:
+ * todos los amigos del dueño, los de `viewerIds` o nadie.
+ */
+export const VISIBILITIES = ["friends", "chosen", "private"] as const;
+
+export type Visibility = (typeof VISIBILITIES)[number];
+
 export type Gift = {
   id: string;
+  createdAt: string;
   name: string;
   url: string | null;
   reason: string | null;
@@ -9,12 +18,26 @@ export type Gift = {
   categoryId: string | null;
   /** Null si quien lo anotó ya no tiene cuenta. */
   addedBy: string | null;
+  visibility: Visibility;
+  viewerIds: string[];
+  /** El dueño de la lista no lo ve. */
+  isSurprise: boolean;
 };
 
 /** `photoPath` sin definir deja la foto que ya tenía. */
 export type GiftInput = Pick<
   Gift,
-  "name" | "url" | "reason" | "price" | "categoryId"
+  | "name"
+  | "url"
+  | "reason"
+  | "price"
+  | "categoryId"
+  | "visibility"
+  | "viewerIds"
+  | "isSurprise"
 > & {
   photoPath?: string | null;
 };
+
+/** Lo que se sabe de la lista entera sin traer todos los regalos. */
+export type GiftsSummary = { total: number; categoryIds: string[] };

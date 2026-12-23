@@ -1,41 +1,45 @@
 import type { ThemedUser } from "@/modules/users";
-import { Chip } from "@/shared/ui/display/chip";
-import { EntityIcon } from "@/shared/ui/display/entity-icon";
+import { cx } from "@/shared/styles/cx";
+import type { ViewMode } from "@/shared/view-mode/view-mode";
 
 import { describePost } from "../describe-post";
-import type { LikesPost, Post } from "../group-activity";
+import type { Post } from "../group-activity";
 import { GiftPost } from "./gift-post";
+import { LikesPost } from "./likes-post";
+import { PersonPost } from "./person-post";
 import { PostHeader } from "./post-header";
 
-type FeedPostProps = { post: Post; people: ThemedUser[]; viewerId: string };
+type FeedPostProps = {
+  post: Post;
+  people: ThemedUser[];
+  viewerId: string;
+  mode: ViewMode;
+};
 
-export function FeedPost({ post, people, viewerId }: FeedPostProps) {
+export function FeedPost(props: FeedPostProps) {
+  const { post, people, viewerId, mode } = props;
   const actor = people.find(({ id }) => id === post.actorId);
   const owner = people.find(({ id }) => id === post.ownerId);
   // Alguien que entró recién puede no estar todavía entre las personas.
   if (!actor || !owner) return null;
 
-  return (
-    <article className="flex flex-col gap-3">
-      <PostHeader
-        actor={actor}
-        text={describePost(post, { owner, viewerId })}
-        createdAt={post.createdAt}
-      />
-      {post.kind === "gift" && <GiftPost gift={post} />}
-      {post.kind === "likes" && <LikeChips likes={post.likes} />}
-    </article>
+  const header = (
+    <PostHeader
+      actor={actor}
+      text={describePost(post, { owner, viewerId })}
+      createdAt={post.createdAt}
+      mode={mode}
+    />
   );
-}
+  const frame = { mode, header };
 
-function LikeChips({ likes }: Pick<LikesPost, "likes">) {
   return (
-    <ul className="flex flex-wrap gap-2">
-      {likes.map(({ id, label, icon }) => (
-        <li key={id} className="max-w-full">
-          <Chip icon={icon && <EntityIcon icon={icon} />}>{label}</Chip>
-        </li>
-      ))}
-    </ul>
+    <li className={cx("min-w-0", mode === "list" && "py-6 first:pt-0")}>
+      {post.kind === "gift" && <GiftPost {...frame} gift={post} />}
+      {post.kind === "likes" && (
+        <LikesPost {...frame} post={post} owner={owner} />
+      )}
+      {post.kind === "person" && <PersonPost {...frame} person={actor} />}
+    </li>
   );
 }

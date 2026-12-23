@@ -1,12 +1,13 @@
 import { PERSON_NAME_MAX_LENGTH } from "@/modules/users";
+import { RedirectForm } from "@/shared/ui/forms/redirect-form";
 
 import { PASSWORD_MIN_LENGTH } from "../../application/schemas/sign-up.schema";
 import { signUpAction } from "../actions/auth.actions";
-import { AuthForm, EmailField, KeptField, PasswordField } from "./auth-form";
+import { EmailField, KeptField, PasswordField } from "./auth-fields";
 
 export function SignUpForm({ invitation }: { invitation: string }) {
   return (
-    <AuthForm
+    <RedirectForm
       action={signUpAction.bind(null, invitation)}
       submitLabel="Crear cuenta"
       pendingLabel="Creando…"
@@ -22,6 +23,6 @@ export function SignUpForm({ invitation }: { invitation: string }) {
         autoComplete="new-password"
         minLength={PASSWORD_MIN_LENGTH}
       />
-    </AuthForm>
+    </RedirectForm>
   );
 }

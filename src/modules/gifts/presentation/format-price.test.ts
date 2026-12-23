@@ -16,6 +16,7 @@ test.each([45_000, 1250.5, 0.25, 9_999_999, null])(
   (price) => {
     const form = new FormData();
     form.set("name", "Libro");
+    form.set("visibility", "friends");
     form.set("price", priceToText(price));
     expect(parseGift(form)).toMatchObject({ ok: true, data: { price } });
   },

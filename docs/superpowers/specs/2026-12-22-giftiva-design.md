@@ -21,10 +21,11 @@ La intención (acertar con los regalos sin tener que preguntar) es una suposici�
 - **Íconos:** uno de la librería o una imagen propia, para los gustos.
 - **Imágenes:** quedan en un bucket privado. Acepta JPG y PNG de hasta 1 MB. Sube quien tiene sesión, a su nombre. Borra quien subió la imagen o el dueño de la lista.
 - **Párrafo:** un texto libre por persona, de hasta 1000 letras, junto a los gustos.
-- **Configuración:** color de la lista (10 opciones) y talles opcionales.
+- **Configuración:** color (10 opciones) y patrón (8 opciones) del papel, y talles opcionales.
+- **Vistas:** novedades y regalos se ven como tarjetas o como lista. Se cargan de a páginas.
 - **Regalos anotados:** cualquiera puede anotar un regalo en la lista de otra persona. El dueño lo ve, con el nombre de quien lo anotó.
 - **Papeles:** el dibujo de cada regalo sale de su id, combinando 8 tramas y 10 colores.
-- **Permisos:** toda persona con sesión ve todo. Cada una edita solo lo suyo, y los regalos que anotó en otras listas.
+- **Permisos:** cada persona ve lo suyo y lo de sus amigos. Cada regalo lo ven todos los amigos, algunos elegidos o nadie más. Una sorpresa no la ve el dueño de la lista. Cada una edita solo lo suyo, y los regalos que anotó en otras listas.
 - **Regalos recibidos:** no hay marcas de comprado ni reservado. El dueño borra lo que ya recibió.
 
 ## Qué no hace
@@ -53,7 +54,7 @@ La intención (acertar con los regalos sin tener que preguntar) es una suposici�
 
 - Next (App Router), TypeScript, Tailwind y Supabase.
 - Login con email y contraseña. Las cuentas se crean a mano en Supabase.
-- Cuatro tablas: personas, regalos, gustos y categorías. Cada regalo y cada gusto tiene un dueño. Las categorías son de todos.
+- Las tablas principales son personas, regalos, gustos, categorías y amistades. Cada regalo y cada gusto tiene un dueño. Las categorías son de todos.
 - Los permisos se aplican con row level security en la base, no solo en la pantalla.
 - Los links aceptan solo `http` y `https`.
 - Una visita automática diaria consulta la base para reducir el riesgo de que Supabase pause el proyecto por falta de uso.

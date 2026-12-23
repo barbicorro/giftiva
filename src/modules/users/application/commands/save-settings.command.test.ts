@@ -13,6 +13,7 @@ const settings: SaveSettingsInput = {
   userId: "ana",
   name: "Ana",
   color: "verde",
+  pattern: "rayas",
   sizes: { top: "M", pants: null, shoes: null },
   avatar: {
     kind: "replace",
@@ -24,8 +25,10 @@ function fakes(saved: Result<null>) {
   const update = vi.fn<UsersRepository["update"]>(async () => saved);
   const users: UsersRepository = {
     findAll: async () => [],
+    findCommonFriendIds: async () => [],
     findAvatarPath: async () => OLD_PATH,
     update,
+    removeFriend: async () => ok(null),
   };
   const images = createTestImageStore(ok(NEW_PATH));
   return { deps: { users, images }, update, remove: images.remove };
@@ -39,6 +42,7 @@ describe("saveSettings", () => {
     expect(update).toHaveBeenCalledWith("ana", {
       name: "Ana",
       color: "verde",
+      pattern: "rayas",
       sizes: settings.sizes,
       avatarPath: NEW_PATH,
     });
