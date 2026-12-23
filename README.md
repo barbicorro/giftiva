@@ -104,3 +104,4 @@ If the Supabase CLI cannot find Colima, set `DOCKER_HOST` to the socket that `co
 - [Architecture](docs/architecture.md)
 - [Design system](docs/design-system.md)
 - [Deployment](docs/deployment.md)
+- [Tech debt](docs/technical/TECH_DEBT.md)
