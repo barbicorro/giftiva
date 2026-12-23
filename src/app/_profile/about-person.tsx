@@ -24,7 +24,7 @@ export function AboutPerson({ person, isMine }: AboutPersonProps) {
   const title = isMine ? "Sobre vos" : `Sobre ${person.name}`;
 
   return (
-    <aside className="min-w-0 border-y border-line/30 py-2 lg:sticky lg:top-24 lg:order-last lg:self-start lg:border-y-0 lg:border-l lg:py-0 lg:pl-10">
+    <aside className="border-y border-line/30 py-2 lg:border-y-0 lg:border-l lg:py-0 lg:pl-10">
       <Title as="h2">
         <button
           type="button"

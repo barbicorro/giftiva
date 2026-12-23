@@ -13,10 +13,8 @@ Use the tokens from `src/shared/styles/tokens.css` instead of hex colors.
 | Person | `paper`, `paper-dark`, `paper-soft`, `ribbon` | Color of the list on screen |
 | Radius | `rounded-control`, `rounded-card`, `rounded-panel` | Controls, cards and panels |
 | Font | `font-sans`, `font-display` | Text and titles |
-| Size | `text-title`, `text-subtitle` | The two variants of `Title`. Use the component instead of these classes |
-| Space | `section`, `heading`, `gutter`, `page` | Between sections or cards, from a title to its content, and the sides and the top and bottom of a page, such as `gap-section` and `mb-heading` |
 
-Sizes and spaces that change on a computer change inside the token, in `tokens.css`. Components use the token and never repeat its value for a breakpoint.
+Sizes and spaces use the scale of Tailwind, such as `text-2xl` or `gap-10`. Add a token only for what Tailwind does not have, like the colors of the app. A size that changes on a computer goes in the shared component, so it is written once. `Page`, `Section` and `Stack` already leave the space around titles and between sections.
 
 `themeStyle(theme)` from `@/shared/theme/theme` sets the person tokens. Without a person, the defaults come from `:root` in `globals.css`.
 
@@ -36,7 +34,10 @@ They are in `src/shared/ui/`, grouped by use.
 | Component | Use |
 | --- | --- |
 | `Title` | Every title in the app. `title` is for a page, a section or a sheet, and `subtitle` is for a card, a row or a block. `as` sets the level of the heading and does not change how it looks |
-| `TitleBar` | `Title` of a page or section with an optional count and one action at its side |
+| `Page` | Content of a page, lined up with the top bar and with the same space around it. It takes no classes, because it is the same everywhere |
+| `WithAside` | Content with a column at its side on a computer. On a phone the side goes first |
+| `Section` | Part of a page with its title, an optional count and one action at its side |
+| `Stack` | Sections one below the other at the same distance. `Page` is already one |
 | `Button` | Action on this page |
 | `ButtonLink` | Link that looks like a button |
 | `IconButton` | Button with only an icon. It requires a `label` |
@@ -88,7 +89,7 @@ The default size is `md`. Use `lg` for the main action of a form.
 
 ## Page layout
 
-Use the `page-width` and `page-height` classes for the content of every page, so it lines up with the top bar and has the same space above and below. `TitleBar` already leaves the space below the title, so their content has no margin at the top. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones.
+A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that folder. A page with a banner from side to side stays out of it and puts its content inside `Page`. Each part of a page goes inside `Section`. These leave all the space, so the content adds no margin at its start or end. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones.
 
 Do not set `viewportFit: "cover"` or add space at the top. The browser already keeps the page clear of the status bar, and some Android browsers would count that space twice. At the bottom, Chrome moves the page behind the gesture bar after a scroll. A bar fixed there uses `bottom-bar`, and anything else fixed there adds `--gesture-bar`.
 

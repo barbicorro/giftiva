@@ -2,7 +2,7 @@
 
 import { LoadMore } from "@/shared/ui/actions/load-more";
 import { FormError } from "@/shared/ui/forms/form-error";
-import { TitleBar } from "@/shared/ui/layout/title-bar";
+import { Section } from "@/shared/ui/layout/section";
 import { useViewMode } from "@/shared/view-mode/view-mode-provider";
 import { ViewToggle } from "@/shared/view-mode/view-toggle";
 
@@ -29,14 +29,12 @@ export function GiftsView(context: ListContext) {
   const isMine = owner.id === viewerId;
 
   return (
-    <section aria-labelledby="regalos">
-      <TitleBar
-        as="h2"
-        id="regalos"
-        title="Ideas de regalo"
-        count={total}
-        action={<ViewToggle />}
-      />
+    <Section
+      as="h2"
+      title="Ideas de regalo"
+      count={total}
+      action={<ViewToggle />}
+    >
       <GiftsToolbar isMine={isMine} filter={filter} onAdd={editor.create} />
       <FormError message={error} />
       {gifts.length === 0 && !error && (
@@ -63,6 +61,6 @@ export function GiftsView(context: ListContext) {
         />
       )}
       <FriendGiftResult viewerId={viewerId} {...friendGift.result} />
-    </section>
+    </Section>
   );
 }

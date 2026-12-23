@@ -30,7 +30,7 @@ function Swatch({ theme, checked, onSelect }: SwatchProps) {
   } as CSSProperties;
 
   return (
-    <label className="group flex cursor-pointer flex-col items-center gap-2 text-[0.8125rem] font-medium has-checked:font-bold">
+    <label className="group flex cursor-pointer flex-col items-center gap-2 text-xs font-medium has-checked:font-bold">
       <input
         type="radio"
         name="color"

@@ -32,8 +32,8 @@ type Layout = {
 const LAYOUTS: Record<ViewMode, Layout> = {
   // Las 8 filas de cada tarjeta son las de la grilla: la foto y 7 datos.
   cards: {
-    list: cx("-mb-section", CARD_GRID),
-    item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-section",
+    list: cx("-mb-10", CARD_GRID),
+    item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-10",
     photo: "mb-3",
     details: "row-span-7 grid grid-cols-1 grid-rows-subgrid",
     actions: "absolute top-1.5 right-1.5 flex rounded-full bg-white shadow-sm",

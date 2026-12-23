@@ -4,7 +4,7 @@ import { usePeople } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { LoadMore } from "@/shared/ui/actions/load-more";
 import { EmptyState } from "@/shared/ui/layout/empty-state";
-import { TitleBar } from "@/shared/ui/layout/title-bar";
+import { Section } from "@/shared/ui/layout/section";
 import { CARD_GRID } from "@/shared/view-mode/card-grid";
 import { useViewMode } from "@/shared/view-mode/view-mode-provider";
 import { ViewToggle } from "@/shared/view-mode/view-toggle";
@@ -18,13 +18,7 @@ export function FeedView({ viewerId }: { viewerId: string }) {
   const { mode } = useViewMode();
 
   return (
-    <section aria-labelledby="novedades">
-      <TitleBar
-        as="h1"
-        id="novedades"
-        title="Novedades"
-        action={<ViewToggle />}
-      />
+    <Section as="h1" title="Novedades" action={<ViewToggle />}>
       {posts.length === 0 && (
         <EmptyState>
           Acá vas a ver lo que agreguen tus gifters. Invitá a alguien para
@@ -35,7 +29,7 @@ export function FeedView({ viewerId }: { viewerId: string }) {
         className={cx(
           "empty:hidden",
           mode === "cards"
-            ? cx("-mb-section", CARD_GRID)
+            ? cx("-mb-10", CARD_GRID)
             : "divide-y divide-line/30",
         )}
       >
@@ -50,6 +44,6 @@ export function FeedView({ viewerId }: { viewerId: string }) {
         ))}
       </ul>
       <LoadMore {...more} />
-    </section>
+    </Section>
   );
 }

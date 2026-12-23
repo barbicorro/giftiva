@@ -4,9 +4,9 @@ import { cx } from "@/shared/styles/cx";
 
 const VARIANTS = {
   /** Una página, una sección o una hoja. */
-  title: "font-display text-title",
+  title: "font-display text-2xl lg:text-3xl",
   /** Algo de adentro: una tarjeta, una fila o un bloque. */
-  subtitle: "font-bold text-subtitle",
+  subtitle: "text-lg font-bold lg:text-xl",
 };
 
 type TitleProps = {
@@ -24,7 +24,14 @@ export function Title(props: TitleProps) {
   const { as: Tag, variant = "title", id, className, children } = props;
 
   return (
-    <Tag id={id} className={cx("wrap-anywhere", VARIANTS[variant], className)}>
+    <Tag
+      id={id}
+      className={cx(
+        "leading-tight wrap-anywhere",
+        VARIANTS[variant],
+        className,
+      )}
+    >
       {children}
     </Tag>
   );

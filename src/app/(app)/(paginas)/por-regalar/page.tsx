@@ -4,8 +4,8 @@ import { getQueryClient } from "@/app/get-query-client";
 import { Hydration } from "@/app/hydration";
 import { ClaimedGiftsView } from "@/modules/gifts";
 
-import { prefetchClaimedGifts } from "../../_server/prefetch";
-import { requireViewer } from "../../_server/require-viewer";
+import { prefetchClaimedGifts } from "../../../_server/prefetch";
+import { requireViewer } from "../../../_server/require-viewer";
 
 export default async function ClaimedGiftsPage() {
   const { db, viewerId } = await requireViewer();

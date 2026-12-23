@@ -4,8 +4,8 @@ import { getQueryClient } from "@/app/get-query-client";
 import { Hydration } from "@/app/hydration";
 import { DatesView } from "@/modules/events";
 
-import { prefetchEvents } from "../../_server/prefetch";
-import { requireViewer } from "../../_server/require-viewer";
+import { prefetchEvents } from "../../../_server/prefetch";
+import { requireViewer } from "../../../_server/require-viewer";
 
 export default async function DatesPage() {
   const { db, viewerId } = await requireViewer();

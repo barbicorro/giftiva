@@ -2,8 +2,8 @@
 
 import { personPath } from "@/modules/users";
 import { ButtonLink } from "@/shared/ui/actions/button-link";
+import { Section } from "@/shared/ui/layout/section";
 import { Title } from "@/shared/ui/layout/title";
-import { TitleBar } from "@/shared/ui/layout/title-bar";
 
 import { DATES_PATH } from "../../events.routes";
 import { DateRow } from "../components/date-row";
@@ -24,22 +24,17 @@ export function NearDatesView({ viewerId }: { viewerId: string }) {
     .slice(0, SHOWN_MAX);
 
   return (
-    <section aria-labelledby="fechas">
-      <TitleBar as="h2" id="fechas" title="Próximos eventos" />
+    <Section as="h2" title="Próximos eventos">
       {near.length === 0 && <NothingNear />}
       <ul className="empty:hidden">
         {near.map((item) => (
           <DateRow key={item.id} item={item} href={pathOf(item)} hasThumbnail />
         ))}
       </ul>
-      <ButtonLink
-        href={DATES_PATH}
-        variant="secondary"
-        className="mt-heading w-full"
-      >
+      <ButtonLink href={DATES_PATH} variant="secondary" className="mt-4 w-full">
         Ver todos
       </ButtonLink>
-    </section>
+    </Section>
   );
 }
 
