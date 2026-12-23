@@ -6,8 +6,14 @@ const BASE =
   "inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border-2 px-4 font-semibold wrap-anywhere";
 
 const TONES = {
-  solid: "border-paper-soft bg-paper-soft text-paper",
+  solid: "border-paper bg-paper text-white",
   dashed: "border-dashed border-paper text-paper",
+};
+
+const HOVERS = {
+  solid:
+    "not-disabled:hover:border-paper-dark not-disabled:hover:bg-paper-dark",
+  dashed: "not-disabled:hover:bg-paper-soft",
 };
 
 type ChipProps = {
@@ -43,7 +49,8 @@ export function ChipButton({
       className={cx(
         BASE,
         TONES[tone],
-        "transition-[filter] not-disabled:hover:brightness-95",
+        HOVERS[tone],
+        "transition-colors",
         className,
       )}
       {...props}

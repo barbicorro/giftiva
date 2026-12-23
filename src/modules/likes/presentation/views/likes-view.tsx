@@ -11,16 +11,15 @@ import { useLikes } from "../hooks/use-likes";
 
 type LikesViewProps = { ownerId: string; isMine: boolean };
 
-const EMPTY_MINE =
-  "Contá qué te gusta en general: una saga, un hobby, un sabor.";
-const EMPTY_THEIRS = "Todavía no agregó gustos.";
+const EMPTY_MINE = "Una saga, un hobby, un sabor: lo que ayude a elegir.";
+const EMPTY_THEIRS = "Todavía no contó qué le gusta.";
 
 export function LikesView({ ownerId, isMine }: LikesViewProps) {
   const likes = useLikes(ownerId);
   const [editing, setEditing] = useState<{ like: Like | null } | null>(null);
 
   return (
-    <InfoBlock title="Gustos">
+    <InfoBlock title={isMine ? "Te gusta" : "Le gusta"}>
       {likes.length === 0 && (
         <p className="mb-3 text-ink-soft">
           {isMine ? EMPTY_MINE : EMPTY_THEIRS}

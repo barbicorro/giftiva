@@ -21,7 +21,7 @@ export function LikeForm({ ownerId, like, onClose }: LikeFormProps) {
 
   return (
     <Sheet
-      title={like ? "Editar gusto" : "Nuevo gusto"}
+      title={like ? "Editar algo que te gusta" : "Agregar algo que te gusta"}
       save={save}
       removal={
         like
@@ -29,13 +29,13 @@ export function LikeForm({ ownerId, like, onClose }: LikeFormProps) {
               id: like.id,
               mutation: remove,
               item: like.label,
-              label: "Borrar gusto",
+              label: "Borrar",
             }
           : undefined
       }
       onClose={onClose}
     >
-      <Field label="Gusto">
+      <Field label="Qué te gusta">
         <Input
           name="label"
           required

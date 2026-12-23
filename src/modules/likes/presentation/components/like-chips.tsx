@@ -24,10 +24,11 @@ export function LikeChips({ likes, isMine, onAdd, onEdit }: LikeChipsProps) {
         <li>
           <ChipButton
             tone="dashed"
+            aria-label="Agregar algo que te gusta"
             icon={<Plus aria-hidden="true" className="size-5" />}
             onClick={onAdd}
           >
-            Agregar gusto
+            Agregar
           </ChipButton>
         </li>
       )}

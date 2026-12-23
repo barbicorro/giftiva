@@ -17,8 +17,8 @@ describe("parseLike", () => {
   });
 
   test.each([
-    ["  ", "Escribí un gusto."],
-    ["a".repeat(60 + 1), "El gusto puede tener hasta 60 letras."],
+    ["  ", "Escribí qué te gusta."],
+    ["a".repeat(60 + 1), "Puede tener hasta 60 letras."],
   ])("rechaza %j", async (value, error) => {
     expect(await parseLike(form({ label: value }))).toEqual({
       ok: false,

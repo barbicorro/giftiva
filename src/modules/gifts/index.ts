@@ -10,5 +10,4 @@ export {
   giftsSummaryQueryOptions,
 } from "./presentation/hooks/gifts.query-options";
 export { useAddGift } from "./presentation/hooks/use-add-gift";
-export { useGiftsSummary } from "./presentation/hooks/use-gifts-summary";
 export { GiftsView } from "./presentation/views/gifts-view";

@@ -5,7 +5,6 @@ export {
 } from "./application/schemas/person-name.schema";
 export { AboutNotes } from "./presentation/components/about-notes";
 export { FriendMenu } from "./presentation/components/friend-menu";
-export { summaryOf } from "./presentation/list-summary";
 export { PersonAvatar } from "./presentation/components/person-avatar";
 export { PersonTile } from "./presentation/components/person-tile";
 export { ProfileHeader } from "./presentation/components/profile-header";

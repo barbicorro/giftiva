@@ -11,8 +11,8 @@ export const LIKE_MAX_LENGTH = 60;
 const likeSchema = z.object({
   label: requiredText(
     LIKE_MAX_LENGTH,
-    "Escribí un gusto.",
-    `El gusto puede tener hasta ${LIKE_MAX_LENGTH} letras.`,
+    "Escribí qué te gusta.",
+    `Puede tener hasta ${LIKE_MAX_LENGTH} letras.`,
   ),
 });
 

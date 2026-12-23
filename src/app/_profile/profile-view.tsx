@@ -2,12 +2,10 @@
 
 import { UserPen } from "lucide-react";
 
-import { GiftsView, useGiftsSummary } from "@/modules/gifts";
-import { useLikes } from "@/modules/likes";
+import { GiftsView } from "@/modules/gifts";
 import {
   FriendMenu,
   ProfileHeader,
-  summaryOf,
   usePeople,
   usePerson,
 } from "@/modules/users";
@@ -17,21 +15,22 @@ import { ButtonLink } from "@/shared/ui/actions/button-link";
 
 import { AboutPerson } from "./about-person";
 
+const ABOUT_MINE = "Acá miran tus amigos cuando no saben qué regalarte.";
+const ABOUT_THEIRS = "Ideas para cuando no sepas qué regalarle.";
+
 type ProfileViewProps = { personId: string; viewerId: string };
 
 export function ProfileView({ personId, viewerId }: ProfileViewProps) {
   const people = usePeople();
   const person = usePerson(personId);
-  const { total } = useGiftsSummary(personId);
-  const likes = useLikes(personId);
   const isMine = personId === viewerId;
 
   return (
     <div style={themeStyle(person.theme)}>
       <ProfileHeader
         person={person}
-        eyebrow={isMine ? "Tu lista" : "Esta es la lista de"}
-        summary={summaryOf(total, likes.length)}
+        title={isMine ? "Tu lista" : `La lista de ${person.name}`}
+        description={isMine ? ABOUT_MINE : ABOUT_THEIRS}
         action={isMine ? <EditProfileLink /> : <FriendMenu friend={person} />}
       />
       <div className="page-width grid gap-8 py-7 lg:grid-cols-[1fr_20rem] lg:gap-12 lg:py-10">
