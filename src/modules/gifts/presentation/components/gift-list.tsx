@@ -5,6 +5,7 @@ import type { Gift } from "../../domain/gift.entity";
 import { giftAnchor } from "../../gifts.routes";
 import type { ListContext } from "../describe-audience";
 import { describeGift } from "../describe-gift";
+import { AudienceBadge } from "./audience-badge";
 import { GiftDetails } from "./gift-details";
 import { GiftThumbnail } from "./gift-thumbnail";
 
@@ -30,26 +31,45 @@ const LAYOUTS: Record<ViewMode, { list: string; item: string; photo: string }> =
 
 export function GiftList(props: GiftListProps) {
   const { gifts, mode, onEdit, ...context } = props;
-  const layout = LAYOUTS[mode];
 
   return (
-    <ul className={cx("mt-6", layout.list)}>
+    <ul className={cx("mt-6", LAYOUTS[mode].list)}>
       {gifts.map((gift) => (
-        <li
+        <GiftItem
           key={gift.id}
-          id={giftAnchor(gift.id)}
-          className={cx("group/gift flex min-w-0 scroll-mt-24", layout.item)}
-        >
-          <div className={layout.photo}>
-            <GiftThumbnail gift={gift} />
-          </div>
-          <GiftDetails
-            gift={gift}
-            {...describeGift(gift, context)}
-            onEdit={() => onEdit(gift)}
-          />
-        </li>
+          gift={gift}
+          mode={mode}
+          {...describeGift(gift, context)}
+          onEdit={() => onEdit(gift)}
+        />
       ))}
     </ul>
+  );
+}
+
+type GiftItemProps = ReturnType<typeof describeGift> & {
+  gift: Gift;
+  mode: ViewMode;
+  onEdit: () => void;
+};
+
+function GiftItem({ gift, mode, audience, ...details }: GiftItemProps) {
+  const { item, photo } = LAYOUTS[mode];
+  // En una lista ajena, lo que ven todos los amigos no necesita aviso.
+  const showsAudience = details.canEdit || gift.visibility !== "friends";
+
+  return (
+    <li
+      id={giftAnchor(gift.id)}
+      className={cx("group/gift flex min-w-0 scroll-mt-24", item)}
+    >
+      <div className={cx("relative self-start", photo)}>
+        <GiftThumbnail gift={gift} />
+        {showsAudience && (
+          <AudienceBadge visibility={gift.visibility} audience={audience} />
+        )}
+      </div>
+      <GiftDetails gift={gift} {...details} />
+    </li>
   );
 }

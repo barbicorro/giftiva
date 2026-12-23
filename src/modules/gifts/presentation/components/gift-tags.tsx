@@ -5,19 +5,18 @@ import { TimeAgo } from "@/shared/ui/display/time-ago";
 
 import type { Gift } from "../../domain/gift.entity";
 import type { GiftNote } from "../describe-gift";
-import { AudienceTags } from "./audience-tags";
+import { SurpriseTag } from "./surprise-tag";
 
 type GiftTagsProps = {
   gift: Gift;
   note: GiftNote | null;
-  audience: string;
 };
 
-export function GiftTags({ gift, note, audience }: GiftTagsProps) {
+export function GiftTags({ gift, note }: GiftTagsProps) {
   return (
     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
       <CategoryTag id={gift.categoryId} />
-      <AudienceTags gift={gift} audience={audience} />
+      {gift.isSurprise && <SurpriseTag />}
       {note && <AuthorTag note={note} />}
       <TimeAgo date={gift.createdAt} className="text-sm" />
     </div>

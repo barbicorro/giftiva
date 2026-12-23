@@ -3,7 +3,7 @@ import { cx } from "@/shared/styles/cx";
 import { Photo } from "./photo";
 
 const SIZES = {
-  xs: "size-5 text-[0.625rem]",
+  xs: "size-6 text-[0.6875rem]",
   sm: "size-7 text-xs",
   base: "size-9 text-base",
   md: "size-11 text-lg",

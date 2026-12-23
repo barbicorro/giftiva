@@ -1,7 +1,14 @@
 import type { ThemedUser } from "@/modules/users";
 
 import type { Gift } from "../domain/gift.entity";
-import { describeAudience, type ListContext } from "./describe-audience";
+import {
+  describeAudience,
+  type ListContext,
+  type Viewers,
+  viewersOf,
+} from "./describe-audience";
+
+export type GiftAudience = { text: string; viewers: Viewers };
 
 export type GiftNote = { text: string; author: ThemedUser };
 
@@ -22,5 +29,8 @@ export const describeGift = (gift: Gift, context: ListContext) => ({
   canEdit:
     context.owner.id === context.viewerId || gift.addedBy === context.viewerId,
   note: noteOf(gift, context),
-  audience: describeAudience(gift, context),
+  audience: {
+    text: describeAudience(gift, context),
+    viewers: viewersOf(gift, context),
+  },
 });

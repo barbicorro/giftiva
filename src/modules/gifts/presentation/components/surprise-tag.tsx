@@ -1,0 +1,11 @@
+import { PartyPopper } from "lucide-react";
+
+import { Tag } from "@/shared/ui/display/tag";
+
+export function SurpriseTag() {
+  return (
+    <Tag icon={<PartyPopper aria-hidden="true" className="size-4 flex-none" />}>
+      Sorpresa
+    </Tag>
+  );
+}

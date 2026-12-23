@@ -12,12 +12,11 @@ type GiftDetailsProps = {
   gift: Gift;
   canEdit: boolean;
   note: GiftNote | null;
-  audience: string;
   onEdit: () => void;
 };
 
 export function GiftDetails(props: GiftDetailsProps) {
-  const { gift, canEdit, note, audience, onEdit } = props;
+  const { gift, canEdit, note, onEdit } = props;
 
   return (
     <div className="min-w-0 flex-1">
@@ -36,7 +35,7 @@ export function GiftDetails(props: GiftDetailsProps) {
         )}
       </div>
       <GiftSummary price={gift.price} reason={gift.reason} />
-      <GiftTags gift={gift} note={note} audience={audience} />
+      <GiftTags gift={gift} note={note} />
       {gift.url && <StoreLink url={gift.url} giftName={gift.name} />}
     </div>
   );

@@ -4,7 +4,7 @@ import type { ThemedUser } from "@/modules/users";
 import { THEMES } from "@/shared/theme/theme";
 
 import type { Gift } from "../domain/gift.entity";
-import { describeAudience } from "./describe-audience";
+import { describeAudience, viewersOf } from "./describe-audience";
 
 const person = (name: string): ThemedUser => ({
   id: name.toLowerCase(),
@@ -73,4 +73,17 @@ test("al dueño no le cuenta a quien dejó de ser su amigo", () => {
   expect(describeFor("ana", { viewerIds: ["beto", "ex"] })).toBe(
     "Lo ven vos y Beto",
   );
+});
+
+test("los avatares van con quien mira primero, y el resto se cuenta", () => {
+  const audience = {
+    visibility: "chosen" as const,
+    viewerIds: ["ana", "beto", "carla", "dani", "eva"],
+    isSurprise: false,
+    addedBy: "eva",
+  };
+  const context = { owner: people[0], viewerId: "eva", people };
+  const { people: shown, hidden } = viewersOf(audience, context);
+  expect(shown.map(({ id }) => id)).toEqual(["eva", "ana", "beto", "carla"]);
+  expect(hidden).toBe(1);
 });

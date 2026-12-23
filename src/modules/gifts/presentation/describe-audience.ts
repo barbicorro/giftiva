@@ -13,7 +13,7 @@ type Audience = Pick<
   "visibility" | "viewerIds" | "isSurprise" | "addedBy"
 >;
 
-const NAMES_MAX = 4;
+const SHOWN_MAX = 4;
 
 const list = new Intl.ListFormat("es", { type: "conjunction" });
 
@@ -40,6 +40,24 @@ function otherViewers(audience: Audience, context: ListContext): Set<string> {
   );
 }
 
+export type Viewers = {
+  /** Quien mira va primero. */
+  people: ThemedUser[];
+  /** Los que no entran, y los que quien mira no conoce. */
+  hidden: number;
+};
+
+/** Quiénes ven un regalo que no es para todos los amigos. */
+export function viewersOf(audience: Audience, context: ListContext): Viewers {
+  const others = otherViewers(audience, context);
+  const { people, viewerId } = context;
+  const shown = [
+    ...people.filter(({ id }) => id === viewerId),
+    ...people.filter(({ id }) => others.has(id)),
+  ].slice(0, SHOWN_MAX);
+  return { people: shown, hidden: others.size + 1 - shown.length };
+}
+
 /** Dice con nombres quién ve un regalo, desde el lado de quien mira. */
 export function describeAudience(
   audience: Audience,
@@ -48,12 +66,11 @@ export function describeAudience(
   if (audience.visibility === "friends") {
     return everyFriend(audience.isSurprise, context);
   }
-  const others = otherViewers(audience, context);
-  if (others.size === 0) return "Lo ves solo vos";
+  const { people, hidden } = viewersOf(audience, context);
+  if (people.length + hidden === 1) return "Lo ves solo vos";
 
-  const names = context.people.filter(({ id }) => others.has(id));
-  const shown = ["vos", ...names.map(({ name }) => name)].slice(0, NAMES_MAX);
-  // También cuenta a quien no es amigo de quien mira, que no tiene nombre acá.
-  const hidden = others.size + 1 - shown.length;
-  return `Lo ven ${list.format(hidden > 0 ? [...shown, `${hidden} más`] : shown)}`;
+  const names = people.map(({ id, name }) =>
+    id === context.viewerId ? "vos" : name,
+  );
+  return `Lo ven ${list.format(hidden > 0 ? [...names, `${hidden} más`] : names)}`;
 }

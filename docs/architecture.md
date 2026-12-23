@@ -126,7 +126,7 @@ Whoever added a gift always sees it, and so does the owner of the list unless `i
 | `chosen` | The people in `viewer_ids` who are friends of the owner |
 | `private` | Nobody |
 
-A surprise exists only in the list of someone else. The policy hides it from the owner, so it is also missing from their feed and their gift count. The form offers only friends in common because the others could not open the list. `describeAudience` writes who sees each gift with their names, both in the form and in the list.
+A surprise exists only in the list of someone else. The policy hides it from the owner, so it is also missing from their feed and their gift count. The form offers only friends in common because the others could not open the list. `describeAudience` writes who sees each gift with their names, and `AudienceBadge` shows it on the photo of the gift.
 
 A photo follows the rule of the row that uses it. `is_image_visible` runs with the permissions of the person who looks, and `is_image_used` ignores them. Without that difference a hidden photo would look unused and a friend could delete it.
 
