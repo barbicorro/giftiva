@@ -145,6 +145,8 @@ A friend can say that they will give a gift. The claim is in `gift_claims` and n
 
 A copied gift gets its own copy of the photo. Each photo belongs to one row, and the app deletes the photo with that row.
 
+`/api/images` sends each photo without its white margins, and the saved file keeps them. Browsers keep an image for a year, so raise `DELIVERY` in `src/core/images/image.ts` when the way of sending it changes.
+
 A photo follows the rule of the row that uses it. `is_image_visible` runs with the permissions of the person who looks, and `is_image_used` ignores them. Without that difference a hidden photo would look unused and a friend could delete it.
 
 The app never writes to `friendships` directly. A friendship starts with an invitation and ends with `remove_friend()`.

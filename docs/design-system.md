@@ -47,8 +47,8 @@ They are in `src/shared/ui/`, grouped by use.
 | `Tag` | Short read-only fact. `filled` adds a background for a notice, with at most one on a card |
 | `TimeAgo` | How long ago something was added, such as "hace 5 horas" |
 | `Avatar` | Photo or initial of a person |
-| `Photo` | Saved image |
-| `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs. A photo loses the white margins that stores add around it |
+| `Photo` | Saved image, without the white margins that stores add around it |
+| `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs |
 | `EntityIcon` | Library icon or uploaded icon |
 | `LoadMore` | Loads the next page near the end of a list |
 | `Toast` | Short notice when the result of an action is not on the screen |

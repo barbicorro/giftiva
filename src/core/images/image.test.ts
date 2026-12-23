@@ -25,5 +25,5 @@ test.each([
 });
 
 test("imageUrl pasa por nuestra API", () => {
-  expect(imageUrl(PATH)).toBe(`/api/images/${PATH}`);
+  expect(imageUrl(PATH)).toBe(`/api/images/${PATH}?v=2`);
 });

@@ -33,7 +33,7 @@ test("saca los márgenes de los cuatro lados", () => {
 
 test("un borde un poco inclinado también es un borde", () => {
   const box = picture((x, y) => x >= 10 + y / 50 && x < 90);
-  expect(trimMargins(box)).toMatchObject({ x: 12, width: 77 });
+  expect(trimMargins(box)).toMatchObject({ x: 13, width: 76 });
 });
 
 test("un objeto suelto conserva su aire", () => {

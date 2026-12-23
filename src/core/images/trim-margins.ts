@@ -1,6 +1,7 @@
 export type Area = { x: number; y: number; width: number; height: number };
 
-type Pixels = Pick<ImageData, "data" | "width" | "height">;
+/** Cuatro valores por punto: rojo, verde, azul y transparencia. */
+type Pixels = { data: ArrayLike<number>; width: number; height: number };
 
 /** Desde acá, un color cuenta como blanco. JPEG nunca lo guarda exacto. */
 const WHITE_MIN = 240;
@@ -8,7 +9,7 @@ const WHITE_MIN = 240;
 const NOISE = 0.01;
 /** El borde de una foto está casi lleno; el de un objeto recortado, no. */
 const EDGE_FILLED = 0.6;
-/** Dónde se mira el borde, por si está un poco inclinado. */
+/** Hasta dónde se busca el borde, por si está un poco inclinado. */
 const EDGE_DEPTH = 0.03;
 
 type Range = { start: number; end: number };
@@ -32,12 +33,8 @@ export function trimMargins({ data, width, height }: Pixels): Area {
     x: inkRange(width, (x) => columnInk(x, all.y)),
     y: inkRange(height, (y) => rowInk(y, all.x)),
   };
-  const x = hasEdges(box.x, (at) => columnInk(at, box.y))
-    ? insideOf(box.x, width)
-    : all.x;
-  const y = hasEdges(box.y, (at) => rowInk(at, box.x))
-    ? insideOf(box.y, height)
-    : all.y;
+  const x = filledRange(box.x, width, (at) => columnInk(at, box.y)) ?? all.x;
+  const y = filledRange(box.y, height, (at) => rowInk(at, box.x)) ?? all.y;
 
   return {
     x: x.start,
@@ -48,12 +45,6 @@ export function trimMargins({ data, width, height }: Pixels): Area {
 }
 
 const whole = (length: number): Range => ({ start: 0, end: length });
-
-/** Donde hubo margen, la primera línea mezcla los dos colores: también se va. */
-const insideOf = ({ start, end }: Range, length: number): Range => ({
-  start: start > 0 ? start + 1 : start,
-  end: end < length ? end - 1 : end,
-});
 
 /** Qué parte de los puntos entre `start` y `end` cumple la condición. */
 function share(
@@ -75,12 +66,32 @@ function inkRange(length: number, inkAt: (at: number) => number): Range {
   return start === end ? whole(length) : { start, end };
 }
 
-function hasEdges(
+/**
+ * Desde donde los dos bordes ya están llenos, sin el filo blanco que deja uno
+ * inclinado. Null si alguno no se llena: no es el borde de una foto.
+ */
+function filledRange(
   { start, end }: Range,
+  length: number,
   inkAt: (at: number) => number,
-): boolean {
+): Range | null {
   const depth = Math.floor((end - start) * EDGE_DEPTH);
-  return (
-    inkAt(start + depth) >= EDGE_FILLED && inkAt(end - 1 - depth) >= EDGE_FILLED
-  );
+  const first = firstFilled(depth, (step) => inkAt(start + step));
+  const last = firstFilled(depth, (step) => inkAt(end - 1 - step));
+  if (first === null || last === null) return null;
+  // Donde hubo margen, la primera línea mezcla los dos colores: también se va.
+  return {
+    start: start > 0 ? start + first + 1 : 0,
+    end: end < length ? end - last - 1 : length,
+  };
+}
+
+function firstFilled(
+  depth: number,
+  inkAt: (step: number) => number,
+): number | null {
+  for (let step = 0; step <= depth; step++) {
+    if (inkAt(step) >= EDGE_FILLED) return step;
+  }
+  return null;
 }

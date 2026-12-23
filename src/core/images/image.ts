@@ -19,4 +19,8 @@ const IMAGE_PATH = new RegExp(`^${UUID}/${UUID}/${UUID}\\.(jpg|png)$`);
 
 export const isImagePath = (path: string): boolean => IMAGE_PATH.test(path);
 
-export const imageUrl = (path: string): string => `/api/images/${path}`;
+/** El navegador guarda cada imagen un año: otro número hace que la pida de nuevo. */
+const DELIVERY = 2;
+
+export const imageUrl = (path: string): string =>
+  `/api/images/${path}?v=${DELIVERY}`;
