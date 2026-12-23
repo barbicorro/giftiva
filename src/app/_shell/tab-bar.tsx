@@ -15,7 +15,7 @@ export function TabBar({ items }: { items: NavItem[] }) {
   return (
     <nav
       aria-label="Principal"
-      className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line/25 bg-white px-2 pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line/25 bg-white px-2 md:hidden"
     >
       {items.map(({ href, label, icon: Icon, isCurrent }) => (
         <Link
