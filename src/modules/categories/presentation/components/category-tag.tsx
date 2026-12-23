@@ -10,7 +10,7 @@ export function CategoryTag({ id }: { id: string | null }) {
   if (!category) return null;
 
   return (
-    <Tag icon={<EntityIcon icon={category.icon} className="size-4" />}>
+    <Tag filled icon={<EntityIcon icon={category.icon} className="size-4" />}>
       {category.name}
     </Tag>
   );

@@ -22,7 +22,7 @@ export function GiftPost({ gift, ...frame }: GiftPostProps) {
       title={gift.name}
     >
       <GiftSummary price={gift.price} reason={gift.reason} />
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 empty:hidden">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 empty:hidden">
         <CategoryTag id={gift.categoryId} />
         {gift.isSurprise && <SurpriseTag />}
       </div>
