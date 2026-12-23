@@ -7,17 +7,19 @@ import type { Gift } from "../../domain/gift.entity";
 import { giftAnchor } from "../../gifts.routes";
 import type { ListContext } from "../describe-audience";
 import { describeGift } from "../describe-gift";
+import type { FriendGiftHandlers } from "../hooks/use-friend-gift";
 import { useGiftActions } from "../hooks/use-gift-actions";
 import { GiftDetails } from "./gift-details";
 import { GiftMenu } from "./gift-menu";
 import { GiftPhoto } from "./gift-photo";
 import { OwnerButtons } from "./owner-buttons";
 
-type GiftListProps = ListContext & {
-  gifts: Gift[];
-  mode: ViewMode;
-  onEdit: (gift: Gift) => void;
-};
+type GiftListProps = ListContext &
+  FriendGiftHandlers & {
+    gifts: Gift[];
+    mode: ViewMode;
+    onEdit: (gift: Gift) => void;
+  };
 
 type Layout = {
   list: string;
@@ -39,16 +41,16 @@ const LAYOUTS: Record<ViewMode, Layout> = {
   // En pantallas angostas el texto no entra al lado de la foto, y va abajo.
   list: {
     list: "divide-y divide-line/30",
-    item: "flex gap-4 py-4 max-[24rem]:flex-col max-[24rem]:gap-3",
-    photo: "w-24 flex-none self-start sm:w-32 max-[24rem]:w-full",
+    item: "flex gap-4 py-4 max-xs:flex-col max-xs:gap-3",
+    photo: "w-24 flex-none self-start sm:w-32 max-xs:w-full",
     details: "min-w-0 flex-1",
     actions:
-      "-mt-2 -mr-2 flex flex-none flex-col self-start max-[24rem]:absolute max-[24rem]:top-5.5 max-[24rem]:right-1.5 max-[24rem]:m-0 max-[24rem]:flex-row max-[24rem]:rounded-full max-[24rem]:bg-white max-[24rem]:shadow-sm",
+      "-mt-2 -mr-2 flex flex-none flex-col self-start max-xs:absolute max-xs:top-5.5 max-xs:right-1.5 max-xs:m-0 max-xs:flex-row max-xs:rounded-full max-xs:bg-white max-xs:shadow-sm",
   },
 };
 
 export function GiftList(props: GiftListProps) {
-  const { gifts, mode, onEdit, ...context } = props;
+  const { gifts, mode, onEdit, onCopy, onClaim, ...context } = props;
 
   return (
     <ul className={cx("mt-6", LAYOUTS[mode].list)}>
@@ -59,17 +61,20 @@ export function GiftList(props: GiftListProps) {
           mode={mode}
           {...describeGift(gift, context)}
           onEdit={() => onEdit(gift)}
+          onCopy={onCopy}
+          onClaim={onClaim}
         />
       ))}
     </ul>
   );
 }
 
-type GiftItemProps = ReturnType<typeof describeGift> & {
-  gift: Gift;
-  mode: ViewMode;
-  onEdit: () => void;
-};
+type GiftItemProps = ReturnType<typeof describeGift> &
+  FriendGiftHandlers & {
+    gift: Gift;
+    mode: ViewMode;
+    onEdit: () => void;
+  };
 
 function GiftItem(props: GiftItemProps) {
   const { gift, mode, audience, note, price, canFeature, ...menu } = props;

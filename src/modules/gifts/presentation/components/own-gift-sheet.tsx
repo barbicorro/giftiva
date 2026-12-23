@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useState } from "react";
+import { useState } from "react";
 
 import { personPath, usePeople, usePerson } from "@/modules/users";
 import { Toast } from "@/shared/ui/overlays/toast";
@@ -31,16 +31,14 @@ export function OwnGiftSheet(props: OwnGiftSheetProps) {
   return (
     <>
       {isOpen && (
-        <Suspense>
-          <GiftForm
-            owner={owner}
-            viewerId={viewerId}
-            people={people}
-            template={template}
-            onClose={onClose}
-            onSaved={handleSaved}
-          />
-        </Suspense>
+        <GiftForm
+          owner={owner}
+          viewerId={viewerId}
+          people={people}
+          template={template}
+          onClose={onClose}
+          onSaved={handleSaved}
+        />
       )}
       {saved && (
         <Toast onDone={() => setSaved(false)}>

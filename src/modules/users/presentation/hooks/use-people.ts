@@ -13,7 +13,7 @@ const withTheme = (user: User, position: number): ThemedUser => ({
   theme: themeOf(user, position),
 });
 
-export function usePeople(): ThemedUser[] {
-  const { data } = useSuspenseQuery(usersQueryOptions());
-  return data.map(withTheme);
-}
+const withThemes = (users: User[]) => users.map(withTheme);
+
+export const usePeople = (): ThemedUser[] =>
+  useSuspenseQuery({ ...usersQueryOptions(), select: withThemes }).data;

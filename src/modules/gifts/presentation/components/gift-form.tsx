@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+
 import { Sheet } from "@/shared/ui/overlays/sheet";
 
 import type { Gift, GiftTemplate } from "../../domain/gift.entity";
@@ -22,6 +24,14 @@ function titleOf({ gift, owner, viewerId }: GiftFormProps): string {
 }
 
 export function GiftForm(props: GiftFormProps) {
+  return (
+    <Suspense>
+      <GiftSheet {...props} />
+    </Suspense>
+  );
+}
+
+function GiftSheet(props: GiftFormProps) {
   const { gift, template, onClose, onSaved, ...context } = props;
   const save = useSaveGift(context.owner.id, gift?.id ?? null);
   const remove = useDeleteGift();

@@ -1,64 +1,49 @@
 "use client";
 
 import { HandHeart, Pencil, Plus } from "lucide-react";
-import { useState } from "react";
 
 import { MenuAction, MoreMenu } from "@/shared/ui/overlays/more-menu";
 
-import type { Gift } from "../../domain/gift.entity";
-import type { GiftClaim, GiftClone } from "../describe-gift";
+import type { Gift, GiftTemplate } from "../../domain/gift.entity";
+import type { GiftClaim } from "../describe-gift";
+import type { FriendGiftHandlers } from "../hooks/use-friend-gift";
 import type { GiftActions } from "../hooks/use-gift-actions";
-import { ClaimedToast } from "./claimed-toast";
-import { OwnGiftSheet } from "./own-gift-sheet";
 
-type GiftMenuProps = {
+type GiftMenuProps = FriendGiftHandlers & {
   gift: Gift;
   actions: GiftActions;
   claim: GiftClaim | null;
-  clone: GiftClone | null;
+  copy: GiftTemplate | null;
   canEdit: boolean;
   onEdit: () => void;
 };
 
 /** Lo que se puede hacer con un regalo de otra lista. */
 export function GiftMenu(props: GiftMenuProps) {
-  const { gift, actions, claim, clone, canEdit, onEdit } = props;
-  const [isCloning, setIsCloning] = useState(false);
-  const [justClaimed, setJustClaimed] = useState(false);
+  const { gift, actions, claim, copy, canEdit, onEdit, onCopy, onClaim } =
+    props;
 
   const setClaimed = (isClaimed: boolean) =>
-    actions.setClaimed(isClaimed, {
-      onSuccess: () => setJustClaimed(isClaimed),
-    });
+    actions.setClaimed(isClaimed, { onSuccess: () => onClaim(isClaimed) });
 
   return (
-    <>
-      <MoreMenu label={`Opciones de ${gift.name}`}>
-        <ClaimAction
-          claim={claim}
-          isPending={actions.isPending}
-          onChange={setClaimed}
-        />
-        {clone && (
-          <MenuAction icon={Plus} onClick={() => setIsCloning(true)}>
-            Agregar a mi lista
-          </MenuAction>
-        )}
-        {canEdit && (
-          <MenuAction icon={Pencil} onClick={onEdit}>
-            Editar
-          </MenuAction>
-        )}
-      </MoreMenu>
-      {justClaimed && <ClaimedToast onDone={() => setJustClaimed(false)} />}
-      {clone && (
-        <OwnGiftSheet
-          {...clone}
-          isOpen={isCloning}
-          onClose={() => setIsCloning(false)}
-        />
+    <MoreMenu label={`Opciones de ${gift.name}`}>
+      <ClaimAction
+        claim={claim}
+        isPending={actions.isPending}
+        onChange={setClaimed}
+      />
+      {copy && (
+        <MenuAction icon={Plus} onClick={() => onCopy(copy)}>
+          Agregar a mi lista
+        </MenuAction>
       )}
-    </>
+      {canEdit && (
+        <MenuAction icon={Pencil} onClick={onEdit}>
+          Editar
+        </MenuAction>
+      )}
+    </MoreMenu>
   );
 }
 

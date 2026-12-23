@@ -20,11 +20,6 @@ export type GiftClaim =
   /** Sin `by` si quien mira no lo conoce. */
   | { kind: "taken"; by: ThemedUser | undefined };
 
-export type GiftClone = {
-  viewerId: string;
-  template: GiftTemplate & Pick<Gift, "name">;
-};
-
 /** Null si no hay nada que decir: es mi lista y todavía no lo regala nadie. */
 function claimOf(
   { isClaimed, claimedBy }: Gift,
@@ -51,13 +46,13 @@ function noteOf(
 }
 
 /** Sin el motivo ni quién lo ve, que son de la otra persona. */
-const cloneOf = (
-  { name, url, price, photoPath, categoryId }: Gift,
-  viewerId: string,
-): GiftClone => ({
-  viewerId,
-  template: { name, url, price, photoPath, categoryId },
-});
+const copyOf = ({
+  name,
+  url,
+  price,
+  photoPath,
+  categoryId,
+}: Gift): GiftTemplate => ({ name, url, price, photoPath, categoryId });
 
 export function describeGift(gift: Gift, context: ListContext) {
   const { owner, viewerId } = context;
@@ -69,7 +64,7 @@ export function describeGift(gift: Gift, context: ListContext) {
   return {
     claim,
     price,
-    clone: isMine ? null : cloneOf({ ...gift, price }, viewerId),
+    copy: isMine ? null : copyOf({ ...gift, price }),
     canEdit: isMine || gift.addedBy === viewerId,
     canFeature: isMine,
     note: noteOf(gift, context),

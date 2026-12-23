@@ -17,7 +17,7 @@ const TABLE = "gifts";
 const CLAIMS_TABLE = "gift_claims";
 /** `writeRow` cuenta las filas por su id. */
 const CLAIM_ID = "id:gift_id";
-const ALREADY_CLAIMED = "Otra persona ya lo va a regalar.";
+const ALREADY_CLAIMED = "Ya lo va a regalar alguien.";
 
 type GiftsSummaryRow = { total: number; category_ids: string[] };
 

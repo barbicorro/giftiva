@@ -84,9 +84,9 @@ test("lo que copio no trae el motivo, ni el precio si ya lo regalan", () => {
     photoPath: null,
     categoryId: null,
   };
-  expect(claimAs("beto", null).clone).toEqual({ viewerId: "beto", template });
-  expect(claimAs("beto", "caro").clone?.template.price).toBeNull();
-  expect(claimAs("ana", null).clone).toBeNull();
+  expect(claimAs("beto", null).copy).toEqual(template);
+  expect(claimAs("beto", "caro").copy?.price).toBeNull();
+  expect(claimAs("ana", null).copy).toBeNull();
 });
 
 describe("describeGift", () => {
