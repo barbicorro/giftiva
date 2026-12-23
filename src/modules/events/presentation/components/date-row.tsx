@@ -29,7 +29,7 @@ export function DateRow(props: DateRowProps) {
       : item.event.name;
 
   return (
-    <li className="flex items-start gap-4 py-4">
+    <li className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
       <DateMark item={item} hasThumbnail={hasThumbnail} />
       <div className="min-w-0 flex-1 pt-1.5">
         <p className="text-lg font-bold wrap-anywhere">

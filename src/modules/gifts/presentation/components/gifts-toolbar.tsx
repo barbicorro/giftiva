@@ -15,7 +15,7 @@ type GiftsToolbarProps = {
 /** En el celular el buscador ocupa toda una fila, así se lee lo que se escribe. */
 export function GiftsToolbar({ isMine, filter, onAdd }: GiftsToolbarProps) {
   return (
-    <div className="mt-4 flex flex-wrap gap-3">
+    <div className="mb-6 flex flex-wrap gap-3">
       <div className="w-full md:w-auto md:flex-1">
         <SearchInput
           label="Buscar regalos"

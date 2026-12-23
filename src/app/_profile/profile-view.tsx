@@ -33,7 +33,7 @@ export function ProfileView({ personId, viewerId }: ProfileViewProps) {
         description={isMine ? ABOUT_MINE : ABOUT_THEIRS}
         action={isMine ? <EditProfileLink /> : <FriendMenu friend={person} />}
       />
-      <div className="page-width grid gap-8 py-7 lg:grid-cols-[1fr_20rem] lg:gap-12 lg:py-10">
+      <div className="page-width page-height grid gap-section lg:grid-cols-[1fr_20rem]">
         <AboutPerson person={person} isMine={isMine} />
         <GiftsView owner={person} people={people} viewerId={viewerId} />
       </div>

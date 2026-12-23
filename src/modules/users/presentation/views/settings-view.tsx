@@ -38,7 +38,7 @@ export function SettingsView({ viewerId }: { viewerId: string }) {
     >
       <input type="hidden" name="pattern" value={pattern ?? ""} />
       <SettingsHeader person={{ ...me, theme }} />
-      <div className="page-width grid gap-x-16 gap-y-9 pt-6 pb-10 lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr]">
+      <div className="page-width page-height grid gap-x-16 gap-y-section lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr]">
         <NameField name={me.name} />
         <PaperSection theme={theme} onColor={setColor} onPattern={setPattern} />
         <BirthdaySection birthday={me.birthday} />

@@ -28,7 +28,7 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
   const context = { viewerId, people };
 
   return (
-    <div className="page-width py-7 lg:py-10">
+    <div className="page-width page-height">
       <PageHeader title="Por regalar" action={<ViewToggle />} />
       {groups.length === 0 && (
         <EmptyState illustration={<EmptyBox />}>

@@ -18,7 +18,7 @@ export default async function HomePage() {
 
   return (
     <Hydration state={dehydrate(client)}>
-      <div className="page-width grid gap-10 py-7 lg:grid-cols-[minmax(0,1fr)_20rem] lg:py-10">
+      <div className="page-width page-height grid gap-section lg:grid-cols-[minmax(0,1fr)_20rem]">
         <HomeAside viewerId={viewerId} />
         <FeedView viewerId={viewerId} />
       </div>

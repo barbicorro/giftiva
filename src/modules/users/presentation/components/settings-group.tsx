@@ -15,7 +15,7 @@ export function SettingsGroup(props: SettingsGroupProps) {
 
   return (
     <fieldset id={id} className={cx("min-w-0 scroll-mt-24", className)}>
-      <legend className="mb-4 font-display text-title">{title}</legend>
+      <legend className="mb-heading font-display text-title">{title}</legend>
       {children}
     </fieldset>
   );

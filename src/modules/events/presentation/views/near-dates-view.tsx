@@ -26,12 +26,16 @@ export function NearDatesView({ viewerId }: { viewerId: string }) {
     <section aria-labelledby="fechas">
       <SectionHeading id="fechas" title="Próximos eventos" />
       {near.length === 0 && <NothingNear />}
-      <ul className="mt-1 empty:hidden">
+      <ul className="empty:hidden">
         {near.map((item) => (
           <DateRow key={item.id} item={item} href={pathOf(item)} hasThumbnail />
         ))}
       </ul>
-      <ButtonLink href={DATES_PATH} variant="secondary" className="mt-2 w-full">
+      <ButtonLink
+        href={DATES_PATH}
+        variant="secondary"
+        className="mt-heading w-full"
+      >
         Ver todos
       </ButtonLink>
     </section>
@@ -40,7 +44,7 @@ export function NearDatesView({ viewerId }: { viewerId: string }) {
 
 function NothingNear() {
   return (
-    <div className="mt-1 flex items-center gap-4 py-4">
+    <div className="flex items-center gap-4">
       <EventMark photoPath={null} />
       <div>
         <p className="text-lg font-bold">No hay nada cerca</p>

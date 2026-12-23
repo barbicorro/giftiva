@@ -28,9 +28,9 @@ export function FeedView({ viewerId }: { viewerId: string }) {
       )}
       <ul
         className={cx(
-          "mt-6 empty:hidden",
+          "empty:hidden",
           mode === "cards"
-            ? cx("-mb-10", CARD_GRID)
+            ? cx("-mb-section", CARD_GRID)
             : "divide-y divide-line/30",
         )}
       >
