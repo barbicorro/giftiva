@@ -8,12 +8,12 @@ import type { GiftClaim } from "../describe-gift";
 const TEXTS = {
   free: null,
   mine: "Lo regalás vos",
-  promised: "Te lo van a regalar",
+  promised: "Te lo regalan",
 } as const;
 
 function textOf(claim: GiftClaim): string | null {
   if (claim.kind !== "taken") return TEXTS[claim.kind];
-  return claim.by ? `Lo regala ${claim.by.name}` : "Ya lo regala alguien";
+  return claim.by ? `Lo regala ${claim.by.name}` : "Ya lo regalan";
 }
 
 /** Para no repetir regalos, y para que el dueño no se lo compre. */

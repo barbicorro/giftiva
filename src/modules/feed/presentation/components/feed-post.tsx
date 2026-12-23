@@ -9,6 +9,11 @@ import { LikesPost } from "./likes-post";
 import { PersonPost } from "./person-post";
 import { PostHeader } from "./post-header";
 
+const ITEMS: Record<ViewMode, string> = {
+  cards: "row-span-3 grid grid-cols-1 grid-rows-subgrid pb-10",
+  list: "py-6 first:pt-0",
+};
+
 type FeedPostProps = {
   post: Post;
   people: ThemedUser[];
@@ -34,7 +39,7 @@ export function FeedPost(props: FeedPostProps) {
   const frame = { mode, header };
 
   return (
-    <li className={cx("min-w-0", mode === "list" && "py-6 first:pt-0")}>
+    <li className={cx("min-w-0", ITEMS[mode])}>
       {post.kind === "gift" && <GiftPost {...frame} gift={post} />}
       {post.kind === "likes" && (
         <LikesPost {...frame} post={post} owner={owner} />

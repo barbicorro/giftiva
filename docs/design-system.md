@@ -33,6 +33,7 @@ They are in `src/shared/ui/`, grouped by use.
 | Component | Use |
 | --- | --- |
 | `PageTitle` | Title of the page, once per page |
+| `PageHeader` | `PageTitle` with one action at its side |
 | `Button` | Action on this page |
 | `ButtonLink` | Link that looks like a button |
 | `IconButton` | Button with only an icon. It requires a `label` |
@@ -77,7 +78,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `primary` | Main action, in the color of the person |
 | `secondary` | Alternative to the main action |
 | `inverse` | Action on a colored background |
-| `ghost` | Minor action, such as cancel or edit. It has no background and takes the color of the person on hover |
+| `ghost` | Minor action, such as "Ver todos". It has no background and takes the color of the person on hover |
 | `danger` | Confirmed delete inside a `ConfirmDialog` |
 | `danger-ghost` | Button that opens the delete question |
 
@@ -107,8 +108,9 @@ Every post in the feed uses `PostCard`, with a small line for who and when and t
 
 - The gift is what people look at first. Who added it and when is context, so it stays small.
 - The category goes above the name in small text. Price and reason go below the name, and then the date, the author and the notice.
-- The actions of a gift are over its photo. In your own list they are a star and a pencil, and in the list of a friend they are a menu.
-- In the cards view, each fact is a row of the grid, so names and prices line up between cards.
+- The actions of a gift are over its photo, or beside the text in the list view of a wide screen. In your own list they are a star and a pencil, and in the list of a friend they are a menu.
+- In the cards view, each fact is a row of the grid, so photos, names and prices line up between cards. The feed does the same with its header, picture and text.
+- A narrow phone is under the `xs` breakpoint. There the list view puts the photo above the text.
 - Touch controls are at least 44 px high.
 - Fields use text of at least 16 px because iPhones zoom in on smaller text.
 - Every icon button has an accessible name.

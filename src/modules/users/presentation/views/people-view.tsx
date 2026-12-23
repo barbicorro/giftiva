@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { PageTitle } from "@/shared/ui/layout/page-title";
+import { PageHeader } from "@/shared/ui/layout/page-header";
 
 import { PersonTile } from "../components/person-tile";
 import { useFriends } from "../hooks/use-friends";
@@ -14,10 +14,7 @@ export function PeopleView({ viewerId, action }: PeopleViewProps) {
 
   return (
     <div className="page-width py-7 lg:py-10">
-      <div className="flex items-center justify-between gap-4">
-        <PageTitle>Gifters</PageTitle>
-        {action}
-      </div>
+      <PageHeader title="Gifters" action={action} />
       <ul className="mt-8 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
         {people.map((person) => (
           <li key={person.id}>

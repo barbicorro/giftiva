@@ -16,7 +16,7 @@ export function PostHeader(props: PostHeaderProps) {
   const { actor, text, createdAt, mode } = props;
 
   return (
-    <div className="flex items-center gap-2.5 text-sm leading-snug">
+    <div className="flex items-start gap-2.5 text-sm leading-snug">
       {/* En una lista angosta, al lado de la foto no entran los dos. */}
       <span className={mode === "list" ? "max-sm:hidden" : undefined}>
         <PersonAvatar person={actor} size="base" />

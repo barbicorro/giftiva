@@ -14,14 +14,14 @@ export function Tag({ icon, filled, children }: TagProps) {
   return (
     <span
       className={cx(
-        "inline-flex max-w-full items-center gap-1.5 wrap-anywhere",
+        "inline-flex max-w-full items-center gap-1.5",
         filled
-          ? "rounded-md bg-paper-soft px-2 py-1 text-sm font-semibold text-ink"
-          : "text-xs text-ink-faint",
+          ? "rounded-md bg-paper-soft px-2 py-1 text-xs font-semibold text-ink xs:text-sm"
+          : "text-xs text-ink-faint wrap-anywhere",
       )}
     >
       {icon}
-      {children}
+      {filled ? <span className="truncate">{children}</span> : children}
     </span>
   );
 }
