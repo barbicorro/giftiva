@@ -4,6 +4,7 @@ import { Figtree, Poppins } from "next/font/google";
 import "@/shared/styles/globals.css";
 
 import { Providers } from "./providers";
+import { ServiceWorker } from "./service-worker";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const poppins = Poppins({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-dvh flex-col">
         <Providers>{children}</Providers>
+        <ServiceWorker />
       </body>
     </html>
   );

@@ -121,6 +121,12 @@ The login, sign-up and accept invitation forms use `RedirectForm` because they e
 
 The feed reads the `activity` view and it joins gifts, tastes and new people. The query leaves out the actions of the person who is looking.
 
+## Installed app
+
+`src/app/manifest.ts` describes the app for the phone, with its icons and shortcuts. `public/sw.js` is the service worker, and it only shows its own screen when a page opens without a connection.
+
+It does not store pages, data or photos. They depend on the session, and they would stay on the phone after signing out. That screen is inside `sw.js`, so phones update it by themselves when it changes.
+
 ## Friends and visibility
 
 A person sees only their own data and the data of their friends. `visible_people()` returns those ids and every read policy uses it, so a new table that belongs to a person needs the same check.

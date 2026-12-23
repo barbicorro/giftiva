@@ -2,9 +2,19 @@ import { ImageResponse } from "next/og";
 
 import { AppIcon } from "@/shared/ui/artwork/logo";
 
-export const size = { width: 512, height: 512 };
-export const contentType = "image/png";
+import { ICON_SIZES } from "./icon-sizes";
 
-export default function Icon() {
-  return new ImageResponse(<AppIcon size={size.width} />, size);
+export const generateImageMetadata = () =>
+  ICON_SIZES.map((size) => ({
+    id: String(size),
+    size: { width: size, height: size },
+    contentType: "image/png",
+  }));
+
+export default async function Icon({ id }: { id: Promise<string> }) {
+  const size = Number(await id);
+  return new ImageResponse(<AppIcon size={size} />, {
+    width: size,
+    height: size,
+  });
 }
