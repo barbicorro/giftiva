@@ -10,7 +10,7 @@ import { Photo } from "@/shared/ui/display/photo";
 type PhotoViewerProps = { path: string; name: string; onClose: () => void };
 
 export function PhotoViewer({ path, name, onClose }: PhotoViewerProps) {
-  const dialog = useModalDialog({ onClose });
+  const { props: dialog } = useModalDialog({ onClose });
 
   function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === event.currentTarget) onClose();

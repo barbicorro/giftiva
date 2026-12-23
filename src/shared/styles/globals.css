@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./screens.css";
 
 /*
  * Papel de regalo: cada persona tiene su color. Las variables --paper y
@@ -62,6 +63,19 @@
     cursor: pointer;
   }
 
+  /* Al tocar algo responde enseguida, sin el recuadro gris del navegador. */
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: none) {
+    a:active,
+    button:not(:disabled):active {
+      opacity: 0.6;
+    }
+  }
+
   button:disabled {
     opacity: 0.6;
   }
@@ -78,7 +92,21 @@
     border-radius: 1.75rem 1.75rem 0 0;
     background: white;
     color: var(--color-ink);
-    animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: sheet-in 0.3s var(--ease-screen);
+  }
+
+  .sheet::backdrop {
+    animation: fade-in 0.3s;
+  }
+
+  /* `use-modal-dialog` espera a que esto termine para sacarla. */
+  .sheet[data-closing] {
+    pointer-events: none;
+    animation: sheet-out 0.2s ease-in forwards;
+  }
+
+  .sheet[data-closing]::backdrop {
+    animation: fade-out 0.2s forwards;
   }
 
   .dialog {
@@ -107,13 +135,19 @@
 
   @keyframes sheet-in {
     from {
-      transform: translateY(4rem);
-      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes sheet-out {
+    to {
+      transform: translateY(100%);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sheet {
+    .sheet,
+    .sheet[data-closing] {
       animation: none;
     }
   }

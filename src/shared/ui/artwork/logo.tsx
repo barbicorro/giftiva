@@ -1,8 +1,22 @@
 /** El color de la marca. `ImageResponse` no lee las variables de CSS. */
-const BRAND = "#c2134f";
+export const BRAND = "#c2134f";
 
 const LETTER =
   "M52 4C74 4 91 17 95 37H70C67 31 62 28 56 28 47 28 43 38 43 50S47 72 57 72C64 72 69 69 70 63H57V48H96V52C96 78 78 96 52 96 24 96 4 77 4 50S24 4 52 4Z";
+
+/** El moño, con el nudo en el origen de `transform`. */
+export const drawBow = (color: string, transform: string) => (
+  <g
+    transform={transform}
+    fill="none"
+    stroke={color}
+    strokeWidth="5.7"
+    strokeLinejoin="round"
+  >
+    <path d="M0 0C-2-9-7-15-12-14-18-12-16-2 0 0 16-2 18-12 12-14 7-15 2-9 0 0Z" />
+    <path d="M-9 13 0 0 9 13" />
+  </g>
+);
 
 /**
  * Una G envuelta. La cinta sigue por la abertura de la letra y es un corte, así
@@ -14,11 +28,8 @@ const drawLetter = (letter: string, ribbon: string) => (
     <path fill={letter} d={LETTER} />
     <g fill="none" stroke={ribbon} strokeLinejoin="round">
       <path strokeWidth="6" d="M24 0V100M0 42.5H50" />
-      <g transform="translate(24 42.5) scale(.88)" strokeWidth="5.7">
-        <path d="M0 0C-2-9-7-15-12-14-18-12-16-2 0 0 16-2 18-12 12-14 7-15 2-9 0 0Z" />
-        <path d="M-9 13 0 0 9 13" />
-      </g>
     </g>
+    {drawBow(ribbon, "translate(24 42.5) scale(.88)")}
   </g>
 );
 
