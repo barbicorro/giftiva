@@ -13,6 +13,9 @@
   /* Debajo de esto, un celular angosto. */
   --breakpoint-xs: 24rem;
 
+  /* Rápido al principio y suave al final, como las pantallas del teléfono. */
+  --ease-screen: cubic-bezier(0.2, 0.8, 0.2, 1);
+
   --radius-control: 0.875rem;
   --radius-card: 1.25rem;
   --radius-panel: 1.75rem;

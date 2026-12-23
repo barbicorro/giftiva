@@ -19,8 +19,11 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: HOME_PATH,
     scope: HOME_PATH,
     display: "standalone",
-    theme_color: "#c2134f",
-    background_color: "#c2134f",
+    // Android pinta con este color la franja de abajo de la app instalada, y no
+    // lo cambia según la página. En blanco sigue a la barra de navegación. El
+    // color de cada persona llega después, con el `theme-color` de la página.
+    theme_color: "#ffffff",
+    background_color: "#ffffff",
     // El mismo dibujo sirve para los dos: la letra entra en el círculo con el
     // que Android recorta los `maskable`.
     icons: (["any", "maskable"] as const).flatMap((purpose) =>

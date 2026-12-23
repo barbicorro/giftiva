@@ -93,9 +93,19 @@ A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that fo
 
 Do not set `viewportFit: "cover"` or add space at the top. The browser already keeps the page clear of the status bar, and some Android browsers would count that space twice. At the bottom, Chrome moves the page behind the gesture bar after a scroll. A bar fixed there uses `bottom-bar`, and anything else fixed there adds `--gesture-bar`.
 
+In the installed app, Chrome paints the gesture bar with `theme_color` from the manifest and does not follow the page. It is white to match the bottom bar.
+
 The navigation uses the color of the person who is signed in. On a profile the whole app changes to the color of the owner.
 
 Use `PaperBanner` once per page at most because several patterns together are hard to read. Everything else sits directly on white. Photos and gifts bring the color.
+
+## Movement
+
+Pages in the bottom bar fade in. On a phone, any other page comes in from the right and leaves the same way. `AppShell` decides which one it is from the address, so a new page or link needs nothing. The movement is in `src/shared/styles/screens.css`. The two bars stay still, and only their color changes.
+
+The back button of the phone changes the page without movement because React skips it to keep the scroll position.
+
+A sheet comes up from the bottom and goes down when it closes. Close it with `close` from `useModalDialog`, which waits for that. People who ask their phone for less motion get only the fade between pages.
 
 ## Paper
 

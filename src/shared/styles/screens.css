@@ -1,0 +1,71 @@
+/*
+ * El paso de una pantalla a otra. `app-shell.tsx` marca cada una: `tab-screen`
+ * si está en la barra de abajo, `inner-screen` si se llega desde otra. La que se
+ * va queda quieta abajo y la nueva aparece encima.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.2s;
+}
+
+::view-transition-old(.tab-screen),
+::view-transition-old(.inner-screen) {
+  animation: none;
+}
+
+::view-transition-new(.tab-screen),
+::view-transition-new(.inner-screen) {
+  animation: fade-in 0.2s;
+}
+
+/* Las barras no se mueven: solo cambian de color, siempre por encima. */
+::view-transition-group(top-bar),
+::view-transition-group(tab-bar) {
+  z-index: 2;
+}
+
+/* En el celular, una pantalla interna entra desde la derecha y se va por ahí. */
+@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(.inner-screen) {
+    animation: screen-in 0.3s var(--ease-screen);
+  }
+
+  html:not(:has([data-inner-screen])) {
+    &::view-transition-group(.inner-screen) {
+      z-index: 1;
+    }
+
+    &::view-transition-old(.inner-screen) {
+      animation: screen-out 0.3s var(--ease-screen) forwards;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes screen-out {
+  to {
+    transform: translateX(100%);
+  }
+}

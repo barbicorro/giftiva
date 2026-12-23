@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { type ReactNode, ViewTransition } from "react";
 
 import { NewGift } from "@/modules/gifts";
 import { usePeople, usePerson } from "@/modules/users";
@@ -23,6 +23,7 @@ export function AppShell({ viewerId, children }: AppShellProps) {
   const { theme } =
     people.find(({ id }) => personPath(id) === pathname) ?? viewer;
   const items = navItems(viewerId, pathname);
+  const isTab = items.some(({ href }) => href === pathname);
 
   return (
     <ThemeProvider value={theme}>
@@ -32,7 +33,20 @@ export function AppShell({ viewerId, children }: AppShellProps) {
       >
         <meta name="theme-color" content={theme.paper} />
         <TopBar viewer={viewer} items={items} />
-        <main className="flex flex-1 flex-col">{children}</main>
+        {/* Con otra dirección es otra pantalla: una entra y la otra sale. */}
+        <ViewTransition
+          key={pathname}
+          default="none"
+          enter={isTab ? "tab-screen" : "inner-screen"}
+          exit={isTab ? "tab-screen" : "inner-screen"}
+        >
+          <main
+            data-inner-screen={isTab ? undefined : ""}
+            className="flex flex-1 flex-col bg-white"
+          >
+            {children}
+          </main>
+        </ViewTransition>
         <TabBar items={items} />
         <NewGift viewerId={viewerId} />
       </div>

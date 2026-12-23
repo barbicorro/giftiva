@@ -17,7 +17,7 @@ type DialogProps = {
 /** Un cuadro chico en el medio de la pantalla. Para cargar datos está `Sheet`. */
 export function Dialog(props: DialogProps) {
   const { title, note, locked, onClose, children } = props;
-  const dialog = useModalDialog({ locked, onClose });
+  const { props: dialog } = useModalDialog({ locked, onClose });
   const titleId = useId();
 
   return (

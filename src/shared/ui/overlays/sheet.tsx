@@ -38,14 +38,15 @@ type SheetProps = {
 export function Sheet(props: SheetProps) {
   const { title, note, save, removal, onClose, onSaved, children } = props;
   const locked = save.isPending || Boolean(removal?.mutation.isPending);
-  const dialog = useModalDialog({ locked, onClose });
+  const { props: dialog, close } = useModalDialog({ locked, onClose });
+  const handleClose = () => void close();
   const titleId = useId();
   const theme = useTheme();
 
   return (
     <dialog {...dialog} aria-labelledby={titleId} className="sheet">
       <form
-        onSubmit={submitForm(save, onSaved ?? onClose)}
+        onSubmit={submitForm(save, () => void close(onSaved))}
         className="flex h-full flex-col sm:h-auto sm:max-h-[90dvh]"
       >
         <div className="relative h-9 flex-none">
@@ -55,20 +56,24 @@ export function Sheet(props: SheetProps) {
           titleId={titleId}
           title={title}
           locked={locked}
-          onClose={onClose}
+          onClose={handleClose}
         />
         <div className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-1 pb-6">
           {note && <p>{note}</p>}
           {children}
           {removal && (
-            <RemoveButton removal={removal} locked={locked} onDone={onClose} />
+            <RemoveButton
+              removal={removal}
+              locked={locked}
+              onDone={handleClose}
+            />
           )}
         </div>
         <SheetActions
           locked={locked}
           pending={save.isPending}
           error={save.error}
-          onClose={onClose}
+          onClose={handleClose}
         />
       </form>
     </dialog>
