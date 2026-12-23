@@ -76,9 +76,9 @@ They are in `src/shared/ui/`, grouped by use.
 | Variant | Use |
 | --- | --- |
 | `primary` | Main action, in the color of the person |
-| `secondary` | Alternative to the main action |
+| `secondary` | Alternative to the main action, or a way to see more, such as "Ver todos" |
 | `inverse` | Action on a colored background |
-| `ghost` | Minor action, such as "Ver todos". It has no background and takes the color of the person on hover |
+| `ghost` | Minor action, such as removing a photo. It has no background and takes the color of the person on hover |
 | `danger` | Confirmed delete inside a `ConfirmDialog` |
 | `danger-ghost` | Button that opens the delete question |
 

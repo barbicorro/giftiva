@@ -1,14 +1,12 @@
-import { CalendarDays } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { PersonAvatar } from "@/modules/users";
 import { countdown } from "@/shared/time/countdown";
 import { formatDay, formatDayWithYear } from "@/shared/time/format-day";
-import { Photo } from "@/shared/ui/display/photo";
 
-import type { CalendarEvent } from "../../domain/event.entity";
 import type { DateItem } from "../dates-from";
+import { EventMark } from "./event-mark";
 
 const DAYS_IN_YEAR = 365;
 
@@ -31,10 +29,10 @@ export function DateRow(props: DateRowProps) {
       : item.event.name;
 
   return (
-    <li className="flex items-start gap-3.5 py-3.5">
+    <li className="flex items-start gap-4 py-4">
       <DateMark item={item} hasThumbnail={hasThumbnail} />
-      <div className="min-w-0 flex-1">
-        <p className="font-bold wrap-anywhere">
+      <div className="min-w-0 flex-1 pt-1.5">
+        <p className="text-lg font-bold wrap-anywhere">
           {href ? (
             <Link href={href} className="hover:text-paper">
               {title}
@@ -55,29 +53,9 @@ type DateMarkProps = { item: DateItem; hasThumbnail: boolean };
 
 function DateMark({ item, hasThumbnail }: DateMarkProps) {
   return item.kind === "birthday" ? (
-    <PersonAvatar person={item.person} size="md" />
+    <PersonAvatar person={item.person} size="tile" />
   ) : (
     <EventMark photoPath={hasThumbnail ? item.event.photoPath : null} />
-  );
-}
-
-function EventMark({ photoPath }: Pick<CalendarEvent, "photoPath">) {
-  if (photoPath) {
-    return (
-      <Photo
-        path={photoPath}
-        alt=""
-        className="size-11 flex-none rounded-full"
-      />
-    );
-  }
-  return (
-    <span
-      aria-hidden="true"
-      className="grid size-11 flex-none place-items-center rounded-full bg-paper-soft text-paper"
-    >
-      <CalendarDays className="size-5" />
-    </span>
   );
 }
 
