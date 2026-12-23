@@ -23,8 +23,6 @@
 
   --text-title: 1.75rem;
   --text-title--line-height: 1.1;
-  --text-heading: 2rem;
-  --text-heading--line-height: 1.1;
 }
 
 /* `inline`: el color sale de la variable del elemento, no de :root. */

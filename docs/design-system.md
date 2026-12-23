@@ -13,7 +13,7 @@ Use the tokens from `src/shared/styles/tokens.css` instead of hex colors.
 | Person | `paper`, `paper-dark`, `paper-soft`, `ribbon` | Color of the list on screen |
 | Radius | `rounded-control`, `rounded-card`, `rounded-panel` | Controls, cards and panels |
 | Font | `font-sans`, `font-display` | Text and titles |
-| Size | `text-title`, `text-heading` | Section and sheet titles |
+| Size | `text-title` | Every title. `PageTitle` is the only one that grows, from `sm` |
 | Space | `section`, `heading` | Between sections or cards, and from a title to its content, such as `gap-section` and `mb-heading` |
 
 `themeStyle(theme)` from `@/shared/theme/theme` sets the person tokens. Without a person, the defaults come from `:root` in `globals.css`.
@@ -33,7 +33,7 @@ They are in `src/shared/ui/`, grouped by use.
 
 | Component | Use |
 | --- | --- |
-| `PageTitle` | Title of the page, once per page |
+| `PageTitle` | Title of the page, once per page. On a phone it is as big as the other titles |
 | `PageHeader` | `PageTitle` with one action at its side |
 | `Button` | Action on this page |
 | `ButtonLink` | Link that looks like a button |

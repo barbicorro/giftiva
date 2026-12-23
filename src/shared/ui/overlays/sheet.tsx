@@ -84,7 +84,7 @@ type SheetHeaderProps = {
 function SheetHeader({ titleId, title, locked, onClose }: SheetHeaderProps) {
   return (
     <div className="flex flex-none items-start justify-between gap-3 px-5 pt-4 pb-3">
-      <h2 id={titleId} className="pt-1 font-display text-heading wrap-anywhere">
+      <h2 id={titleId} className="pt-1 font-display text-title wrap-anywhere">
         {title}
       </h2>
       <IconButton
