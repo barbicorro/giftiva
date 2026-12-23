@@ -54,7 +54,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `Sheet` | Panel with a form and a strip of the current paper on top. The save button stays at the bottom while the form scrolls. `removal` adds the delete button |
 | `Dialog` | Small box in the middle of the screen |
 | `RedirectForm` | Form that ends on another page |
-| `WrappedCard` | Full page without the menu, such as the login. The bow takes the height that is left, so the form fits on a phone screen |
+| `WrappedCard` | Full page without the menu, such as the login. The card is in the middle and the bow takes the height that is left above it, so the form fits on a phone screen |
 | `StatusScreen` | Page that only shows a notice, such as an error |
 | `ConfirmDialog` | Question before an action that cannot be undone |
 | `MoreMenu`, `MenuAction` | Three dots with the actions of an item |
