@@ -26,7 +26,7 @@ const gift = (addedBy: string | null): Gift => ({
   name: "Libro",
   url: null,
   reason: null,
-  price: null,
+  price: 5000,
   photoPath: null,
   categoryId: null,
   addedBy,
@@ -34,10 +34,47 @@ const gift = (addedBy: string | null): Gift => ({
   viewerIds: [],
   isSurprise: false,
   isFeatured: false,
+  isClaimed: false,
+  claimedBy: null,
 });
 
 const describeAs = (viewerId: string, addedBy: string | null) =>
   describeGift(gift(addedBy), { owner: people[0], viewerId, people });
+
+const claimAs = (viewerId: string, claimedBy: string | null) =>
+  describeGift(
+    { ...gift("ana"), isClaimed: claimedBy !== null, claimedBy },
+    { owner: people[0], viewerId, people },
+  );
+
+describe("quién lo regala", () => {
+  test.each([
+    ["libre", null, { claim: { kind: "free" }, price: 5000 }],
+    ["mío", "beto", { claim: { kind: "mine" }, price: 5000 }],
+    [
+      "de alguien que no conozco",
+      "caro",
+      { claim: { kind: "taken", by: undefined }, price: null },
+    ],
+  ])("%s", (_name, claimedBy, expected) => {
+    expect(claimAs("beto", claimedBy)).toMatchObject(expected);
+  });
+
+  test("en mi lista no se dice nada si nadie lo regala", () => {
+    expect(claimAs("ana", null)).toMatchObject({ claim: null, price: 5000 });
+  });
+
+  test("en mi lista se avisa, sin decir quién y con el precio", () => {
+    const described = describeGift(
+      { ...gift("ana"), isClaimed: true },
+      { owner: people[0], viewerId: "ana", people },
+    );
+    expect(described).toMatchObject({
+      claim: { kind: "promised" },
+      price: 5000,
+    });
+  });
+});
 
 describe("describeGift", () => {
   test("en mi lista edito todo y lo mío no lleva nota", () => {

@@ -14,10 +14,12 @@ export type GiftRow = {
   viewer_ids: string[];
   is_surprise: boolean;
   is_featured: boolean;
+  is_claimed: boolean;
+  claimed_by: string | null;
 };
 
 export const GIFT_COLUMNS =
-  "id, created_at, name, url, reason, price, photo_path, category_id, added_by, visibility, viewer_ids, is_surprise, is_featured";
+  "id, created_at, name, url, reason, price, photo_path, category_id, added_by, visibility, viewer_ids, is_surprise, is_featured, is_claimed, claimed_by";
 
 export const toGift = (row: GiftRow): Gift => ({
   id: row.id,
@@ -33,6 +35,8 @@ export const toGift = (row: GiftRow): Gift => ({
   viewerIds: row.viewer_ids,
   isSurprise: row.is_surprise,
   isFeatured: row.is_featured,
+  isClaimed: row.is_claimed,
+  claimedBy: row.claimed_by,
 });
 
 export const toGiftRow = ({ photoPath, categoryId, ...gift }: GiftInput) => ({

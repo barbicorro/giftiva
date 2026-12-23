@@ -6,6 +6,7 @@ import { fail, ok, type Result } from "@/core/result";
 
 import type { GiftInput } from "../../domain/gift.entity";
 import type { GiftsRepository } from "../../domain/gifts-repository.interface";
+import { claimGift } from "./claim-gift.command";
 import { deleteGift } from "./delete-gift.command";
 import { saveGift } from "./save-gift.command";
 
@@ -38,6 +39,8 @@ function fakes(written: Result<null> = ok(null)) {
     create: vi.fn<GiftsRepository["create"]>(write),
     update: vi.fn<GiftsRepository["update"]>(write),
     feature: vi.fn<GiftsRepository["feature"]>(write),
+    claim: vi.fn<GiftsRepository["claim"]>(write),
+    release: vi.fn<GiftsRepository["release"]>(write),
     delete: vi.fn<GiftsRepository["delete"]>(write),
   };
   const images = createTestImageStore(ok(NEW));
@@ -80,6 +83,16 @@ describe("saveGift", () => {
     expect(deps.gifts.findPhotoPath).not.toHaveBeenCalled();
     expect(deps.images.remove).not.toHaveBeenCalled();
   });
+});
+
+test.each([
+  { isClaimed: true, claims: 1, releases: 0 },
+  { isClaimed: false, claims: 0, releases: 1 },
+])("claimGift con $isClaimed", async ({ isClaimed, claims, releases }) => {
+  const { gifts } = fakes();
+  await claimGift({ gifts }, { id: "g1", isClaimed });
+  expect(gifts.claim).toHaveBeenCalledTimes(claims);
+  expect(gifts.release).toHaveBeenCalledTimes(releases);
 });
 
 describe("deleteGift", () => {

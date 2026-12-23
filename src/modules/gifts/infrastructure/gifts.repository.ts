@@ -7,6 +7,9 @@ import type { GiftsRepository } from "../domain/gifts-repository.interface";
 import { GIFT_COLUMNS, type GiftRow, toGift, toGiftRow } from "./gifts.model";
 
 const TABLE = "gifts";
+const CLAIMS_TABLE = "gift_claims";
+/** `writeRow` cuenta las filas por su id. */
+const CLAIM_ID = "id:gift_id";
 
 type GiftsSummaryRow = { total: number; category_ids: string[] };
 
@@ -19,6 +22,7 @@ const containing = (text: string) =>
 
 export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
   const table = () => db.from(TABLE);
+  const claims = () => db.from(CLAIMS_TABLE);
 
   return {
     async find({ ownerId, isFeatured, search, categoryIds, before, limit }) {
@@ -65,6 +69,11 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
       writeRow(db, () =>
         db.rpc("feature_gift", { gift: id, featured: isFeatured }),
       ),
+
+    claim: (id) =>
+      writeRow(db, () => claims().insert({ gift_id: id }).select(CLAIM_ID)),
+    release: (id) =>
+      writeRow(db, () => claims().delete().eq("gift_id", id).select(CLAIM_ID)),
 
     delete: (id) =>
       writeRow(db, () => table().delete().eq("id", id).select("id")),

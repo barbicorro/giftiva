@@ -3,7 +3,8 @@ import { Pencil } from "lucide-react";
 import { IconButton } from "@/shared/ui/actions/icon-button";
 
 import type { Gift } from "../../domain/gift.entity";
-import type { GiftNote } from "../describe-gift";
+import type { GiftClaim as Claim, GiftNote } from "../describe-gift";
+import { GiftClaim } from "./gift-claim";
 import { GiftSummary } from "./gift-summary";
 import { GiftTags } from "./gift-tags";
 import { StoreLink } from "./store-link";
@@ -12,11 +13,13 @@ type GiftDetailsProps = {
   gift: Gift;
   canEdit: boolean;
   note: GiftNote | null;
+  price: number | null;
+  claim: Claim | null;
   onEdit: () => void;
 };
 
 export function GiftDetails(props: GiftDetailsProps) {
-  const { gift, canEdit, note, onEdit } = props;
+  const { gift, canEdit, note, price, claim, onEdit } = props;
 
   return (
     <div className="min-w-0 flex-1">
@@ -34,9 +37,10 @@ export function GiftDetails(props: GiftDetailsProps) {
           />
         )}
       </div>
-      <GiftSummary price={gift.price} reason={gift.reason} />
+      <GiftSummary price={price} reason={gift.reason} />
       <GiftTags gift={gift} note={note} />
       {gift.url && <StoreLink url={gift.url} giftName={gift.name} />}
+      {claim && <GiftClaim giftId={gift.id} claim={claim} />}
     </div>
   );
 }

@@ -20,6 +20,8 @@ const GIFT: Gift = {
   viewerIds: [],
   isSurprise: false,
   isFeatured: true,
+  isClaimed: false,
+  claimedBy: null,
 };
 
 const setup = (featured: number) => ({

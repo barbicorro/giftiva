@@ -12,6 +12,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | Gifts | Save a photo, price, link, reason and category, then search and filter them. See them as cards or as a list. Feature up to 6 so your friends see them first |
 | Visibility | Show each gift to all your friends, to some of them or to nobody |
 | Surprises | Save an idea for a friend that they never see and plan it with the friends you choose |
+| Claims | Tell the other friends that you will give a gift. The owner of the list sees that someone will give it but not who, and the others stop seeing the price |
 | Friends | See the list of a friend, add a gift idea with your name on it or stop being friends |
 | Dates | See how many days are left until the birthdays of your friends and the events you take part in. Create an event, such as a wedding or Christmas, add a photo and choose who sees it |
 | Profile | Set your photo, name, birthday, sizes, tastes, notes and the color and pattern of your paper |
@@ -31,7 +32,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 ## Before you deploy this version
 
 > [!IMPORTANT]
-> The production database needs these nine migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
+> The production database needs these ten migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
 
 1. Open **SQL Editor** in the Supabase project and run each pending file once, in this order:
    1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
@@ -43,6 +44,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
    7. [`20261225120000_registro_abierto.sql`](supabase/migrations/20261225120000_registro_abierto.sql)
    8. [`20261226120000_cumpleanos_y_eventos.sql`](supabase/migrations/20261226120000_cumpleanos_y_eventos.sql)
    9. [`20261226130000_regalos_destacados.sql`](supabase/migrations/20261226130000_regalos_destacados.sql)
+   10. [`20261226140000_lo_regalo_yo.sql`](supabase/migrations/20261226140000_lo_regalo_yo.sql)
 2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them a new account could see every list.
 3. Deploy the app.
 4. Delete this section.

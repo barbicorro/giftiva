@@ -68,6 +68,15 @@ test("destacar nombra solo al regalo", async () => {
   expect(await requests[0].json()).toEqual({ gift: "7", featured: true });
 });
 
+test("avisar y arrepentirse nombran solo al regalo", async () => {
+  const { gifts, requests } = await setup();
+  await gifts.claim("7");
+  await gifts.release("7");
+  expect(await requests[0].json()).toEqual({ gift_id: "7" });
+  expect(requests[1].method).toBe("DELETE");
+  expect(new URL(requests[1].url).searchParams.get("gift_id")).toBe("eq.7");
+});
+
 const ALL = {
   ownerId: OTHER_ID,
   isFeatured: false,

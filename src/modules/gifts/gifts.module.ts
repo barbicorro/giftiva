@@ -2,6 +2,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { createImageStore } from "@/core/images/supabase-image-store";
 
+import {
+  claimGift,
+  type ClaimGiftInput,
+} from "./application/commands/claim-gift.command";
 import { deleteGift } from "./application/commands/delete-gift.command";
 import {
   featureGift,
@@ -27,6 +31,7 @@ export function createGiftsModule(db: SupabaseClient) {
     summarizeGifts: (ownerId: string) => summarizeGifts({ gifts }, ownerId),
     saveGift: (input: SaveGiftInput) => saveGift({ gifts, images }, input),
     featureGift: (input: FeatureGiftInput) => featureGift({ gifts }, input),
+    claimGift: (input: ClaimGiftInput) => claimGift({ gifts }, input),
     deleteGift: (id: string) => deleteGift({ gifts, images }, id),
   };
 }

@@ -23,5 +23,8 @@ export interface GiftsRepository {
   update(id: string, input: GiftInput): Promise<Result<null>>;
   /** Solo en la lista de quien tiene la sesión. */
   feature(id: string, isFeatured: boolean): Promise<Result<null>>;
+  /** Quien tiene la sesión avisa que lo va a regalar. */
+  claim(id: string): Promise<Result<null>>;
+  release(id: string): Promise<Result<null>>;
   delete(id: string): Promise<Result<null>>;
 }

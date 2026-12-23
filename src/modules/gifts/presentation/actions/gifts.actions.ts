@@ -57,6 +57,18 @@ export async function featureGiftAction(
   );
 }
 
+export async function claimGiftAction(
+  id: string,
+  isClaimed: boolean,
+): Promise<Result<null>> {
+  const target = parseId(id);
+  if (!target.ok) return target;
+
+  return withSession(({ db }) =>
+    createGiftsModule(db).claimGift({ id: target.data, isClaimed }),
+  );
+}
+
 export async function deleteGiftAction(id: string): Promise<Result<null>> {
   const target = parseId(id);
   if (!target.ok) return target;

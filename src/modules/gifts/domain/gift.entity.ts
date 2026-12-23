@@ -24,6 +24,10 @@ export type Gift = {
   isSurprise: boolean;
   /** Lo eligió el dueño entre lo que más quiere. */
   isFeatured: boolean;
+  /** Alguien lo va a regalar. */
+  isClaimed: boolean;
+  /** Quién. Para el dueño siempre es null, porque es un secreto. */
+  claimedBy: string | null;
 };
 
 /** La base tiene el mismo tope. */

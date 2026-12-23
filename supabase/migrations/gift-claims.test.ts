@@ -1,0 +1,111 @@
+import type { PGlite } from "@electric-sql/pglite";
+import { beforeAll, beforeEach, describe, expect, test } from "vitest";
+
+import {
+  A,
+  B,
+  C,
+  invite,
+  migrate,
+  MIGRATIONS,
+  queryAs,
+  seed,
+  startDb,
+} from "./test-db";
+
+const PRICE = 5000;
+const CLAIM = "insert into gift_claims (gift_id) values ($1) returning gift_id";
+const RELEASE = "delete from gift_claims where gift_id = $1 returning gift_id";
+
+let db: PGlite;
+let giftId: string;
+
+const as = <T>(uid: string, sql: string, params?: unknown[]) =>
+  queryAs<T>(db, "authenticated", uid, sql, params);
+
+const claimSeenBy = (uid: string) =>
+  as(
+    uid,
+    "select is_claimed(gifts) as claimed, claimed_by(gifts) as by from gifts where id = $1",
+    [giftId],
+  );
+
+const priceInFeed = (uid: string) =>
+  as(uid, "select price::int from activity where id = $1", [giftId]);
+
+beforeAll(async () => {
+  db = await startDb();
+  for (const file of MIGRATIONS) await migrate(db, file);
+});
+
+/** Ana es amiga de B y de Carla, y tiene un regalo con precio. */
+beforeEach(async () => {
+  await seed(db);
+  await invite(db, "carla");
+  await db.query(
+    `insert into auth.users values ($1, null, '{"name":"Carla","invitation":"carla"}')`,
+    [C],
+  );
+  const [gift] = await as<{ id: string }>(
+    A,
+    "insert into gifts (name, price) values ('Libro', $1) returning id",
+    [PRICE],
+  );
+  giftId = gift.id;
+});
+
+describe("lo regalo yo", () => {
+  test("los demás ven quién, y el dueño solo que alguien lo regala", async () => {
+    expect(await claimSeenBy(A)).toEqual([{ claimed: false, by: null }]);
+    expect(await as(B, CLAIM, [giftId])).toEqual([{ gift_id: giftId }]);
+    expect(await claimSeenBy(B)).toEqual([{ claimed: true, by: B }]);
+    expect(await claimSeenBy(C)).toEqual([{ claimed: true, by: B }]);
+    expect(await claimSeenBy(A)).toEqual([{ claimed: true, by: null }]);
+    expect(await as(A, "select * from gift_claims")).toEqual([]);
+  });
+
+  test("uno solo regala cada cosa", async () => {
+    await as(B, CLAIM, [giftId]);
+    await expect(as(C, CLAIM, [giftId])).rejects.toThrow(/duplicate key/);
+  });
+
+  test("solo quien avisó se puede arrepentir", async () => {
+    await as(B, CLAIM, [giftId]);
+    expect(await as(C, RELEASE, [giftId])).toEqual([]);
+    expect(await as(A, RELEASE, [giftId])).toEqual([]);
+    expect(await as(B, RELEASE, [giftId])).toEqual([{ gift_id: giftId }]);
+  });
+
+  test("el dueño no puede avisar en su lista", async () => {
+    await expect(as(A, CLAIM, [giftId])).rejects.toThrow(/row-level security/);
+  });
+
+  test("no alcanza a un regalo que no veo", async () => {
+    await as(A, "update gifts set visibility = 'private' where id = $1", [
+      giftId,
+    ]);
+    await expect(as(B, CLAIM, [giftId])).rejects.toThrow(/row-level security/);
+  });
+
+  test("nadie avisa por otra persona", async () => {
+    await expect(
+      as(B, "insert into gift_claims (gift_id, person_id) values ($1, $2)", [
+        giftId,
+        C,
+      ]),
+    ).rejects.toThrow(/permission denied/);
+  });
+
+  test("al dejar de ser amigos queda libre", async () => {
+    await as(B, CLAIM, [giftId]);
+    await as(B, "select id from remove_friend($1)", [A]);
+    expect(await claimSeenBy(C)).toEqual([{ claimed: false, by: null }]);
+  });
+});
+
+test("en novedades, el precio se esconde solo a los demás", async () => {
+  await as(B, CLAIM, [giftId]);
+  expect(await priceInFeed(C)).toEqual([{ price: null }]);
+  expect(await priceInFeed(B)).toEqual([{ price: PRICE }]);
+  expect(await priceInFeed(A)).toEqual([{ price: PRICE }]);
+});
