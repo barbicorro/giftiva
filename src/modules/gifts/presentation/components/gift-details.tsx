@@ -33,7 +33,7 @@ export function GiftDetails(props: GiftDetailsProps) {
   return (
     <div className={className}>
       <div>
-        <CategoryTag id={gift.categoryId} fallback="Sin categoría" />
+        <CategoryTag id={gift.categoryId} />
       </div>
       <h3 className="text-lg leading-tight font-bold wrap-anywhere">
         {gift.name}

@@ -24,8 +24,8 @@ export type PostFrame = { mode: ViewMode; header: ReactNode };
 type PostCardProps = PostFrame & {
   href: string;
   picture: ReactNode;
-  /** Lo que clasifica, chico y arriba del título. */
-  eyebrow?: ReactNode;
+  /** Lo que clasifica, chico y arriba del título. Va siempre, para alinear los títulos. */
+  eyebrow: ReactNode;
   title: string;
   children?: ReactNode;
 };

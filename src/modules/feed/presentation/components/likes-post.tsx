@@ -4,6 +4,7 @@ import { personPath, type ThemedUser } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { themeStyle } from "@/shared/theme/theme";
 import { EntityIcon } from "@/shared/ui/display/entity-icon";
+import { Tag } from "@/shared/ui/display/tag";
 
 import type { LikesPost as Likes } from "../group-activity";
 import { PICTURE, PostCard, type PostFrame } from "./post-card";
@@ -21,6 +22,11 @@ export function LikesPost({ post, owner, ...frame }: LikesPostProps) {
       {...frame}
       picture={
         <LikesPicture likes={post.likes} owner={owner} mode={frame.mode} />
+      }
+      eyebrow={
+        <Tag icon={<Heart aria-hidden="true" className="size-3.5 flex-none" />}>
+          Gustos
+        </Tag>
       }
       title={list.format(post.likes.map(({ label }) => label))}
     />

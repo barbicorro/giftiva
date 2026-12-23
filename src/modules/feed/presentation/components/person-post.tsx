@@ -1,6 +1,9 @@
+import { Users } from "lucide-react";
+
 import { PersonAvatar, personPath, type ThemedUser } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
+import { Tag } from "@/shared/ui/display/tag";
 
 import { PICTURE, PostCard, type PostFrame } from "./post-card";
 
@@ -29,6 +32,11 @@ export function PersonPost({ person, ...frame }: PersonPostProps) {
       href={personPath(person.id)}
       {...frame}
       picture={picture}
+      eyebrow={
+        <Tag icon={<Users aria-hidden="true" className="size-3.5 flex-none" />}>
+          Gifters
+        </Tag>
+      }
       title={`La lista de ${person.name}`}
     />
   );

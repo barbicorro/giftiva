@@ -100,7 +100,7 @@ To add a pattern, add it to `PATTERNS` and draw its tile in `src/shared/ui/artwo
 
 ## Cards and list
 
-Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture and its title.
+Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title.
 
 `CARD_GRID` sets the columns of every cards view, with one on a phone, two on a tablet and three on a desktop. The list is the compact view. On a phone it only keeps the photo, category, name, price and who gives it.
 
