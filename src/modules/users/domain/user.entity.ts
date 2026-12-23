@@ -1,3 +1,5 @@
+import type { MonthDay } from "@/core/calendar/calendar-date";
+
 import type { Sizes } from "./sizes";
 
 export type User = {
@@ -10,8 +12,7 @@ export type User = {
   about: string | null;
   avatarPath: string | null;
   sizes: Sizes;
+  birthday: MonthDay | null;
 };
 
-export type ProfileChanges = Partial<
-  Pick<User, "name" | "color" | "pattern" | "about" | "avatarPath" | "sizes">
->;
+export type ProfileChanges = Partial<Omit<User, "id">>;

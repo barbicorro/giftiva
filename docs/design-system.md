@@ -56,6 +56,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `WrappedCard` | Full page without the menu, such as the login |
 | `StatusScreen` | Page that only shows a notice, such as an error |
 | `ConfirmDialog` | Question before an action that cannot be undone |
+| `ConfirmMenu` | Three dots with one action that opens a `ConfirmDialog` |
 | `DeleteButton` | Delete action that opens a `ConfirmDialog` |
 | `Menu` | Button that opens a short list of links and actions |
 | `InfoBlock` | One topic inside a panel |

@@ -15,6 +15,7 @@ const settings: SaveSettingsInput = {
   color: "verde",
   pattern: "rayas",
   sizes: { top: "M", pants: null, shoes: null },
+  birthday: { month: 3, day: 4 },
   avatar: {
     kind: "replace",
     image: { bytes: new Uint8Array(), type: "image/jpeg" },
@@ -44,6 +45,7 @@ describe("saveSettings", () => {
       color: "verde",
       pattern: "rayas",
       sizes: settings.sizes,
+      birthday: settings.birthday,
       avatarPath: NEW_PATH,
     });
     expect(remove).toHaveBeenCalledExactlyOnceWith(OLD_PATH);

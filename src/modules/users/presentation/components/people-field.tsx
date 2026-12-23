@@ -1,29 +1,35 @@
 "use client";
 
-import { PersonAvatar, type ThemedUser } from "@/modules/users";
+import type { ThemedUser } from "../themed-user";
+import { PersonAvatar } from "./person-avatar";
 
-type ViewersFieldProps = {
+type PeopleFieldProps = {
+  /** El nombre con que viaja cada id en el formulario. */
+  name: string;
+  legend: string;
   friends: ThemedUser[];
   ids: string[];
   onChange: (ids: string[]) => void;
 };
 
 /** A la vista y no en un desplegable: así se ve de una a quiénes se elige. */
-export function ViewersField({ friends, ids, onChange }: ViewersFieldProps) {
+export function PeopleField(props: PeopleFieldProps) {
+  const { name, legend, friends, ids, onChange } = props;
   const toggle = (id: string, checked: boolean) =>
     onChange(checked ? [...ids, id] : ids.filter((other) => other !== id));
 
   return (
     <fieldset>
-      <legend className="sr-only">Quiénes</legend>
-      <UnknownViewers friends={friends} ids={ids} />
+      <legend className="sr-only">{legend}</legend>
+      <UnknownPeople name={name} friends={friends} ids={ids} />
       {friends.length === 0 && (
         <p className="text-ink-soft">Todavía no hay nadie para elegir.</p>
       )}
       <div className="flex max-h-60 flex-wrap gap-2 overflow-y-auto">
         {friends.map((friend) => (
-          <ViewerOption
+          <PersonOption
             key={friend.id}
+            name={name}
             friend={friend}
             checked={ids.includes(friend.id)}
             onToggle={(checked) => toggle(friend.id, checked)}
@@ -34,28 +40,32 @@ export function ViewersField({ friends, ids, onChange }: ViewersFieldProps) {
   );
 }
 
-/** Los eligió otra persona y acá no se ven: sin esto, guardar los sacaría. */
-function UnknownViewers({
+/** Ya estaban elegidos y acá no se ven: sin esto, guardar los sacaría. */
+function UnknownPeople({
+  name,
   friends,
   ids,
-}: Pick<ViewersFieldProps, "friends" | "ids">) {
+}: Pick<PeopleFieldProps, "name" | "friends" | "ids">) {
   return ids
     .filter((id) => friends.every((friend) => friend.id !== id))
-    .map((id) => <input key={id} type="hidden" name="viewer_ids" value={id} />);
+    .map((id) => <input key={id} type="hidden" name={name} value={id} />);
 }
 
-type ViewerOptionProps = {
+type PersonOptionProps = {
+  name: string;
   friend: ThemedUser;
   checked: boolean;
   onToggle: (checked: boolean) => void;
 };
 
-function ViewerOption({ friend, checked, onToggle }: ViewerOptionProps) {
+function PersonOption(props: PersonOptionProps) {
+  const { name, friend, checked, onToggle } = props;
+
   return (
     <label className="relative flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-full border-2 border-line py-1 pr-4 pl-1.5 font-semibold has-checked:border-paper has-checked:bg-paper-soft has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-ink">
       <input
         type="checkbox"
-        name="viewer_ids"
+        name={name}
         value={friend.id}
         checked={checked}
         onChange={(event) => onToggle(event.target.checked)}

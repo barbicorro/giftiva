@@ -25,6 +25,7 @@ describe("parseSettings", () => {
         color: "verde",
         pattern: "rayas",
         sizes: { top: "M", pants: null, shoes: null },
+        birthday: null,
       },
     });
   });
@@ -48,6 +49,23 @@ describe("parseSettings", () => {
       ok: false,
       error: "Elegí un patrón de la lista.",
     });
+  });
+
+  test("el cumpleaños es un día y un mes", () => {
+    expect(
+      parse({ color: "verde", birthday_day: "29", birthday_month: "2" }),
+    ).toMatchObject({ ok: true, data: { birthday: { month: 2, day: 29 } } });
+  });
+
+  test.each([
+    ["4", "", "Completá el día y el mes de tu cumpleaños."],
+    ["", "3", "Completá el día y el mes de tu cumpleaños."],
+    ["31", "4", "Esa fecha de cumpleaños no existe."],
+    ["cuatro", "3", "Esa fecha de cumpleaños no existe."],
+  ])("rechaza el día %j del mes %j", (day, month, error) => {
+    expect(
+      parse({ color: "verde", birthday_day: day, birthday_month: month }),
+    ).toEqual({ ok: false, error });
   });
 
   test("el nombre es obligatorio", () => {

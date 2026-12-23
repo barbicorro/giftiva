@@ -3,7 +3,12 @@
 import { useState } from "react";
 
 import { LikesView } from "@/modules/likes";
-import { AboutNotes, SizeList, type ThemedUser } from "@/modules/users";
+import {
+  AboutNotes,
+  BirthdayInfo,
+  SizeList,
+  type ThemedUser,
+} from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { ToggleChevron } from "@/shared/ui/display/toggle-chevron";
 
@@ -35,6 +40,7 @@ export function AboutPerson({ person, isMine }: AboutPersonProps) {
       <div id="sobre" className={cx("lg:block", !open && "hidden")}>
         <LikesView ownerId={person.id} isMine={isMine} />
         <AboutNotes about={person.about} isMine={isMine} />
+        <BirthdayInfo birthday={person.birthday} isMine={isMine} />
         <SizeList sizes={person.sizes} isMine={isMine} />
       </div>
     </aside>

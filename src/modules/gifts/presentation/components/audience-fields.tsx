@@ -1,12 +1,11 @@
 "use client";
 
-import { useCommonFriends } from "@/modules/users";
+import { PeopleField, useCommonFriends } from "@/modules/users";
 import { Checkbox } from "@/shared/ui/forms/checkbox";
 
 import type { Gift } from "../../domain/gift.entity";
 import type { ListContext } from "../describe-audience";
 import { useAudience } from "../hooks/use-audience";
-import { ViewersField } from "./viewers-field";
 import { VisibilityField } from "./visibility-field";
 
 type AudienceFieldsProps = ListContext & { gift: Gift | undefined };
@@ -35,7 +34,9 @@ export function AudienceFields({ gift, ...context }: AudienceFieldsProps) {
         onChange={audience.setVisibility}
       />
       {audience.visibility === "chosen" && (
-        <ViewersField
+        <PeopleField
+          name="viewer_ids"
+          legend="Quiénes"
           friends={friends}
           ids={audience.viewerIds}
           onChange={audience.setViewerIds}

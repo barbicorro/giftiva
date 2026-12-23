@@ -104,7 +104,8 @@ The login, sign-up and accept invitation forms use `RedirectForm` because they e
 
 | Route | What it shows |
 | --- | --- |
-| `/` | Feed with what other people added |
+| `/` | Feed with what other people added, and the nearest dates |
+| `/fechas` | Birthdays of your friends and your events. Events are created and edited here |
 | `/personas` | Your friends |
 | `/personas/[id]` | The gifts of a friend or your own and what to know about them. `?nuevo` opens the form for a new gift in that list |
 | `/configuracion` | Form to edit your profile, with a live preview of your paper |
@@ -132,6 +133,18 @@ A surprise exists only in the list of someone else. The policy hides it from the
 A photo follows the rule of the row that uses it. `is_image_visible` runs with the permissions of the person who looks, and `is_image_used` ignores them. Without that difference a hidden photo would look unused and a friend could delete it.
 
 The app never writes to `friendships` directly. A friendship starts with an invitation and ends with `remove_friend()`.
+
+## Dates
+
+`src/core/calendar` works with days and not with instants, so a date never moves with the time zone. "Today" is the day in Argentina on the server and in the browser, because the first view must be the same in both.
+
+`people.birthday` stores the day and the month with the year 2000. The app never asks for the year of birth. Whoever sees a profile sees its birthday.
+
+An event belongs to whoever created it, and `events.guest_ids` lists the others who take part. A guest sees the event only while they are a friend of its owner. The owner edits and deletes it, and a guest can only leave with `leave_event()`. A trigger on `friendships` takes out of the event whoever stops being a friend of the owner. A guest may not know the other guests, so `participantsOf` counts the ones whose names the database hides.
+
+The photo of an event is in the folder of its owner, and only the people who see the event can see it.
+
+A yearly event stores its first date. `datesFrom` calculates the next one, so nothing has to run each year.
 
 ## Invitations
 

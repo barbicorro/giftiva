@@ -3,6 +3,8 @@ import type { QueryClient } from "@tanstack/react-query";
 
 import { categoriesQueryOptions } from "@/modules/categories";
 import { createCategoriesModule } from "@/modules/categories/categories.module";
+import { eventsQueryOptions } from "@/modules/events";
+import { createEventsModule } from "@/modules/events/events.module";
 import { feedQueryOptions } from "@/modules/feed";
 import { createFeedModule } from "@/modules/feed/feed.module";
 import {
@@ -35,6 +37,12 @@ export const prefetchCommonFriends = (
   client.fetchQuery({
     ...commonFriendsQueryOptions(ownerId),
     queryFn: () => createUsersModule(db).listCommonFriendIds(ownerId),
+  });
+
+export const prefetchEvents = (client: QueryClient, db: SupabaseClient) =>
+  client.fetchQuery({
+    ...eventsQueryOptions(),
+    queryFn: createEventsModule(db).listEvents,
   });
 
 export const prefetchFeed = (

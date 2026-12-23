@@ -1,6 +1,3 @@
-import type { ReactNode } from "react";
-
-import { cx } from "@/shared/styles/cx";
 import type { PatternId } from "@/shared/theme/patterns";
 import type { Theme } from "@/shared/theme/theme";
 import { PaperBanner } from "@/shared/ui/artwork/paper-banner";
@@ -15,6 +12,7 @@ import { SIZES_ANCHOR } from "../../users.routes";
 import type { ThemedUser } from "../themed-user";
 import { ColorPicker } from "./color-picker";
 import { PatternPicker } from "./pattern-picker";
+import { SettingsGroup } from "./settings-group";
 
 /** Igual que el encabezado de la lista, así se ve cómo va a quedar. */
 export function SettingsHeader({ person }: { person: ThemedUser }) {
@@ -62,7 +60,7 @@ export function PaperSection(props: PaperSectionProps) {
   const { theme, onColor, onPattern } = props;
 
   return (
-    <SettingsGroup title="Tu papel" className="lg:row-span-2">
+    <SettingsGroup title="Tu papel" className="lg:row-span-3">
       <div className="flex flex-col gap-7">
         <ColorPicker value={theme.id} onChange={onColor} />
         <PatternPicker theme={theme} onChange={onPattern} />
@@ -87,21 +85,5 @@ export function SizesSection({ sizes }: { sizes: Sizes }) {
         ))}
       </div>
     </SettingsGroup>
-  );
-}
-
-type SettingsGroupProps = {
-  id?: string;
-  title: string;
-  className?: string;
-  children: ReactNode;
-};
-
-function SettingsGroup({ id, title, className, children }: SettingsGroupProps) {
-  return (
-    <fieldset id={id} className={cx("min-w-0 scroll-mt-24", className)}>
-      <legend className="mb-4 font-display text-title">{title}</legend>
-      {children}
-    </fieldset>
   );
 }

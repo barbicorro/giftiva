@@ -5,12 +5,12 @@ import type { ReactNode } from "react";
 import { PageTitle } from "@/shared/ui/layout/page-title";
 
 import { PersonTile } from "../components/person-tile";
-import { usePeople } from "../hooks/use-people";
+import { useFriends } from "../hooks/use-friends";
 
 type PeopleViewProps = { viewerId: string; action: ReactNode };
 
 export function PeopleView({ viewerId, action }: PeopleViewProps) {
-  const people = usePeople().filter(({ id }) => id !== viewerId);
+  const people = useFriends(viewerId);
 
   return (
     <div className="page-width py-7 lg:py-10">

@@ -36,3 +36,12 @@ test("dejar de ser amigos nombra solo a la otra persona", async () => {
   expect(new URL(requests[0].url).pathname).toMatch(/remove_friend$/);
   expect(await requests[0].json()).toEqual({ friend: FRIEND_ID });
 });
+
+test.each([
+  [{ month: 2, day: 29 }, "2000-02-29"],
+  [null, null],
+])("el cumpleaños %j se guarda como %j", async (birthday, stored) => {
+  const { users, requests } = await setup();
+  await users.update(USER_ID, { birthday });
+  expect(await requests[0].json()).toEqual({ birthday: stored });
+});

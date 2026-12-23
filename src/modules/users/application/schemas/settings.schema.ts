@@ -1,11 +1,13 @@
 import { z } from "zod";
 
+import type { MonthDay } from "@/core/calendar/calendar-date";
 import type { Result } from "@/core/result";
 import { optionalText, parseWith, textField } from "@/core/validation";
 import { PATTERNS } from "@/shared/theme/patterns";
 import { THEMES } from "@/shared/theme/theme";
 
 import type { Sizes } from "../../domain/sizes";
+import { birthday } from "./birthday.schema";
 import { personName } from "./person-name.schema";
 
 export const SIZE_MAX_LENGTH = 20;
@@ -16,6 +18,7 @@ export type SettingsInput = {
   /** Null si sigue con el que viene con su color. */
   pattern: string | null;
   sizes: Sizes;
+  birthday: MonthDay | null;
 };
 
 const size = optionalText(
@@ -44,10 +47,11 @@ const settingsSchema = z
     size_top: size,
     size_pants: size,
     size_shoes: size,
+    birthday,
   })
   .transform(
-    ({ size_top, size_pants, size_shoes, ...paper }): SettingsInput => ({
-      ...paper,
+    ({ size_top, size_pants, size_shoes, ...profile }): SettingsInput => ({
+      ...profile,
       sizes: {
         top: size_top,
         pants: size_pants,
@@ -64,4 +68,8 @@ export const parseSettings = (form: FormData): Result<SettingsInput> =>
     size_top: textField(form, "size_top"),
     size_pants: textField(form, "size_pants"),
     size_shoes: textField(form, "size_shoes"),
+    birthday: {
+      day: textField(form, "birthday_day"),
+      month: textField(form, "birthday_month"),
+    },
   });

@@ -14,6 +14,7 @@ const person = (id: string, name: string): ThemedUser => ({
   about: null,
   avatarPath: null,
   sizes: { top: null, pants: null, shoes: null },
+  birthday: null,
   theme: THEMES[0],
 });
 

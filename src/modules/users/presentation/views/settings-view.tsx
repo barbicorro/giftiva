@@ -13,6 +13,7 @@ import { ButtonLink } from "@/shared/ui/actions/button-link";
 import { FormError } from "@/shared/ui/forms/form-error";
 
 import { personPath } from "../../users.routes";
+import { BirthdaySection } from "../components/birthday-section";
 import {
   NameField,
   PaperSection,
@@ -37,9 +38,10 @@ export function SettingsView({ viewerId }: { viewerId: string }) {
     >
       <input type="hidden" name="pattern" value={pattern ?? ""} />
       <SettingsHeader person={{ ...me, theme }} />
-      <div className="page-width grid gap-x-16 gap-y-9 pt-6 pb-10 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+      <div className="page-width grid gap-x-16 gap-y-9 pt-6 pb-10 lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr]">
         <NameField name={me.name} />
         <PaperSection theme={theme} onColor={setColor} onPattern={setPattern} />
+        <BirthdaySection birthday={me.birthday} />
         <SizesSection sizes={me.sizes} />
         <SettingsActions save={save} cancelPath={personPath(viewerId)} />
       </div>

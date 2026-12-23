@@ -10,7 +10,7 @@ const LONG = 9;
 const sizeOf = (children: ReactNode) =>
   typeof children === "string" && children.length > LONG
     ? "text-2xl sm:text-4xl"
-    : "text-4xl sm:text-5xl";
+    : "text-3xl min-[24rem]:text-4xl sm:text-5xl";
 
 export function PageTitle({ id, children }: PageTitleProps) {
   return (

@@ -1,8 +1,8 @@
-import { ButtonLink } from "@/shared/ui/actions/button-link";
 import { InfoBlock } from "@/shared/ui/layout/info-block";
 
 import { type Sizes, SIZES } from "../../domain/sizes";
 import { SIZES_PATH } from "../../users.routes";
+import { ProfileEditLink } from "./profile-edit-link";
 
 type SizeListProps = { sizes: Sizes; isMine: boolean };
 
@@ -11,13 +11,11 @@ export function SizeList({ sizes, isMine }: SizeListProps) {
   if (filled.length === 0 && !isMine) return null;
 
   const edit = isMine && (
-    <ButtonLink
-      variant="ghost"
+    <ProfileEditLink
       href={SIZES_PATH}
-      aria-label={filled.length > 0 ? "Editar talles" : "Agregar talles"}
-    >
-      {filled.length > 0 ? "Editar" : "Agregar"}
-    </ButtonLink>
+      subject="talles"
+      isFilled={filled.length > 0}
+    />
   );
 
   return (
