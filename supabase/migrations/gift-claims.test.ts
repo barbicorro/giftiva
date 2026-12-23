@@ -132,6 +132,30 @@ describe("lo regalo yo", () => {
   });
 });
 
+test("novedades trae el link de la tienda", async () => {
+  const url = "https://tienda.com/libro";
+  await as(A, "update gifts set url = $1 where id = $2", [url, giftId]);
+  expect(
+    await as(B, "select url from activity where id = $1", [giftId]),
+  ).toEqual([{ url }]);
+});
+
+test("novedades distingue el precio oculto del que no existe", async () => {
+  const [{ id: withoutPrice }] = await as<{ id: string }>(
+    A,
+    "insert into gifts (name) values ('Abrazo') returning id",
+  );
+  await as(B, "insert into gift_claims (gift_id) values ($1)", [giftId]);
+
+  const find = "select price, has_price from activity where id = $1";
+  expect(await as(C, find, [giftId])).toEqual([
+    { price: null, has_price: true },
+  ]);
+  expect(await as(C, find, [withoutPrice])).toEqual([
+    { price: null, has_price: false },
+  ]);
+});
+
 test("en novedades, el precio se esconde solo a los demás", async () => {
   await as(B, CLAIM, [giftId]);
   expect(await priceInFeed(C)).toEqual([{ price: null }]);

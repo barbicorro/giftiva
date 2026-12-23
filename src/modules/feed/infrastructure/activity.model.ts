@@ -8,8 +8,10 @@ export type ActivityRow = {
   actor_id: string;
   owner_id: string;
   title: string;
+  url: string | null;
   reason: string | null;
   price: number | null;
+  has_price: boolean;
   photo_path: string | null;
   category_id: string | null;
   is_surprise: boolean;
@@ -18,7 +20,7 @@ export type ActivityRow = {
 };
 
 export const ACTIVITY_COLUMNS =
-  "id, kind, actor_id, owner_id, title, reason, price, photo_path, category_id, is_surprise, icon, created_at";
+  "id, kind, actor_id, owner_id, title, url, reason, price, has_price, photo_path, category_id, is_surprise, icon, created_at";
 
 export function toActivity(row: ActivityRow): Activity {
   const base = {
@@ -33,8 +35,10 @@ export function toActivity(row: ActivityRow): Activity {
       ...base,
       kind: "gift",
       name: row.title,
+      url: row.url,
       reason: row.reason,
       price: row.price,
+      hasPrice: row.has_price,
       photoPath: row.photo_path,
       categoryId: row.category_id,
       isSurprise: row.is_surprise,

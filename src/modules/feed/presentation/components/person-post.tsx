@@ -1,11 +1,12 @@
 import { Users } from "lucide-react";
+import Link from "next/link";
 
 import { PersonAvatar, personPath, type ThemedUser } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
 import { Tag } from "@/shared/ui/display/tag";
 
-import { PICTURE, PostCard, type PostFrame } from "./post-card";
+import { PICTURE, PostCard, type PostFrame, TITLE_LINK } from "./post-card";
 
 type PersonPostProps = PostFrame & { person: ThemedUser };
 
@@ -29,7 +30,6 @@ export function PersonPost({ person, ...frame }: PersonPostProps) {
 
   return (
     <PostCard
-      href={personPath(person.id)}
       {...frame}
       picture={picture}
       eyebrow={
@@ -37,7 +37,11 @@ export function PersonPost({ person, ...frame }: PersonPostProps) {
           Gifters
         </Tag>
       }
-      title={`La lista de ${person.name}`}
+      title={
+        <Link href={personPath(person.id)} className={TITLE_LINK}>
+          La lista de {person.name}
+        </Link>
+      }
     />
   );
 }

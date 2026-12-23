@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import Link from "next/link";
 
 import { personPath, type ThemedUser } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
@@ -7,7 +8,7 @@ import { EntityIcon } from "@/shared/ui/display/entity-icon";
 import { Tag } from "@/shared/ui/display/tag";
 
 import type { LikesPost as Likes } from "../group-activity";
-import { PICTURE, PostCard, type PostFrame } from "./post-card";
+import { PICTURE, PostCard, type PostFrame, TITLE_LINK } from "./post-card";
 
 const ICONS_MAX = 3;
 
@@ -18,7 +19,6 @@ type LikesPostProps = PostFrame & { post: Likes; owner: ThemedUser };
 export function LikesPost({ post, owner, ...frame }: LikesPostProps) {
   return (
     <PostCard
-      href={personPath(owner.id)}
       {...frame}
       picture={
         <LikesPicture likes={post.likes} owner={owner} mode={frame.mode} />
@@ -28,7 +28,11 @@ export function LikesPost({ post, owner, ...frame }: LikesPostProps) {
           Gustos
         </Tag>
       }
-      title={list.format(post.likes.map(({ label }) => label))}
+      title={
+        <Link href={personPath(owner.id)} className={TITLE_LINK}>
+          {list.format(post.likes.map(({ label }) => label))}
+        </Link>
+      }
     />
   );
 }

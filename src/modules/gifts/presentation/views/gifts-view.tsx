@@ -17,7 +17,6 @@ import { useGiftEditor } from "../hooks/use-gift-editor";
 import { useGiftFilter } from "../hooks/use-gift-filter";
 import { useGifts } from "../hooks/use-gifts";
 import { useGiftsSummary } from "../hooks/use-gifts-summary";
-import { useRevealGift } from "../hooks/use-reveal-gift";
 
 export function GiftsView(context: ListContext) {
   const { owner, viewerId } = context;
@@ -28,7 +27,6 @@ export function GiftsView(context: ListContext) {
   const friendGift = useFriendGift();
   const { mode } = useViewMode();
   const isMine = owner.id === viewerId;
-  useRevealGift(more);
 
   return (
     <section aria-labelledby="regalos">

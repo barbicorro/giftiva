@@ -5,7 +5,6 @@ import { CARD_GRID } from "@/shared/view-mode/card-grid";
 import type { ViewMode } from "@/shared/view-mode/view-mode";
 
 import type { Gift } from "../../domain/gift.entity";
-import { giftAnchor } from "../../gifts.routes";
 import type { ListContext } from "../describe-audience";
 import { describeGift } from "../describe-gift";
 import type { FriendGiftHandlers } from "../hooks/use-friend-gift";
@@ -83,10 +82,7 @@ function GiftItem(props: GiftItemProps) {
   const isClaimOnPhoto = mode === "cards";
 
   return (
-    <li
-      id={giftAnchor(gift.id)}
-      className={cx("relative min-w-0 scroll-mt-24", layout.item)}
-    >
+    <li className={cx("relative min-w-0", layout.item)}>
       <div className={layout.photo}>
         <GiftPhoto
           gift={gift}

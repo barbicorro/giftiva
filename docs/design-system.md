@@ -100,7 +100,7 @@ To add a pattern, add it to `PATTERNS` and draw its tile in `src/shared/ui/artwo
 
 ## Cards and list
 
-Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title.
+Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title. A gift with a link opens its store in a new tab, and a gift without one is not a link. Tastes and new people open the list of that person.
 
 `CARD_GRID` sets the columns of every cards view, with one on a phone, two on a tablet and three from 1280 px, because a tablet on its side is 1024 px or more. The list is the compact view. On a phone it only keeps the photo, category, name, price and who gives it.
 
@@ -111,7 +111,7 @@ Every post in the feed uses `PostCard`, with a small line for who and when and t
 - The gift is what people look at first. Who added it and when is context, so it stays small.
 - The category goes above the name in small text. Price and reason go below the name, and then the date and the author. A short badge on the photo says that someone will give it, and the name goes under the date because a long name does not fit on a photo. In the list view both are one tag under the text. The faces on a photo are always who sees the gift. Once someone gives it, the badge takes their place and the text under the date says who sees it.
 - The actions of a gift are over its photo, or beside the text in the list view. In your own list they are a star and a pencil, and in the list of a friend they are a menu.
-- In the cards view, each fact is a row of the grid, so photos, names and prices line up between cards. A gift without a category or a price says so in the same style as the real one. The price that is hidden because someone else gives the gift leaves its row empty. The feed does the same with its header, picture and text.
+- In the cards view, each fact is a row of the grid, so photos, names and prices line up between cards. A gift without a category or a price says so in the same style as the real one, also in the feed. The price that is hidden because someone else gives the gift leaves its row empty. The feed does the same with its header, picture and text.
 - Touch controls are at least 44 px high.
 - Fields use text of at least 16 px because iPhones zoom in on smaller text.
 - Every icon button has an accessible name.

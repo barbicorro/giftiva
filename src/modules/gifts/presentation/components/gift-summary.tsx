@@ -2,13 +2,13 @@ import { formatPrice } from "../format-price";
 
 type GiftPriceProps = {
   price: number | null;
-  /** Lo que se lee si no hay precio. Sin esto no se dibuja nada. */
-  fallback?: string;
+  /** Con precio y `price` en null, está oculto y no se dibuja nada. */
+  hasPrice: boolean;
 };
 
-export function GiftPrice({ price, fallback }: GiftPriceProps) {
-  const text = price === null ? fallback : formatPrice(price);
-  if (!text) return null;
+export function GiftPrice({ price, hasPrice }: GiftPriceProps) {
+  if (price === null && hasPrice) return null;
+  const text = price === null ? "Sin precio" : formatPrice(price);
   return <p className="text-xl leading-snug font-bold">{text}</p>;
 }
 
@@ -21,13 +21,13 @@ export function GiftReason({ reason }: { reason: string | null }) {
   );
 }
 
-type GiftSummaryProps = { price: number | null; reason: string | null };
+type GiftSummaryProps = GiftPriceProps & { reason: string | null };
 
 /** Lo que se cuenta de un regalo debajo de su nombre. */
-export function GiftSummary({ price, reason }: GiftSummaryProps) {
+export function GiftSummary({ reason, ...price }: GiftSummaryProps) {
   return (
     <>
-      <GiftPrice price={price} />
+      <GiftPrice {...price} />
       <GiftReason reason={reason} />
     </>
   );

@@ -39,10 +39,7 @@ export function GiftDetails(props: GiftDetailsProps) {
         {gift.name}
       </h3>
       <div>
-        <GiftPrice
-          price={price}
-          fallback={gift.price === null ? "Sin precio" : undefined}
-        />
+        <GiftPrice price={price} hasPrice={gift.price !== null} />
       </div>
       <div className={extra}>
         <GiftReason reason={gift.reason} />

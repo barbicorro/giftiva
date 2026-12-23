@@ -5,8 +5,11 @@ type Base = { id: string; actorId: string; ownerId: string; createdAt: string };
 export type GiftActivity = Base & {
   kind: "gift";
   name: string;
+  url: string | null;
   reason: string | null;
+  /** Null si no tiene, o si está oculto porque ya lo regala otra persona. */
   price: number | null;
+  hasPrice: boolean;
   photoPath: string | null;
   categoryId: string | null;
   isSurprise: boolean;
