@@ -14,7 +14,7 @@ export function PatternPicker({ theme, onChange }: PatternPickerProps) {
       {PATTERNS.map(({ id, name }) => (
         <label
           key={id}
-          className="relative flex cursor-pointer flex-col items-center gap-2 text-[0.8125rem] font-medium has-checked:font-bold"
+          className="relative flex cursor-pointer flex-col items-center gap-2 text-xs font-medium has-checked:font-bold"
         >
           <input
             type="radio"

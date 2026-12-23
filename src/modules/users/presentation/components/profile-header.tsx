@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { PaperBanner } from "@/shared/ui/artwork/paper-banner";
-import { PageTitle } from "@/shared/ui/layout/page-title";
+import { Title } from "@/shared/ui/layout/title";
 
 import type { ThemedUser } from "../themed-user";
 import { PersonAvatar } from "./person-avatar";
@@ -24,7 +24,7 @@ export function ProfileHeader(props: ProfileHeaderProps) {
           <PersonAvatar person={person} size="lg" />
         </span>
         <div className="min-w-0 flex-1 pt-3">
-          <PageTitle>{title}</PageTitle>
+          <Title as="h1">{title}</Title>
           <p className="text-ink-soft">{description}</p>
         </div>
         {action}

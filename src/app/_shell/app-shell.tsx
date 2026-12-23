@@ -28,7 +28,7 @@ export function AppShell({ viewerId, children }: AppShellProps) {
     <ThemeProvider value={theme}>
       <div
         style={themeStyle(theme)}
-        className="flex flex-1 flex-col pb-[calc(4.25rem+var(--gesture-bar-max))] md:pb-0"
+        className="flex flex-1 flex-col pb-[calc(--spacing(17)+var(--gesture-bar-max))] md:pb-0"
       >
         <meta name="theme-color" content={theme.paper} />
         <TopBar viewer={viewer} items={items} />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 import { PersonAvatar, personPath } from "@/modules/users";
+import { Title } from "@/shared/ui/layout/title";
 
 import { GiftList } from "./gift-list";
 
@@ -10,11 +11,8 @@ export function OwnerGifts(props: ComponentProps<typeof GiftList>) {
   const { owner } = props;
 
   return (
-    <section
-      aria-label={`Para ${owner.name}`}
-      className="not-first-of-type:mt-section"
-    >
-      <h2 className="mb-heading text-lg font-bold">
+    <section aria-label={`Para ${owner.name}`}>
+      <Title as="h2" variant="subtitle" className="mb-4">
         <Link
           href={personPath(owner.id)}
           className="inline-flex min-h-11 max-w-full items-center gap-3 hover:text-paper"
@@ -22,7 +20,7 @@ export function OwnerGifts(props: ComponentProps<typeof GiftList>) {
           <PersonAvatar person={owner} size="md" />
           <span className="truncate">Para {owner.name}</span>
         </Link>
-      </h2>
+      </Title>
       <GiftList {...props} />
     </section>
   );

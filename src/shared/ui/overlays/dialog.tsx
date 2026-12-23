@@ -3,6 +3,7 @@
 import { type ReactNode, useId } from "react";
 
 import { useModalDialog } from "@/shared/hooks/use-modal-dialog";
+import { Title } from "@/shared/ui/layout/title";
 
 type DialogProps = {
   title: string;
@@ -21,9 +22,9 @@ export function Dialog(props: DialogProps) {
 
   return (
     <dialog {...dialog} aria-labelledby={titleId} className="dialog">
-      <h2 id={titleId} className="font-display text-title wrap-anywhere">
+      <Title as="h2" id={titleId}>
         {title}
-      </h2>
+      </Title>
       <p className="mt-2 mb-5 text-ink-soft">{note}</p>
       {children}
     </dialog>

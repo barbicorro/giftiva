@@ -12,6 +12,8 @@ import {
 import { SETTINGS_PATH } from "@/modules/users/users.routes";
 import { themeStyle } from "@/shared/theme/theme";
 import { ButtonLink } from "@/shared/ui/actions/button-link";
+import { Page } from "@/shared/ui/layout/page";
+import { WithAside } from "@/shared/ui/layout/with-aside";
 
 import { AboutPerson } from "./about-person";
 
@@ -33,10 +35,11 @@ export function ProfileView({ personId, viewerId }: ProfileViewProps) {
         description={isMine ? ABOUT_MINE : ABOUT_THEIRS}
         action={isMine ? <EditProfileLink /> : <FriendMenu friend={person} />}
       />
-      <div className="page-width page-height grid gap-section lg:grid-cols-[1fr_20rem]">
-        <AboutPerson person={person} isMine={isMine} />
-        <GiftsView owner={person} people={people} viewerId={viewerId} />
-      </div>
+      <Page>
+        <WithAside aside={<AboutPerson person={person} isMine={isMine} />}>
+          <GiftsView owner={person} people={people} viewerId={viewerId} />
+        </WithAside>
+      </Page>
     </div>
   );
 }

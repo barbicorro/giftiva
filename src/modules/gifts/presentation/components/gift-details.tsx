@@ -1,5 +1,6 @@
 import { CategoryTag } from "@/modules/categories";
 import { FormError } from "@/shared/ui/forms/form-error";
+import { Title } from "@/shared/ui/layout/title";
 
 import type { Gift } from "../../domain/gift.entity";
 import type { GiftAudience, GiftClaim, GiftNote } from "../describe-gift";
@@ -35,9 +36,9 @@ export function GiftDetails(props: GiftDetailsProps) {
       <div>
         <CategoryTag id={gift.categoryId} />
       </div>
-      <h3 className="text-lg leading-tight font-bold wrap-anywhere">
+      <Title as="h3" variant="subtitle">
         {gift.name}
-      </h3>
+      </Title>
       <div>
         <GiftPrice price={price} hasPrice={gift.price !== null} />
       </div>

@@ -3,10 +3,11 @@ import { dehydrate } from "@tanstack/react-query";
 import { getQueryClient } from "@/app/get-query-client";
 import { Hydration } from "@/app/hydration";
 import { FeedView } from "@/modules/feed";
+import { WithAside } from "@/shared/ui/layout/with-aside";
 
-import { HomeAside } from "../_home/home-aside";
-import { prefetchEvents, prefetchFeed } from "../_server/prefetch";
-import { requireViewer } from "../_server/require-viewer";
+import { HomeAside } from "../../_home/home-aside";
+import { prefetchEvents, prefetchFeed } from "../../_server/prefetch";
+import { requireViewer } from "../../_server/require-viewer";
 
 export default async function HomePage() {
   const { db, viewerId } = await requireViewer();
@@ -18,10 +19,9 @@ export default async function HomePage() {
 
   return (
     <Hydration state={dehydrate(client)}>
-      <div className="page-width page-height grid gap-section lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <HomeAside viewerId={viewerId} />
+      <WithAside aside={<HomeAside viewerId={viewerId} />}>
         <FeedView viewerId={viewerId} />
-      </div>
+      </WithAside>
     </Hydration>
   );
 }

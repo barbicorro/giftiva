@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { PersonAvatar } from "@/modules/users";
 import { countdown } from "@/shared/time/countdown";
 import { formatDay, formatDayWithYear } from "@/shared/time/format-day";
+import { Title } from "@/shared/ui/layout/title";
 
 import type { DateItem } from "../dates-from";
 import { EventMark } from "./event-mark";
@@ -32,7 +33,7 @@ export function DateRow(props: DateRowProps) {
     <li className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
       <DateMark item={item} hasThumbnail={hasThumbnail} />
       <div className="min-w-0 flex-1 pt-1.5">
-        <p className="text-lg font-bold wrap-anywhere">
+        <Title as="p" variant="subtitle">
           {href ? (
             <Link href={href} className="hover:text-paper">
               {title}
@@ -40,7 +41,7 @@ export function DateRow(props: DateRowProps) {
           ) : (
             title
           )}
-        </p>
+        </Title>
         <p className="text-ink-soft first-letter:uppercase">{whenOf(item)}</p>
         {children}
       </div>

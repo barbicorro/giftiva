@@ -13,8 +13,8 @@ Use the tokens from `src/shared/styles/tokens.css` instead of hex colors.
 | Person | `paper`, `paper-dark`, `paper-soft`, `ribbon` | Color of the list on screen |
 | Radius | `rounded-control`, `rounded-card`, `rounded-panel` | Controls, cards and panels |
 | Font | `font-sans`, `font-display` | Text and titles |
-| Size | `text-title`, `text-heading` | Section and sheet titles |
-| Space | `section`, `heading` | Between sections or cards, and from a title to its content, such as `gap-section` and `mb-heading` |
+
+Sizes and spaces use the scale of Tailwind, such as `text-2xl` or `gap-10`. Add a token only for what Tailwind does not have, like the colors of the app. A size that changes on a computer goes in the shared component, so it is written once. `Page`, `Section` and `Stack` already leave the space around titles and between sections.
 
 `themeStyle(theme)` from `@/shared/theme/theme` sets the person tokens. Without a person, the defaults come from `:root` in `globals.css`.
 
@@ -33,12 +33,14 @@ They are in `src/shared/ui/`, grouped by use.
 
 | Component | Use |
 | --- | --- |
-| `PageTitle` | Title of the page, once per page |
-| `PageHeader` | `PageTitle` with one action at its side |
+| `Title` | Every title in the app. `title` is for a page, a section or a sheet, and `subtitle` is for a card, a row or a block. `as` sets the level of the heading and does not change how it looks |
+| `Page` | Content of a page, lined up with the top bar and with the same space around it. It takes no classes, because it is the same everywhere |
+| `WithAside` | Content with a column at its side on a computer. On a phone the side goes first |
+| `Section` | Part of a page with its title, an optional count and one action at its side |
+| `Stack` | Sections one below the other at the same distance. `Page` is already one |
 | `Button` | Action on this page |
 | `ButtonLink` | Link that looks like a button |
 | `IconButton` | Button with only an icon. It requires a `label` |
-| `SectionHeading` | Section title |
 | `Field`, `Input`, `Textarea`, `CountedTextarea` | Form fields |
 | `Select` | One option in a form |
 | `Checkbox` | Yes or no option with a hint |
@@ -87,7 +89,7 @@ The default size is `md`. Use `lg` for the main action of a form.
 
 ## Page layout
 
-Use the `page-width` and `page-height` classes for the content of every page, so it lines up with the top bar and has the same space above and below. `SectionHeading` and `PageHeader` already leave the space below the title, so their content has no margin at the top. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones.
+A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that folder. A page with a banner from side to side stays out of it and puts its content inside `Page`. Each part of a page goes inside `Section`. These leave all the space, so the content adds no margin at its start or end. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones.
 
 Do not set `viewportFit: "cover"` or add space at the top. The browser already keeps the page clear of the status bar, and some Android browsers would count that space twice. At the bottom, Chrome moves the page behind the gesture bar after a scroll. A bar fixed there uses `bottom-bar`, and anything else fixed there adds `--gesture-bar`.
 
@@ -114,11 +116,11 @@ Every post in the feed uses `PostCard`, with a small line for who and when and t
 - The gift is what people look at first. Who added it and when is context, so it stays small.
 - The category goes above the name in small text. Price and reason go below the name, and then the date and the author. A short badge on the photo says that someone will give it, and the name goes under the date because a long name does not fit on a photo. In the list view both are one tag under the text. The faces on a photo are always who sees the gift. Once someone gives it, the badge takes their place and the text under the date says who sees it.
 - The actions of a gift are over its photo, or beside the text in the list view. In your own list they are a star and a pencil, and in the list of a friend they are a menu.
-- In the cards view, each fact is a row of the grid, so photos, names and prices line up between cards. The name is `text-lg` and the price is `text-base` in every view. The price also has the color of the paper and some space above, so it does not read as part of the name. A gift without a category or a price says so in the same style as the real one, also in the feed. The price that is hidden because someone else gives the gift leaves its row empty. The feed does the same with its header, picture and text.
+- In the cards view, each fact is a row of the grid, so photos, names and prices line up between cards. The name is a `subtitle` and the price is `text-base` in every view. The price also has the color of the paper and some space above, so it does not read as part of the name. A gift without a category or a price says so in the same style as the real one, also in the feed. The price that is hidden because someone else gives the gift leaves its row empty. The feed does the same with its header, picture and text.
 - Touch controls are at least 44 px high.
 - Fields use text of at least 16 px because iPhones zoom in on smaller text.
 - Every icon button has an accessible name.
 - Interface text is in Rioplatense Spanish.
 - Do not put a background or a box behind a group of content. Use space or a thin line to separate it.
 - A filter only filters. Creating and editing go in a form or in the settings.
-- Modules never define their own button or field styles.
+- Modules never define their own title, button or field styles.

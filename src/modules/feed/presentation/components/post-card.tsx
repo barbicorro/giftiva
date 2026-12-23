@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { cx } from "@/shared/styles/cx";
+import { Title } from "@/shared/ui/layout/title";
 import type { ViewMode } from "@/shared/view-mode/view-mode";
 
 export const PICTURE = "aspect-4/3 w-full rounded-card";
@@ -44,9 +45,9 @@ export function PostCard(props: PostCardProps) {
       <div className={layout.picture}>{picture}</div>
       <div className="min-w-0">
         {eyebrow}
-        <h2 className="text-lg leading-tight font-bold wrap-anywhere">
+        <Title as="h2" variant="subtitle">
           <span className="line-clamp-3">{title}</span>
-        </h2>
+        </Title>
         {children}
       </div>
     </article>

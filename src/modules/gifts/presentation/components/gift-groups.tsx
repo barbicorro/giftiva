@@ -1,5 +1,8 @@
 import type { ComponentProps } from "react";
 
+import { Section } from "@/shared/ui/layout/section";
+import { Stack } from "@/shared/ui/layout/stack";
+
 import { GiftList } from "./gift-list";
 
 /** Los destacados van primero, con su título. Sin ninguno es una sola lista. */
@@ -12,23 +15,15 @@ export function GiftGroups({
   if (featured.length === 0) return <GiftList {...list} gifts={others} />;
 
   return (
-    <>
-      <GroupTitle>Destacados</GroupTitle>
-      <GiftList {...list} gifts={featured} />
+    <Stack>
+      <Section as="h3" title="Destacados">
+        <GiftList {...list} gifts={featured} />
+      </Section>
       {others.length > 0 && (
-        <>
-          <GroupTitle>Más ideas</GroupTitle>
+        <Section as="h3" title="Más ideas">
           <GiftList {...list} gifts={others} />
-        </>
+        </Section>
       )}
-    </>
-  );
-}
-
-function GroupTitle({ children }: { children: string }) {
-  return (
-    <h3 className="mb-heading font-display text-title not-first-of-type:mt-section">
-      {children}
-    </h3>
+    </Stack>
   );
 }

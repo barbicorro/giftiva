@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { cx } from "@/shared/styles/cx";
+import { Title } from "@/shared/ui/layout/title";
 
 type SettingsGroupProps = {
   id?: string;
@@ -15,7 +16,9 @@ export function SettingsGroup(props: SettingsGroupProps) {
 
   return (
     <fieldset id={id} className={cx("min-w-0 scroll-mt-24", className)}>
-      <legend className="mb-heading font-display text-title">{title}</legend>
+      <Title as="legend" className="mb-4">
+        {title}
+      </Title>
       {children}
     </fieldset>
   );

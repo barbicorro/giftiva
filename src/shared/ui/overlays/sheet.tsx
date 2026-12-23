@@ -15,6 +15,7 @@ import {
 import { IconButton } from "@/shared/ui/actions/icon-button";
 import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
 import { FormError } from "@/shared/ui/forms/form-error";
+import { Title } from "@/shared/ui/layout/title";
 
 type Removal = Pick<DeleteButtonProps, "item" | "label" | "note"> & {
   id: string;
@@ -84,9 +85,9 @@ type SheetHeaderProps = {
 function SheetHeader({ titleId, title, locked, onClose }: SheetHeaderProps) {
   return (
     <div className="flex flex-none items-start justify-between gap-3 px-5 pt-4 pb-3">
-      <h2 id={titleId} className="pt-1 font-display text-heading wrap-anywhere">
+      <Title as="h2" id={titleId} className="pt-1">
         {title}
-      </h2>
+      </Title>
       <IconButton
         label="Cerrar"
         icon={X}
@@ -109,7 +110,7 @@ function SheetActions(props: SheetActionsProps) {
   const { locked, pending, error, onClose } = props;
 
   return (
-    <div className="flex flex-none flex-col gap-3 border-t border-line/30 px-5 pt-3 pb-[calc(0.75rem+var(--gesture-bar))]">
+    <div className="flex flex-none flex-col gap-3 border-t border-line/30 px-5 pt-3 pb-[calc(--spacing(3)+var(--gesture-bar))]">
       <FormError message={error} />
       <div className="grid grid-cols-2 gap-3 sm:flex sm:justify-end">
         <Button variant="secondary" onClick={onClose} disabled={locked}>
