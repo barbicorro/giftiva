@@ -1,3 +1,5 @@
+"use client";
+
 import { cx } from "@/shared/styles/cx";
 import type { ViewMode } from "@/shared/view-mode/view-mode";
 
@@ -5,8 +7,11 @@ import type { Gift } from "../../domain/gift.entity";
 import { giftAnchor } from "../../gifts.routes";
 import type { ListContext } from "../describe-audience";
 import { describeGift } from "../describe-gift";
+import { useGiftActions } from "../hooks/use-gift-actions";
 import { GiftDetails } from "./gift-details";
+import { GiftMenu } from "./gift-menu";
 import { GiftPhoto } from "./gift-photo";
+import { OwnerButtons } from "./owner-buttons";
 
 type GiftListProps = ListContext & {
   gifts: Gift[];
@@ -14,19 +19,31 @@ type GiftListProps = ListContext & {
   onEdit: (gift: Gift) => void;
 };
 
-const LAYOUTS: Record<ViewMode, { list: string; item: string; photo: string }> =
-  {
-    cards: {
-      list: "grid grid-cols-2 gap-x-4 gap-y-8 xl:grid-cols-3 xl:gap-x-6",
-      item: "flex-col gap-3",
-      photo: "w-full",
-    },
-    list: {
-      list: "divide-y divide-line/30",
-      item: "gap-4 py-4",
-      photo: "w-24 flex-none sm:w-32",
-    },
-  };
+type Layout = {
+  list: string;
+  item: string;
+  photo: string;
+  details: string;
+  actions: string;
+};
+
+const LAYOUTS: Record<ViewMode, Layout> = {
+  // Las 8 filas de cada tarjeta son las de la grilla: la foto y 7 datos.
+  cards: {
+    list: "-mb-8 grid grid-cols-2 gap-x-4 xl:grid-cols-3 xl:gap-x-6",
+    item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-8",
+    photo: "mb-3",
+    details: "row-span-7 grid grid-cols-1 grid-rows-subgrid",
+    actions: "absolute top-1.5 right-1.5 flex rounded-full bg-white shadow-sm",
+  },
+  list: {
+    list: "divide-y divide-line/30",
+    item: "flex gap-4 py-4",
+    photo: "w-24 flex-none self-start sm:w-32",
+    details: "min-w-0 flex-1",
+    actions: "-mt-2 -mr-2 flex flex-none flex-col self-start",
+  },
+};
 
 export function GiftList(props: GiftListProps) {
   const { gifts, mode, onEdit, ...context } = props;
@@ -53,23 +70,33 @@ type GiftItemProps = ReturnType<typeof describeGift> & {
 };
 
 function GiftItem(props: GiftItemProps) {
-  const { gift, mode, audience, canFeature, ...details } = props;
-  const { item, photo } = LAYOUTS[mode];
+  const { gift, mode, audience, note, price, canFeature, ...menu } = props;
+  const layout = LAYOUTS[mode];
+  const actions = useGiftActions(gift);
 
   return (
     <li
       id={giftAnchor(gift.id)}
-      className={cx("group/gift flex min-w-0 scroll-mt-24", item)}
+      className={cx("relative min-w-0 scroll-mt-24", layout.item)}
     >
-      <div className={cx("self-start", photo)}>
-        <GiftPhoto
-          gift={gift}
-          audience={audience}
-          canEdit={details.canEdit}
-          canFeature={canFeature}
-        />
+      <div className={layout.photo}>
+        <GiftPhoto gift={gift} audience={audience} />
       </div>
-      <GiftDetails gift={gift} {...details} />
+      <GiftDetails
+        gift={gift}
+        note={note}
+        price={price}
+        claim={menu.claim}
+        error={actions.error}
+        className={layout.details}
+      />
+      <div className={layout.actions}>
+        {canFeature ? (
+          <OwnerButtons gift={gift} actions={actions} onEdit={menu.onEdit} />
+        ) : (
+          <GiftMenu {...menu} gift={gift} actions={actions} />
+        )}
+      </div>
     </li>
   );
 }

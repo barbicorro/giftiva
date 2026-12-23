@@ -19,13 +19,15 @@ export function GiftPost({ gift, ...frame }: GiftPostProps) {
       href={giftPath(gift.ownerId, gift.id)}
       {...frame}
       picture={picture}
+      eyebrow={<CategoryTag id={gift.categoryId} />}
       title={gift.name}
     >
       <GiftSummary price={gift.price} reason={gift.reason} />
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 empty:hidden">
-        <CategoryTag id={gift.categoryId} />
-        {gift.isSurprise && <SurpriseTag />}
-      </div>
+      {gift.isSurprise && (
+        <div className="mt-2">
+          <SurpriseTag />
+        </div>
+      )}
     </PostCard>
   );
 }

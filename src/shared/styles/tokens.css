@@ -1,6 +1,8 @@
 @theme {
   --color-ink: #2b1b52;
   --color-ink-soft: #5a4f7c;
+  /* Lo más claro que se lee bien sobre blanco. Para metadatos. */
+  --color-ink-faint: #746a94;
   --color-line: #857ba6;
   --color-danger: #b01030;
   --color-danger-soft: #fdecef;

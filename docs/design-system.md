@@ -8,7 +8,7 @@ Use the tokens from `src/shared/styles/tokens.css` instead of hex colors.
 
 | Group | Tokens | Use |
 | --- | --- | --- |
-| Text and lines | `ink`, `ink-soft`, `line` | Text, secondary text and borders |
+| Text and lines | `ink`, `ink-soft`, `ink-faint`, `line` | Text, secondary text, small facts and borders |
 | Danger | `danger`, `danger-soft` | Errors and delete actions |
 | Person | `paper`, `paper-dark`, `paper-soft`, `ribbon` | Color of the list on screen |
 | Radius | `rounded-control`, `rounded-card`, `rounded-panel` | Controls, cards and panels |
@@ -42,7 +42,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `Checkbox` | Yes or no option with a hint |
 | `MultiSelect` | Several options, such as a filter |
 | `Chip`, `ChipButton` | A taste, read-only or editable |
-| `Tag` | Short read-only fact. `filled` adds a background for the category of a gift |
+| `Tag` | Short read-only fact. `filled` adds a background for a notice, with at most one on a card |
 | `TimeAgo` | How long ago something was added, such as "hace 5 horas" |
 | `Avatar` | Photo or initial of a person |
 | `Photo` | Saved image |
@@ -56,6 +56,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `WrappedCard` | Full page without the menu, such as the login |
 | `StatusScreen` | Page that only shows a notice, such as an error |
 | `ConfirmDialog` | Question before an action that cannot be undone |
+| `MoreMenu`, `MenuAction` | Three dots with the actions of an item |
 | `ConfirmMenu` | Three dots with one action that opens a `ConfirmDialog` |
 | `DeleteButton` | Delete action that opens a `ConfirmDialog` |
 | `Menu` | Button that opens a short list of links and actions |
@@ -105,7 +106,9 @@ Every post in the feed uses `PostCard`, with a small line for who and when and t
 ## Rules
 
 - The gift is what people look at first. Who added it and when is context, so it stays small.
-- Minor actions on a card appear on hover or with the keyboard. Touch screens always show them.
+- The category goes above the name in small text. Price and reason go below the name, and then the date, the author and the notice.
+- The actions of a gift are over its photo. In your own list they are a star and a pencil, and in the list of a friend they are a menu.
+- In the cards view, each fact is a row of the grid, so names and prices line up between cards.
 - Touch controls are at least 44 px high.
 - Fields use text of at least 16 px because iPhones zoom in on smaller text.
 - Every icon button has an accessible name.

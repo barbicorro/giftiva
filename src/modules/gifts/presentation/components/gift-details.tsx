@@ -1,49 +1,49 @@
-import { Pencil } from "lucide-react";
-
-import { IconButton } from "@/shared/ui/actions/icon-button";
+import { CategoryTag } from "@/modules/categories";
+import { FormError } from "@/shared/ui/forms/form-error";
 
 import type { Gift } from "../../domain/gift.entity";
-import type { GiftClaim as Claim, GiftClone, GiftNote } from "../describe-gift";
-import { CloneGift } from "./clone-gift";
-import { GiftClaim } from "./gift-claim";
-import { GiftSummary } from "./gift-summary";
-import { GiftTags } from "./gift-tags";
+import type { GiftClaim, GiftNote } from "../describe-gift";
+import { ClaimTag } from "./claim-tag";
+import { GiftContext } from "./gift-context";
+import { GiftPrice, GiftReason } from "./gift-summary";
 import { StoreLink } from "./store-link";
 
 type GiftDetailsProps = {
   gift: Gift;
-  canEdit: boolean;
   note: GiftNote | null;
   price: number | null;
-  claim: Claim | null;
-  clone: GiftClone | null;
-  onEdit: () => void;
+  claim: GiftClaim | null;
+  error: string | null;
+  className: string;
 };
 
+/**
+ * Cada dato va en su propia caja, aunque esté vacía: en las tarjetas es una
+ * fila de la grilla, y así quedan a la misma altura que en las de al lado.
+ */
 export function GiftDetails(props: GiftDetailsProps) {
-  const { gift, canEdit, note, price, claim, clone, onEdit } = props;
+  const { gift, note, price, claim, error, className } = props;
 
   return (
-    <div className="min-w-0 flex-1">
-      <div className="flex items-start justify-between gap-1">
-        <h3 className="pt-0.5 text-lg leading-tight font-bold wrap-anywhere">
-          {gift.name}
-        </h3>
-        {canEdit && (
-          <IconButton
-            label={`Editar ${gift.name}`}
-            icon={Pencil}
-            // Aparece al pasar por el regalo. En el celular no hay hover: se ve siempre.
-            className="-my-2 -mr-3 flex-none group-hover/gift:opacity-100 focus-visible:opacity-100 pointer-fine:opacity-0"
-            onClick={onEdit}
-          />
-        )}
+    <div className={className}>
+      <div>
+        <CategoryTag id={gift.categoryId} />
       </div>
-      <GiftSummary price={price} reason={gift.reason} />
-      <GiftTags gift={gift} note={note} />
-      {gift.url && <StoreLink url={gift.url} giftName={gift.name} />}
-      {claim && <GiftClaim giftId={gift.id} claim={claim} />}
-      {clone && <CloneGift {...clone} />}
+      <h3 className="text-lg leading-tight font-bold wrap-anywhere">
+        {gift.name}
+      </h3>
+      <div>
+        <GiftPrice price={price} />
+      </div>
+      <div>
+        <GiftReason reason={gift.reason} />
+      </div>
+      <div>{gift.url && <StoreLink url={gift.url} giftName={gift.name} />}</div>
+      <GiftContext gift={gift} note={note} />
+      <div className="mt-2">
+        {claim && <ClaimTag claim={claim} />}
+        <FormError message={error} />
+      </div>
     </div>
   );
 }

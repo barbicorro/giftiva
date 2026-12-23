@@ -1,6 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+
+const SCREEN_MARGIN = 8;
+
+/** Lo corre si no entra a la izquierda de la pantalla. */
+function keepOnScreen(panel: HTMLElement) {
+  panel.style.translate = "";
+  const hidden = SCREEN_MARGIN - panel.getBoundingClientRect().left;
+  if (hidden > 0) panel.style.translate = `${hidden}px`;
+}
 
 /** Un panel que se abre con un botón y se cierra al tocar afuera o con Escape. */
 export function useDropdown() {
@@ -13,6 +28,10 @@ export function useDropdown() {
     setOpen(false);
     trigger.current?.focus();
   }, []);
+
+  useLayoutEffect(() => {
+    if (open && panel.current) keepOnScreen(panel.current);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return undefined;

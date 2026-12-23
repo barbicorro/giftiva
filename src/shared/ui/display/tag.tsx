@@ -4,7 +4,7 @@ import { cx } from "@/shared/styles/cx";
 
 type TagProps = {
   icon?: ReactNode;
-  /** Con fondo, para el dato que clasifica. */
+  /** Con fondo, para un aviso. Como mucho uno por tarjeta. */
   filled?: boolean;
   children: ReactNode;
 };
@@ -14,8 +14,10 @@ export function Tag({ icon, filled, children }: TagProps) {
   return (
     <span
       className={cx(
-        "inline-flex max-w-full items-center gap-1.5 text-sm font-semibold text-ink-soft wrap-anywhere",
-        filled && "rounded-md bg-paper-soft px-2 py-1",
+        "inline-flex max-w-full items-center gap-1.5 wrap-anywhere",
+        filled
+          ? "rounded-md bg-paper-soft px-2 py-1 text-sm font-semibold text-ink"
+          : "text-xs text-ink-faint",
       )}
     >
       {icon}

@@ -15,7 +15,7 @@ export function TimeAgo({ date, className }: TimeAgoProps) {
       dateTime={date}
       // El texto puede cambiar entre el servidor y el navegador.
       suppressHydrationWarning
-      className={cx("block text-ink-soft first-letter:uppercase", className)}
+      className={cx("block text-ink-faint first-letter:uppercase", className)}
     >
       {timeAgo(date, now)}
     </time>

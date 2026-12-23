@@ -20,13 +20,15 @@ export type PostFrame = { mode: ViewMode; header: ReactNode };
 type PostCardProps = PostFrame & {
   href: string;
   picture: ReactNode;
+  /** Lo que clasifica, chico y arriba del título. */
+  eyebrow?: ReactNode;
   title: string;
   children?: ReactNode;
 };
 
 /** Todas las novedades tienen la misma forma, sean de lo que sean. */
 export function PostCard(props: PostCardProps) {
-  const { href, mode, header, picture, title, children } = props;
+  const { href, mode, header, picture, eyebrow, title, children } = props;
   const layout = LAYOUTS[mode];
 
   return (
@@ -34,6 +36,7 @@ export function PostCard(props: PostCardProps) {
       {header}
       <div className={layout.picture}>{picture}</div>
       <div className="min-w-0">
+        {eyebrow}
         <h2 className="text-xl leading-tight font-bold wrap-anywhere">
           {/* El link cubre toda la tarjeta. El de la persona queda encima. */}
           <Link

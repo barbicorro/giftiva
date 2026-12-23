@@ -1,10 +1,10 @@
 "use client";
 
-import { Ellipsis, type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 
 import { ConfirmDialog } from "./confirm-dialog";
-import { Menu, MENU_ITEM } from "./menu";
+import { MenuAction, MoreMenu } from "./more-menu";
 
 type ConfirmMenuProps = Omit<
   ComponentProps<typeof ConfirmDialog>,
@@ -18,25 +18,16 @@ type ConfirmMenuProps = Omit<
 
 /** Tres puntos con una sola acción, que pregunta antes de hacerla. */
 export function ConfirmMenu(props: ConfirmMenuProps) {
-  const { label, icon: Icon, action, ...dialog } = props;
+  const { label, icon, action, ...dialog } = props;
   const [asking, setAsking] = useState(false);
 
   return (
     <>
-      <Menu
-        label={label}
-        trigger={<Ellipsis aria-hidden="true" className="size-6" />}
-        triggerClassName="grid size-11 place-items-center rounded-full transition-colors hover:text-paper"
-      >
-        <button
-          type="button"
-          className={MENU_ITEM}
-          onClick={() => setAsking(true)}
-        >
-          <Icon aria-hidden="true" className="size-5" />
+      <MoreMenu label={label}>
+        <MenuAction icon={icon} onClick={() => setAsking(true)}>
           {action}
-        </button>
-      </Menu>
+        </MenuAction>
+      </MoreMenu>
       {asking && <ConfirmDialog {...dialog} onClose={() => setAsking(false)} />}
     </>
   );
