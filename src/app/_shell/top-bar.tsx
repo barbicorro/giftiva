@@ -16,7 +16,7 @@ export function TopBar({ viewer, items }: TopBarProps) {
   const addGift = useAddGift();
 
   return (
-    <header className="sticky top-0 z-20 bg-paper pt-[env(safe-area-inset-top)] text-white">
+    <header className="sticky top-0 z-20 bg-paper text-white">
       <div className="page-width flex h-15 items-center gap-4 md:h-17 lg:gap-8">
         <Link href={HOME_PATH} className="text-2xl focus-visible:outline-white">
           <Logo />

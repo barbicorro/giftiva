@@ -20,10 +20,10 @@ export function RedirectForm(props: RedirectFormProps) {
   const [error, action, pending] = useActionState(props.action, null);
 
   return (
-    <form action={action} className="flex flex-col gap-4">
+    <form action={action} className="flex flex-col gap-3">
       {children}
       <FormError message={error} />
-      <Button type="submit" size="lg" className="mt-1.5" disabled={pending}>
+      <Button type="submit" size="lg" disabled={pending}>
         {pending ? pendingLabel : submitLabel}
       </Button>
     </form>

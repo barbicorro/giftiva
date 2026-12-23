@@ -6,12 +6,12 @@ import { SwitchLink } from "../components/switch-link";
 
 const WELCOME = {
   title: "Empezá tu lista de deseos.",
-  note: "Agregá tus favoritos y compartilos con tus gifters.",
+  note: "Compartila con tus gifters.",
 };
 
 const invitedBy = (name: string) => ({
   title: `${name} te invitó.`,
-  note: "Creá tu cuenta para ver su lista y armar la tuya.",
+  note: "Creá tu cuenta para ver su lista.",
 });
 
 type SignUpViewProps = {

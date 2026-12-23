@@ -33,7 +33,7 @@ export function PhotoViewer({ path, name, onClose }: PhotoViewerProps) {
         label="Cerrar la foto"
         icon={X}
         onClick={onClose}
-        className="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-3 rounded-full bg-white text-ink"
+        className="absolute top-3 right-3 rounded-full bg-white text-ink"
       />
     </dialog>
   );

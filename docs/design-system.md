@@ -54,7 +54,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `Sheet` | Panel with a form and a strip of the current paper on top. The save button stays at the bottom while the form scrolls. `removal` adds the delete button |
 | `Dialog` | Small box in the middle of the screen |
 | `RedirectForm` | Form that ends on another page |
-| `WrappedCard` | Full page without the menu, such as the login |
+| `WrappedCard` | Full page without the menu, such as the login. The bow takes the height that is left, so the form fits on a phone screen |
 | `StatusScreen` | Page that only shows a notice, such as an error |
 | `ConfirmDialog` | Question before an action that cannot be undone |
 | `MoreMenu`, `MenuAction` | Three dots with the actions of an item |
@@ -87,6 +87,8 @@ The default size is `md`. Use `lg` for the main action of a form.
 ## Page layout
 
 Use the `page-width` class for the content of every page so it lines up with the top bar. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones.
+
+Do not set `viewportFit: "cover"` or add `safe-area-inset` space. The browser already keeps the page clear of the phone bars, and some Android browsers would count that space twice.
 
 The navigation uses the color of the person who is signed in. On a profile the whole app changes to the color of the owner.
 
