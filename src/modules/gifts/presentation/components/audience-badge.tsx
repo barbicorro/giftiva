@@ -1,55 +1,55 @@
 import { Lock } from "lucide-react";
 
 import { PersonAvatar } from "@/modules/users";
+import { cx } from "@/shared/styles/cx";
 
-import type { Viewers } from "../describe-audience";
 import type { GiftAudience } from "../describe-gift";
+import { PhotoBadge } from "./photo-badge";
 
 /** Los que entran sobre la foto de la vista de lista en el celular. */
 const FACES_MAX = 2;
 
+const FACE = "rounded-full shadow-md -ml-2";
+
 /** Quién ve el regalo, de un vistazo y sobre su foto. */
 export function AudienceBadge({ audience }: { audience: GiftAudience }) {
-  return (
-    <span
-      title={audience.text}
-      className="absolute bottom-2 left-2 flex rounded-full bg-white text-xs font-semibold shadow-sm"
-    >
-      <span className="sr-only">{audience.text}</span>
-      <span aria-hidden="true">
-        <BadgeContent viewers={audience.viewers} />
-      </span>
-    </span>
-  );
-}
-
-function BadgeContent({ viewers }: { viewers: Viewers }) {
+  const { text, viewers } = audience;
   // El primero es quien mira, que ya sabe que lo ve.
   const others = viewers.people.slice(1);
   const faces = others.slice(0, FACES_MAX);
   const rest = others.length - faces.length + viewers.hidden;
-  if (faces.length + rest === 0) return <OnlyMe />;
+  if (faces.length + rest === 0) return <OnlyMe title={text} />;
 
   return (
-    <span className="flex items-center p-0.5">
+    <span title={text} className="flex pl-2">
+      <span className="sr-only">{text}</span>
       {faces.map((person) => (
-        <span
-          key={person.id}
-          className="rounded-full ring-2 ring-white not-first:-ml-0.5"
-        >
-          <PersonAvatar person={person} size="xs" />
+        <span key={person.id} aria-hidden="true" className={FACE}>
+          <PersonAvatar person={person} />
         </span>
       ))}
-      {rest > 0 && <span className="px-1.5">+{rest}</span>}
+      {rest > 0 && (
+        <span
+          aria-hidden="true"
+          className={cx(
+            FACE,
+            "grid size-7 place-items-center bg-ink text-xs font-bold text-white",
+          )}
+        >
+          +{rest}
+        </span>
+      )}
     </span>
   );
 }
 
-function OnlyMe() {
+function OnlyMe({ title }: { title: string }) {
   return (
-    <span className="flex h-7 items-center gap-1 px-2">
-      <Lock className="size-3.5" />
-      Solo vos
-    </span>
+    <PhotoBadge title={title}>
+      <span className="flex items-center gap-1 px-2 whitespace-nowrap">
+        <Lock className="size-3.5" />
+        Solo vos
+      </span>
+    </PhotoBadge>
   );
 }

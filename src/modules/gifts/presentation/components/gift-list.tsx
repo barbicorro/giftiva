@@ -1,6 +1,7 @@
 "use client";
 
 import { cx } from "@/shared/styles/cx";
+import { CARD_GRID } from "@/shared/view-mode/card-grid";
 import type { ViewMode } from "@/shared/view-mode/view-mode";
 
 import type { Gift } from "../../domain/gift.entity";
@@ -32,20 +33,18 @@ type Layout = {
 const LAYOUTS: Record<ViewMode, Layout> = {
   // Las 8 filas de cada tarjeta son las de la grilla: la foto y 7 datos.
   cards: {
-    list: "-mb-8 grid grid-cols-2 gap-x-4 xl:grid-cols-3 xl:gap-x-6",
-    item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-8",
+    list: cx("-mb-10", CARD_GRID),
+    item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-10",
     photo: "mb-3",
     details: "row-span-7 grid grid-cols-1 grid-rows-subgrid",
     actions: "absolute top-1.5 right-1.5 flex rounded-full bg-white shadow-sm",
   },
-  // En pantallas angostas el texto no entra al lado de la foto, y va abajo.
   list: {
     list: "divide-y divide-line/30",
-    item: "flex gap-4 py-4 max-xs:flex-col max-xs:gap-3",
-    photo: "w-24 flex-none self-start sm:w-32 max-xs:w-full",
+    item: "flex gap-3 py-4 sm:gap-4",
+    photo: "w-24 flex-none self-start sm:w-32",
     details: "min-w-0 flex-1",
-    actions:
-      "-mt-2 -mr-2 flex flex-none flex-col self-start max-xs:absolute max-xs:top-5.5 max-xs:right-1.5 max-xs:m-0 max-xs:flex-row max-xs:rounded-full max-xs:bg-white max-xs:shadow-sm",
+    actions: "-mt-2 -mr-2 flex flex-none flex-col self-start",
   },
 };
 
@@ -80,6 +79,8 @@ function GiftItem(props: GiftItemProps) {
   const { gift, mode, audience, note, price, canFeature, ...menu } = props;
   const layout = LAYOUTS[mode];
   const actions = useGiftActions(gift);
+  // En la lista la foto es chica, y el aviso no entra encima.
+  const isClaimOnPhoto = mode === "cards";
 
   return (
     <li
@@ -87,13 +88,19 @@ function GiftItem(props: GiftItemProps) {
       className={cx("relative min-w-0 scroll-mt-24", layout.item)}
     >
       <div className={layout.photo}>
-        <GiftPhoto gift={gift} audience={audience} />
+        <GiftPhoto
+          gift={gift}
+          audience={audience}
+          claim={isClaimOnPhoto ? menu.claim : null}
+        />
       </div>
       <GiftDetails
         gift={gift}
         note={note}
         price={price}
+        audience={audience}
         claim={menu.claim}
+        isClaimOnPhoto={isClaimOnPhoto}
         error={actions.error}
         className={layout.details}
       />

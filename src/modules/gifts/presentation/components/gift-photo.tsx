@@ -1,16 +1,24 @@
 import type { Gift } from "../../domain/gift.entity";
-import type { GiftAudience } from "../describe-gift";
+import type { GiftAudience, GiftClaim } from "../describe-gift";
 import { AudienceBadge } from "./audience-badge";
+import { ClaimBadge } from "./claim-tag";
 import { GiftThumbnail } from "./gift-thumbnail";
 
-type GiftPhotoProps = { gift: Gift; audience: GiftAudience };
+type GiftPhotoProps = {
+  gift: Gift;
+  audience: GiftAudience | null;
+  claim: GiftClaim | null;
+};
 
-/** Solo avisa quién lo ve si no son todos: lo habitual no necesita aviso. */
-export function GiftPhoto({ gift, audience }: GiftPhotoProps) {
+/** Las caras son de quienes lo ven. Si ya lo regalan, eso se lee abajo. */
+export function GiftPhoto({ gift, audience, claim }: GiftPhotoProps) {
   return (
     <div className="relative">
       <GiftThumbnail gift={gift} />
-      {gift.visibility !== "friends" && <AudienceBadge audience={audience} />}
+      <div className="pointer-events-none absolute inset-x-2 bottom-2 flex gap-1">
+        {audience && !gift.isClaimed && <AudienceBadge audience={audience} />}
+        {claim && <ClaimBadge claim={claim} />}
+      </div>
     </div>
   );
 }

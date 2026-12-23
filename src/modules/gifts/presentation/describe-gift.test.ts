@@ -54,7 +54,10 @@ describe("quién lo regala", () => {
     [
       "de alguien que no conozco",
       "caro",
-      { claim: { kind: "taken", by: undefined }, price: null },
+      {
+        claim: { kind: "taken", by: undefined },
+        price: null,
+      },
     ],
   ])("%s", (_name, claimedBy, expected) => {
     expect(claimAs("beto", claimedBy)).toMatchObject(expected);
@@ -74,6 +77,22 @@ describe("quién lo regala", () => {
       price: 5000,
     });
   });
+});
+
+test.each([
+  ["lo ven todos", { visibility: "friends" }, null],
+  ["lo ven algunos", { visibility: "chosen" }, "Lo ven vos y Beto"],
+  [
+    "lo ven algunos y ya lo regalan",
+    { visibility: "chosen", isClaimed: true },
+    "Lo ven vos y Beto",
+  ],
+] as const)("quién lo ve, si %s", (_name, changes, text) => {
+  const described = describeGift(
+    { ...gift("ana"), viewerIds: ["beto"], ...changes },
+    { owner: people[0], viewerId: "ana", people },
+  );
+  expect(described.audience?.text ?? null).toBe(text);
 });
 
 test("lo que copio no trae el motivo, ni el precio si ya lo regalan", () => {

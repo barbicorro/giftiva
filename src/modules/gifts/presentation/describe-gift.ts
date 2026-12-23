@@ -54,6 +54,15 @@ const copyOf = ({
   categoryId,
 }: Gift): GiftTemplate => ({ name, url, price, photoPath, categoryId });
 
+/** Null si lo ven todos, que es lo habitual y no necesita aviso. */
+function audienceOf(gift: Gift, context: ListContext): GiftAudience | null {
+  if (gift.visibility === "friends") return null;
+  return {
+    text: describeAudience(gift, context),
+    viewers: viewersOf(gift, context),
+  };
+}
+
 export function describeGift(gift: Gift, context: ListContext) {
   const { owner, viewerId } = context;
   const isMine = owner.id === viewerId;
@@ -68,9 +77,6 @@ export function describeGift(gift: Gift, context: ListContext) {
     canEdit: isMine || gift.addedBy === viewerId,
     canFeature: isMine,
     note: noteOf(gift, context),
-    audience: {
-      text: describeAudience(gift, context),
-      viewers: viewersOf(gift, context),
-    },
+    audience: audienceOf(gift, context),
   };
 }

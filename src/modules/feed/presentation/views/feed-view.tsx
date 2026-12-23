@@ -5,6 +5,7 @@ import { cx } from "@/shared/styles/cx";
 import { LoadMore } from "@/shared/ui/actions/load-more";
 import { EmptyState } from "@/shared/ui/layout/empty-state";
 import { PageHeader } from "@/shared/ui/layout/page-header";
+import { CARD_GRID } from "@/shared/view-mode/card-grid";
 import { useViewMode } from "@/shared/view-mode/view-mode-provider";
 import { ViewToggle } from "@/shared/view-mode/view-toggle";
 
@@ -29,7 +30,7 @@ export function FeedView({ viewerId }: { viewerId: string }) {
         className={cx(
           "mt-6 empty:hidden",
           mode === "cards"
-            ? "-mb-10 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-6"
+            ? cx("-mb-10", CARD_GRID)
             : "divide-y divide-line/30",
         )}
       >

@@ -7,6 +7,7 @@ type PhotoProps = {
   className?: string;
 };
 
+/** Apenas más oscura, para que una foto de fondo blanco no se funda con la página. */
 export function Photo({ path, alt, className }: PhotoProps) {
   return (
     // oxlint-disable-next-line nextjs/no-img-element -- el optimizador de next/image no manda la sesión
@@ -15,7 +16,7 @@ export function Photo({ path, alt, className }: PhotoProps) {
       alt={alt}
       loading="lazy"
       decoding="async"
-      className={cx("object-cover", className)}
+      className={cx("object-cover brightness-96", className)}
     />
   );
 }

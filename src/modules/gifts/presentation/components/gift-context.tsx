@@ -1,31 +1,47 @@
-import { Clock } from "lucide-react";
+import { Clock, Eye } from "lucide-react";
 
 import { PersonAvatar } from "@/modules/users";
 import { Tag } from "@/shared/ui/display/tag";
 import { TimeAgo } from "@/shared/ui/display/time-ago";
 
 import type { Gift } from "../../domain/gift.entity";
-import type { GiftNote } from "../describe-gift";
+import type { GiftAudience, GiftClaim, GiftNote } from "../describe-gift";
+import { GiverTag } from "./claim-tag";
 import { SurpriseTag } from "./surprise-tag";
 
 type GiftContextProps = {
   gift: Gift;
   note: GiftNote | null;
+  audience: GiftAudience | null;
+  /** Null si quién lo regala ya se lee en otro lado. */
+  claim: GiftClaim | null;
 };
 
 /** Cuándo se anotó, quién y si es sorpresa. Va chico: lo importante es el regalo. */
-export function GiftContext({ gift, note }: GiftContextProps) {
+export function GiftContext(props: GiftContextProps) {
+  const { gift, note, audience, claim } = props;
+
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+    <div className="mt-2 flex flex-wrap content-start items-center gap-x-3 gap-y-1">
       <Tag icon={<Clock aria-hidden="true" className="size-3.5 flex-none" />}>
         <TimeAgo date={gift.createdAt} />
       </Tag>
       {note && <AuthorTag note={note} />}
       {gift.isSurprise && <SurpriseTag />}
+      {claim && <GiverTag claim={claim} />}
+      {audience && gift.isClaimed && <AudienceTag audience={audience} />}
     </div>
   );
 }
 
 function AuthorTag({ note: { text, author } }: { note: GiftNote }) {
-  return <Tag icon={<PersonAvatar person={author} size="xs" />}>{text}</Tag>;
+  return <Tag icon={<PersonAvatar person={author} size="icon" />}>{text}</Tag>;
+}
+
+function AudienceTag({ audience }: { audience: GiftAudience }) {
+  return (
+    <Tag icon={<Eye aria-hidden="true" className="size-3.5 flex-none" />}>
+      {audience.text}
+    </Tag>
+  );
 }

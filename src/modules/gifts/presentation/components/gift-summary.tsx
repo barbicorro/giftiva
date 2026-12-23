@@ -1,8 +1,15 @@
 import { formatPrice } from "../format-price";
 
-export function GiftPrice({ price }: { price: number | null }) {
-  if (price === null) return null;
-  return <p className="text-xl leading-snug font-bold">{formatPrice(price)}</p>;
+type GiftPriceProps = {
+  price: number | null;
+  /** Lo que se lee si no hay precio. Sin esto no se dibuja nada. */
+  fallback?: string;
+};
+
+export function GiftPrice({ price, fallback }: GiftPriceProps) {
+  const text = price === null ? fallback : formatPrice(price);
+  if (!text) return null;
+  return <p className="text-xl leading-snug font-bold">{text}</p>;
 }
 
 export function GiftReason({ reason }: { reason: string | null }) {

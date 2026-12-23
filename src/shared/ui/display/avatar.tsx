@@ -3,7 +3,8 @@ import { cx } from "@/shared/styles/cx";
 import { Photo } from "./photo";
 
 const SIZES = {
-  xs: "size-6 text-[0.6875rem]",
+  /** Como el ícono de un `Tag`, para que los textos queden en columna. */
+  icon: "size-3.5 text-[0.5rem]",
   sm: "size-7 text-xs",
   base: "size-9 text-base",
   md: "size-11 text-lg",
