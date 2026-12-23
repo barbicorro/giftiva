@@ -50,7 +50,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `EntityIcon` | Library icon or uploaded icon |
 | `LoadMore` | Loads the next page near the end of a list |
 | `Toast` | Short notice when the result of an action is not on the screen |
-| `Sheet` | Panel with a form. `removal` adds the delete button |
+| `Sheet` | Panel with a form and a strip of the current paper on top. The save button stays at the bottom while the form scrolls. `removal` adds the delete button |
 | `Dialog` | Small box in the middle of the screen |
 | `RedirectForm` | Form that ends on another page |
 | `WrappedCard` | Full page without the menu, such as the login |

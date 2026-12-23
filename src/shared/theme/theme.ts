@@ -166,7 +166,6 @@ export function themeStyle(theme: Theme): CSSProperties {
     "--paper-dark": theme.dark,
     "--paper-soft": theme.soft,
     "--ribbon": theme.ribbon,
-    "--paper-dot": theme.dot,
   };
   return variables;
 }

@@ -1,15 +1,19 @@
 "use client";
 
+import { X } from "lucide-react";
 import { type ReactNode, useId } from "react";
 
 import type { ActionMutation } from "@/shared/hooks/use-action-mutation";
 import { submitForm } from "@/shared/hooks/use-action-mutation";
 import { useModalDialog } from "@/shared/hooks/use-modal-dialog";
+import { useTheme } from "@/shared/theme/theme-context";
 import { Button } from "@/shared/ui/actions/button";
 import {
   DeleteButton,
   type DeleteButtonProps,
 } from "@/shared/ui/actions/delete-button";
+import { IconButton } from "@/shared/ui/actions/icon-button";
+import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
 import { FormError } from "@/shared/ui/forms/form-error";
 
 type Removal = Pick<DeleteButtonProps, "item" | "label" | "note"> & {
@@ -29,15 +33,13 @@ type SheetProps = {
   children: ReactNode;
 };
 
-/**
- * Una hoja con un formulario. Existe solo mientras está abierta. Guardar va
- * arriba para que el teclado del celular no lo tape.
- */
+/** Una hoja con un formulario. Existe solo mientras está abierta. */
 export function Sheet(props: SheetProps) {
-  const { save, removal, onClose, onSaved, children, ...heading } = props;
+  const { title, note, save, removal, onClose, onSaved, children } = props;
   const locked = save.isPending || Boolean(removal?.mutation.isPending);
   const dialog = useModalDialog({ locked, onClose });
   const titleId = useId();
+  const theme = useTheme();
 
   return (
     <dialog {...dialog} aria-labelledby={titleId} className="sheet">
@@ -45,66 +47,78 @@ export function Sheet(props: SheetProps) {
         onSubmit={submitForm(save, onSaved ?? onClose)}
         className="flex h-full flex-col sm:h-auto sm:max-h-[90dvh]"
       >
-        <div aria-hidden="true" className="dotted-ribbon" />
-        <SheetActions
+        <div className="relative h-9 flex-none">
+          <WrappingPaper theme={theme} scale={0.5} />
+        </div>
+        <SheetHeader
+          titleId={titleId}
+          title={title}
           locked={locked}
-          pending={save.isPending}
           onClose={onClose}
         />
-        <SheetBody {...heading} titleId={titleId} error={save.error}>
+        <div className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-1 pb-6">
+          {note && <p>{note}</p>}
           {children}
           {removal && (
             <RemoveButton removal={removal} locked={locked} onDone={onClose} />
           )}
-        </SheetBody>
+        </div>
+        <SheetActions
+          locked={locked}
+          pending={save.isPending}
+          error={save.error}
+          onClose={onClose}
+        />
       </form>
     </dialog>
+  );
+}
+
+type SheetHeaderProps = {
+  titleId: string;
+  title: string;
+  locked: boolean;
+  onClose: () => void;
+};
+
+function SheetHeader({ titleId, title, locked, onClose }: SheetHeaderProps) {
+  return (
+    <div className="flex flex-none items-start justify-between gap-3 px-5 pt-4 pb-3">
+      <h2 id={titleId} className="pt-1 font-display text-heading wrap-anywhere">
+        {title}
+      </h2>
+      <IconButton
+        label="Cerrar"
+        icon={X}
+        className="-mr-2.5"
+        onClick={onClose}
+        disabled={locked}
+      />
+    </div>
   );
 }
 
 type SheetActionsProps = {
   locked: boolean;
   pending: boolean;
+  error: string | null;
   onClose: () => void;
 };
 
-function SheetActions({ locked, pending, onClose }: SheetActionsProps) {
-  return (
-    <div className="flex flex-none items-center justify-between px-5 pt-3">
-      <Button
-        variant="ghost"
-        className="-ml-3 px-3"
-        onClick={onClose}
-        disabled={locked}
-      >
-        Cancelar
-      </Button>
-      <Button type="submit" disabled={locked}>
-        {pending ? "Guardando…" : "Guardar"}
-      </Button>
-    </div>
-  );
-}
+function SheetActions(props: SheetActionsProps) {
+  const { locked, pending, error, onClose } = props;
 
-type SheetBodyProps = {
-  titleId: string;
-  title: string;
-  note?: string;
-  error: string | null;
-  children: ReactNode;
-};
-
-function SheetBody({ titleId, title, note, error, children }: SheetBodyProps) {
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-3.5 pb-[calc(1.75rem+env(safe-area-inset-bottom))]">
-      <div>
-        <h2 id={titleId} className="font-display text-heading">
-          {title}
-        </h2>
-        {note && <p className="mt-2">{note}</p>}
-      </div>
+    <div className="flex flex-none flex-col gap-3 border-t border-line/30 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
       <FormError message={error} />
-      {children}
+      <div className="grid grid-cols-2 gap-3 sm:flex sm:justify-end">
+        <Button variant="secondary" onClick={onClose} disabled={locked}>
+          Cancelar
+        </Button>
+        <Button type="submit" disabled={locked}>
+          {pending ? "Guardando…" : "Guardar"}
+        </Button>
+      </div>
     </div>
   );
 }

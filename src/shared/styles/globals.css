@@ -23,7 +23,6 @@
     --paper-dark: #8c0a38;
     --paper-soft: #fdebf1;
     --ribbon: #ffc94d;
-    --paper-dot: #ffc94d;
   }
 
   html {
@@ -83,17 +82,6 @@
   .dialog::backdrop,
   .sheet::backdrop {
     background: rgb(43 27 82 / 0.6);
-  }
-
-  .dotted-ribbon {
-    flex: none;
-    height: 1.625rem;
-    background: radial-gradient(
-        circle,
-        var(--paper-dot) 0 5px,
-        transparent 5.5px
-      )
-      center / 1.625rem 1.625rem var(--paper);
   }
 
   @media (width >= 40rem) {

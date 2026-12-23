@@ -7,6 +7,7 @@ import { NewGift } from "@/modules/gifts";
 import { usePeople, usePerson } from "@/modules/users";
 import { personPath } from "@/modules/users/users.routes";
 import { themeStyle } from "@/shared/theme/theme";
+import { ThemeProvider } from "@/shared/theme/theme-context";
 
 import { navItems } from "./nav-items";
 import { TabBar } from "./tab-bar";
@@ -24,15 +25,17 @@ export function AppShell({ viewerId, children }: AppShellProps) {
   const items = navItems(viewerId, pathname);
 
   return (
-    <div
-      style={themeStyle(theme)}
-      className="flex flex-1 flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0"
-    >
-      <meta name="theme-color" content={theme.paper} />
-      <TopBar viewer={viewer} items={items} />
-      <main className="flex flex-1 flex-col">{children}</main>
-      <TabBar items={items} />
-      <NewGift viewerId={viewerId} />
-    </div>
+    <ThemeProvider value={theme}>
+      <div
+        style={themeStyle(theme)}
+        className="flex flex-1 flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0"
+      >
+        <meta name="theme-color" content={theme.paper} />
+        <TopBar viewer={viewer} items={items} />
+        <main className="flex flex-1 flex-col">{children}</main>
+        <TabBar items={items} />
+        <NewGift viewerId={viewerId} />
+      </div>
+    </ThemeProvider>
   );
 }
