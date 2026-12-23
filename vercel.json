@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  },
   "functions": {
     "src/app/api/keep-awake/route.ts": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }]

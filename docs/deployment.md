@@ -65,6 +65,8 @@ pnpm dlx vercel env add NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY production
 npx vercel deploy --prod
 ```
 
+After the first deploy, only a push to `main` deploys the app. `vercel.json` turns off the previews of the other branches.
+
 ## 5. Install it on a phone
 
 Use the main address under **Domains** in the Vercel project. The long address of each deployment can ask for a Vercel account.
@@ -84,4 +86,4 @@ Run the visit by hand after a deploy to test it:
 pnpm dlx vercel@latest schedules invoke keep-awake
 ```
 
-The visit uses Vercel Schedules and that feature is in beta. If Vercel rejects the deploy because of it, delete `vercel.json` and deploy again. The app works the same without the daily visit.
+The visit uses Vercel Schedules and that feature is in beta. If Vercel rejects the deploy because of it, delete `functions` and `schedules` from `vercel.json` and deploy again. The app works the same without the daily visit.
