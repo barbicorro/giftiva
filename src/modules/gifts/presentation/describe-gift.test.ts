@@ -76,6 +76,19 @@ describe("quién lo regala", () => {
   });
 });
 
+test("lo que copio no trae el motivo, ni el precio si ya lo regalan", () => {
+  const template = {
+    name: "Libro",
+    url: null,
+    price: 5000,
+    photoPath: null,
+    categoryId: null,
+  };
+  expect(claimAs("beto", null).clone).toEqual({ viewerId: "beto", template });
+  expect(claimAs("beto", "caro").clone?.template.price).toBeNull();
+  expect(claimAs("ana", null).clone).toBeNull();
+});
+
 describe("describeGift", () => {
   test("en mi lista edito todo y lo mío no lleva nota", () => {
     expect(describeAs("ana", "ana")).toMatchObject({

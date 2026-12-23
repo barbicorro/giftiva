@@ -6,19 +6,20 @@ import {
   GIFT_NAME_MAX_LENGTH,
   GIFT_REASON_MAX_LENGTH,
 } from "../../application/schemas/gift.schema";
-import type { Gift } from "../../domain/gift.entity";
+import type { Gift, GiftTemplate } from "../../domain/gift.entity";
 import type { ListContext } from "../describe-audience";
 import { priceToText } from "../format-price";
 import { AudienceFields } from "./audience-fields";
 
 type GiftFieldsProps = ListContext & {
   gift: Gift | undefined;
-  categoryId: string | null;
+  template: GiftTemplate | undefined;
 };
 
 export function GiftFields(props: GiftFieldsProps) {
-  const { categoryId, ...context } = props;
+  const { template, ...context } = props;
   const { gift, owner, viewerId } = context;
+  const initial: GiftTemplate = gift ?? template ?? {};
   const isMine = owner.id === viewerId;
 
   return (
@@ -28,19 +29,20 @@ export function GiftFields(props: GiftFieldsProps) {
           name="name"
           required
           maxLength={GIFT_NAME_MAX_LENGTH}
-          defaultValue={gift?.name}
+          defaultValue={initial.name}
           data-autofocus={gift ? undefined : ""}
         />
       </Field>
       <PhotoPicker
         name="photo"
         label="Foto"
-        currentPath={gift?.photoPath ?? null}
+        currentPath={initial.photoPath ?? null}
         shape="square"
+        isCopy={!gift}
       />
-      <PriceField defaultValue={priceToText(gift?.price ?? null)} />
-      <CategoryField defaultValue={categoryId} />
-      <LinkField defaultValue={gift?.url ?? ""} />
+      <PriceField defaultValue={priceToText(initial.price ?? null)} />
+      <CategoryField defaultValue={initial.categoryId ?? null} />
+      <LinkField defaultValue={initial.url ?? ""} />
       <AudienceFields {...context} />
       <Field
         label={isMine ? "Por qué te gusta" : "Por qué le gustaría"}

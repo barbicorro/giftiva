@@ -7,7 +7,9 @@ export type ImageFile = { bytes: Uint8Array<ArrayBuffer>; type: ImageType };
 export type ImageChange =
   | { kind: "keep" }
   | { kind: "remove" }
-  | { kind: "replace"; image: ImageFile };
+  | { kind: "replace"; image: ImageFile }
+  /** Duplica una que ya está guardada, para que cada fila tenga la suya. */
+  | { kind: "copy"; path: string };
 
 /** El navegador achica cada imagen antes de subirla. Es también el tope del bucket. */
 export const MAX_IMAGE_BYTES = 1024 * 1024;

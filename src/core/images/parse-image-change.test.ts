@@ -82,6 +82,19 @@ describe("parseImageChange", () => {
     });
   });
 
+  test("copia solo desde el lugar de una imagen", async () => {
+    const id = "00000000-0000-4000-8000-00000000000a";
+    const path = `${id}/${id}/${id}.jpg`;
+    const data = form("copy");
+    data.set("photo_source", path);
+    expect(await parseImageChange(data, "photo")).toEqual({
+      ok: true,
+      data: { kind: "copy", path },
+    });
+    data.set("photo_source", "../secreto.jpg");
+    expect((await parseImageChange(data, "photo")).ok).toBe(false);
+  });
+
   test("reemplazar sin archivo es un error", async () => {
     expect((await parseImageChange(form("replace"), "photo")).ok).toBe(false);
   });

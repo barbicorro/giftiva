@@ -32,6 +32,8 @@ type PhotoPickerProps = {
   label: string;
   currentPath: string | null;
   shape: Shape;
+  /** `currentPath` es de otra fila: al guardar se duplica. */
+  isCopy?: boolean;
 };
 
 export function PhotoPicker({
@@ -39,11 +41,13 @@ export function PhotoPicker({
   label,
   currentPath,
   shape,
+  isCopy = false,
 }: PhotoPickerProps) {
   const pick = useImagePick(SHAPES[shape].resize);
   const [removed, setRemoved] = useState(false);
   const saved = currentPath && !removed ? imageUrl(currentPath) : null;
-  const change = pick.preview ? "replace" : removed ? "remove" : "keep";
+  const untouched = isCopy && saved ? "copy" : "keep";
+  const change = pick.preview ? "replace" : removed ? "remove" : untouched;
   const src = pick.preview ?? saved;
 
   function remove() {
@@ -57,6 +61,13 @@ export function PhotoPicker({
         {label}
       </legend>
       <input type="hidden" name={`${name}_change`} value={change} />
+      {change === "copy" && (
+        <input
+          type="hidden"
+          name={`${name}_source`}
+          value={currentPath ?? ""}
+        />
+      )}
       <ImageInput name={name} label={label} pick={pick} />
       <div className={cx("flex", SHAPES[shape].layout)}>
         <Preview src={src} shape={shape} onPick={pick.open} />

@@ -50,3 +50,8 @@ export type GiftInput = Pick<
 
 /** Lo que se sabe de la lista entera sin traer todos los regalos. */
 export type GiftsSummary = { total: number; categoryIds: string[] };
+
+/** Con qué empieza un regalo nuevo. */
+export type GiftTemplate = Partial<
+  Pick<Gift, "name" | "url" | "price" | "photoPath" | "categoryId">
+>;

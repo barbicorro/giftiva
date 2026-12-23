@@ -9,6 +9,7 @@ export const createTestImageStore = (
   uploaded: Result<string> = ok("nueva"),
 ) => ({
   upload: vi.fn<ImageStore["upload"]>(async () => uploaded),
+  copy: vi.fn<ImageStore["copy"]>(async () => uploaded),
   remove: vi.fn<ImageStore["remove"]>(async () => {}),
   download: vi.fn<ImageStore["download"]>(async () => null),
 });

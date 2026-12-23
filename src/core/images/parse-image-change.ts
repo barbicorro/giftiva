@@ -5,6 +5,7 @@ import {
   type ImageChange,
   type ImageFile,
   type ImageType,
+  isImagePath,
   MAX_IMAGE_BYTES,
 } from "./image";
 
@@ -36,13 +37,17 @@ export async function parseImageFile(
   return type ? ok({ bytes, type }) : fail(NOT_AN_IMAGE);
 }
 
-/** Lee lo que manda `PhotoPicker`: `<field>_change` y el archivo en `<field>`. */
+const parseCopy = (path: string): Result<ImageChange> =>
+  isImagePath(path) ? ok({ kind: "copy", path }) : fail(NOT_AN_IMAGE);
+
+/** Lee lo que manda `PhotoPicker`: `<field>_change`, el archivo en `<field>` y qué copiar en `<field>_source`. */
 export async function parseImageChange(
   form: FormData,
   field: string,
 ): Promise<Result<ImageChange>> {
   const change = textField(form, `${field}_change`);
   if (change === "remove") return ok({ kind: "remove" });
+  if (change === "copy") return parseCopy(textField(form, `${field}_source`));
   if (change !== "replace") return ok({ kind: "keep" });
 
   const image = await parseImageFile(form.get(field));

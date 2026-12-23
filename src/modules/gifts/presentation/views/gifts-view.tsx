@@ -59,7 +59,7 @@ export function GiftsView(context: GiftsViewProps) {
           <GiftForm
             {...context}
             gift={editor.gift}
-            newCategoryId={filter.selectedIds[0]}
+            template={{ categoryId: filter.selectedIds[0] }}
             onClose={editor.close}
           />
         </Suspense>

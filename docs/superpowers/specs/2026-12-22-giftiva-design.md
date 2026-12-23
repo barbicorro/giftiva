@@ -28,6 +28,7 @@ La intención (acertar con los regalos sin tener que preguntar) es una suposici�
 - **Papeles:** el dibujo de cada regalo sale de su id, combinando 8 tramas y 10 colores.
 - **Fechas:** cada persona puede cargar el día y el mes de su cumpleaños, sin el año. Cualquiera crea eventos, como Navidad o un casamiento, y los ven solo quienes elige. Las más cercanas aparecen en el inicio.
 - **Permisos:** cada persona ve lo suyo y lo de sus amigos. Cada regalo lo ven todos los amigos, algunos elegidos o nadie más. Una sorpresa no la ve el dueño de la lista. Cada una edita solo lo suyo, y los regalos que anotó en otras listas.
+- **A mi lista:** copia un regalo de otra lista a la propia. No copia el motivo ni quién lo ve, y tampoco el precio si está oculto.
 - **Lo regalo yo:** un gifter avisa que va a regalar algo de otra lista, para no repetirlo. El dueño ve que alguien se lo va a regalar, pero no quién. Los demás dejan de ver el precio.
 - **Regalos recibidos:** no hay marcas de comprado. El dueño borra lo que ya recibió.
 

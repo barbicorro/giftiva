@@ -134,6 +134,8 @@ A surprise exists only in the list of someone else. The policy hides it from the
 
 A friend can say that they will give a gift. The claim is in `gift_claims` and not in `gifts`, because the owner reads the row of the gift. Its policy hides every claim from the owner. `is_claimed()` ignores that policy, so the owner knows that someone will give the gift and does not buy it. `claimed_by()` follows the policy, so the owner never knows who. For the other friends, `describeGift` and the `activity` view leave out the price of a claimed gift. The API still returns it, because it is a courtesy and not a secret.
 
+A copied gift gets its own copy of the photo. Each photo belongs to one row, and the app deletes the photo with that row.
+
 A photo follows the rule of the row that uses it. `is_image_visible` runs with the permissions of the person who looks, and `is_image_used` ignores them. Without that difference a hidden photo would look unused and a friend could delete it.
 
 The app never writes to `friendships` directly. A friendship starts with an invitation and ends with `remove_friend()`.

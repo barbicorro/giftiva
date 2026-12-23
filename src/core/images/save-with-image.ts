@@ -12,6 +12,17 @@ type ImageUpdate = {
 /** `undefined` deja la imagen como está. `null` la quita. */
 type Save = (path: string | null | undefined) => Promise<Result<null>>;
 
+async function store(
+  images: ImageStore,
+  ownerId: string,
+  change: Exclude<ImageChange, { kind: "keep" }>,
+): Promise<Result<string | null>> {
+  if (change.kind === "remove") return ok(null);
+  return change.kind === "copy"
+    ? images.copy(ownerId, change.path)
+    : images.upload(ownerId, change.image);
+}
+
 /**
  * Guarda una fila junto con su imagen. La vieja se borra recién cuando la fila
  * ya no la usa, y la nueva se borra si la fila no se pudo guardar.
@@ -24,10 +35,7 @@ export async function saveWithImage(
   if (change.kind === "keep") return save(undefined);
 
   const current = await findCurrent();
-  const next: Result<string | null> =
-    change.kind === "replace"
-      ? await images.upload(ownerId, change.image)
-      : ok(null);
+  const next = await store(images, ownerId, change);
   if (!next.ok) return next;
 
   const saved = await save(next.data);

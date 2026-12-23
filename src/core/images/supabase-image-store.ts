@@ -9,23 +9,37 @@ import type { ImageStore } from "./image-store.interface";
 
 const BUCKET = "images";
 const UPLOAD_FAILED = "No se pudo subir la imagen. Probá de nuevo.";
+const COPY_FAILED = "No se pudo copiar la foto. Elegí otra o quitala.";
 
 export function createImageStore(db: SupabaseClient): ImageStore {
   const bucket = () => db.storage.from(BUCKET);
 
+  async function newPath(ownerId: string, extension: string) {
+    const userId = await getUserId(db);
+    return userId && `${ownerId}/${userId}/${crypto.randomUUID()}.${extension}`;
+  }
+
   return {
     async upload(ownerId, image: ImageFile): Promise<Result<string>> {
-      const userId = await getUserId(db);
-      if (!userId) return fail(EXPIRED);
+      const path = await newPath(ownerId, IMAGE_TYPES[image.type]);
+      if (!path) return fail(EXPIRED);
 
-      const name = `${crypto.randomUUID()}.${IMAGE_TYPES[image.type]}`;
-      const path = `${ownerId}/${userId}/${name}`;
       const { error } = await bucket().upload(path, image.bytes, {
         contentType: image.type,
       });
       if (!error) return ok(path);
       console.error("No se pudo subir la imagen:", error.message);
       return fail(UPLOAD_FAILED);
+    },
+
+    async copy(ownerId, source) {
+      const path = await newPath(ownerId, source.split(".")[1]);
+      if (!path) return fail(EXPIRED);
+
+      const { error } = await bucket().copy(source, path);
+      if (!error) return ok(path);
+      console.error("No se pudo copiar la imagen:", error.message);
+      return fail(COPY_FAILED);
     },
 
     async remove(path) {

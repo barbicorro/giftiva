@@ -41,6 +41,13 @@ describe("saveWithImage", () => {
     expect(images.remove.mock.calls).toEqual([["vieja"]]);
   });
 
+  test("al copiar guarda la copia y no toca la original", async () => {
+    const { save, images } = await run({ kind: "copy", path: "ajena" });
+    expect(images.copy).toHaveBeenCalledExactlyOnceWith("a", "ajena");
+    expect(save).toHaveBeenCalledWith("nueva");
+    expect(images.remove).not.toHaveBeenCalledWith("ajena");
+  });
+
   test("al quitar guarda null y borra la vieja", async () => {
     const { save, images } = await run({ kind: "remove" });
     expect(save).toHaveBeenCalledWith(null);
