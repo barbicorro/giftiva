@@ -41,6 +41,22 @@ export async function saveGiftAction(
   return withSession(({ db }) => createGiftsModule(db).saveGift(input.data));
 }
 
+export async function featureGiftAction(
+  id: string,
+  isFeatured: boolean,
+): Promise<Result<null>> {
+  const target = parseId(id);
+  if (!target.ok) return target;
+
+  return withSession(({ db, userId }) =>
+    createGiftsModule(db).featureGift({
+      id: target.data,
+      ownerId: userId,
+      isFeatured,
+    }),
+  );
+}
+
 export async function deleteGiftAction(id: string): Promise<Result<null>> {
   const target = parseId(id);
   if (!target.ok) return target;

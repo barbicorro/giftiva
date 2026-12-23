@@ -61,8 +61,16 @@ test("editar y borrar tocan solo el regalo pedido", async () => {
   ]);
 });
 
+test("destacar nombra solo al regalo", async () => {
+  const { gifts, requests } = await setup();
+  expect(await gifts.feature("7", true)).toEqual({ ok: true, data: null });
+  expect(new URL(requests[0].url).pathname).toMatch(/feature_gift$/);
+  expect(await requests[0].json()).toEqual({ gift: "7", featured: true });
+});
+
 const ALL = {
   ownerId: OTHER_ID,
+  isFeatured: false,
   search: "",
   categoryIds: [],
   before: null,
@@ -74,6 +82,7 @@ test("sin filtros pide solo una página de esa lista", async () => {
   await gifts.find(ALL);
   const params = new URL(requests[0].url).searchParams;
   expect(params.get("owner_id")).toBe(`eq.${OTHER_ID}`);
+  expect(params.get("is_featured")).toBe("eq.false");
   expect(params.get("order")).toBe("created_at.desc,id.desc");
   expect(params.get("limit")).toBe("25");
   expect(params.has("search_text")).toBe(false);

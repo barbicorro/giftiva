@@ -21,10 +21,11 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
   const table = () => db.from(TABLE);
 
   return {
-    async find({ ownerId, search, categoryIds, before, limit }) {
+    async find({ ownerId, isFeatured, search, categoryIds, before, limit }) {
       let query = table()
         .select(GIFT_COLUMNS)
         .eq("owner_id", ownerId)
+        .eq("is_featured", isFeatured)
         .order("created_at", { ascending: false })
         .order("id", { ascending: false })
         .limit(limit);
@@ -58,6 +59,11 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
     update: (id, input) =>
       writeRow(db, () =>
         table().update(toGiftRow(input)).eq("id", id).select("id"),
+      ),
+
+    feature: (id, isFeatured) =>
+      writeRow(db, () =>
+        db.rpc("feature_gift", { gift: id, featured: isFeatured }),
       ),
 
     delete: (id) =>

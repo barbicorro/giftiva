@@ -24,6 +24,7 @@ La intención (acertar con los regalos sin tener que preguntar) es una suposici�
 - **Configuración:** color (10 opciones) y patrón (8 opciones) del papel, y talles opcionales.
 - **Vistas:** novedades y regalos se ven como tarjetas o como lista. Se cargan de a páginas.
 - **Regalos anotados:** cualquiera puede anotar un regalo en la lista de otra persona. El dueño lo ve, con el nombre de quien lo anotó.
+- **Destacados:** el dueño de la lista destaca hasta 6 regalos, y todos los ven primero.
 - **Papeles:** el dibujo de cada regalo sale de su id, combinando 8 tramas y 10 colores.
 - **Fechas:** cada persona puede cargar el día y el mes de su cumpleaños, sin el año. Cualquiera crea eventos, como Navidad o un casamiento, y los ven solo quienes elige. Las más cercanas aparecen en el inicio.
 - **Permisos:** cada persona ve lo suyo y lo de sus amigos. Cada regalo lo ven todos los amigos, algunos elegidos o nadie más. Una sorpresa no la ve el dueño de la lista. Cada una edita solo lo suyo, y los regalos que anotó en otras listas.

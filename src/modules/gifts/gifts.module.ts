@@ -4,6 +4,10 @@ import { createImageStore } from "@/core/images/supabase-image-store";
 
 import { deleteGift } from "./application/commands/delete-gift.command";
 import {
+  featureGift,
+  type FeatureGiftInput,
+} from "./application/commands/feature-gift.command";
+import {
   type SaveGiftInput,
   saveGift,
 } from "./application/commands/save-gift.command";
@@ -22,6 +26,7 @@ export function createGiftsModule(db: SupabaseClient) {
     listGifts: (input: ListGiftsInput) => listGifts({ gifts }, input),
     summarizeGifts: (ownerId: string) => summarizeGifts({ gifts }, ownerId),
     saveGift: (input: SaveGiftInput) => saveGift({ gifts, images }, input),
+    featureGift: (input: FeatureGiftInput) => featureGift({ gifts }, input),
     deleteGift: (id: string) => deleteGift({ gifts, images }, id),
   };
 }

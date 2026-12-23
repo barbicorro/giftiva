@@ -9,7 +9,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | Part | What you can do |
 | --- | --- |
 | Feed | See what your friends added and open their list from there |
-| Gifts | Save a photo, price, link, reason and category, then search and filter them. See them as cards or as a list |
+| Gifts | Save a photo, price, link, reason and category, then search and filter them. See them as cards or as a list. Feature up to 6 so your friends see them first |
 | Visibility | Show each gift to all your friends, to some of them or to nobody |
 | Surprises | Save an idea for a friend that they never see and plan it with the friends you choose |
 | Friends | See the list of a friend, add a gift idea with your name on it or stop being friends |
@@ -31,7 +31,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 ## Before you deploy this version
 
 > [!IMPORTANT]
-> The production database needs these eight migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
+> The production database needs these nine migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
 
 1. Open **SQL Editor** in the Supabase project and run each pending file once, in this order:
    1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
@@ -42,6 +42,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
    6. [`20261224140000_paginado_de_regalos.sql`](supabase/migrations/20261224140000_paginado_de_regalos.sql)
    7. [`20261225120000_registro_abierto.sql`](supabase/migrations/20261225120000_registro_abierto.sql)
    8. [`20261226120000_cumpleanos_y_eventos.sql`](supabase/migrations/20261226120000_cumpleanos_y_eventos.sql)
+   9. [`20261226130000_regalos_destacados.sql`](supabase/migrations/20261226130000_regalos_destacados.sql)
 2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them a new account could see every list.
 3. Deploy the app.
 4. Delete this section.

@@ -56,6 +56,8 @@ The feed and the gifts arrive in pages because a long list makes the first view 
 
 The database searches and filters the gifts because the browser has only some of them. `gifts.search_text` holds the text without accents, and `normalize_text()` must give the same result as `normalizeText`. `summarize_gifts()` returns the count and the categories of the whole list without its rows.
 
+The owner of a list can feature up to 6 gifts with `feature_gift()`. `listGifts` puts them at the start of the first page, so they stay out of the cursor. They follow the same search and filters.
+
 Friends load all at once because the name and color of each author come from that list.
 
 `Hydration` gives the browser what the server loaded, except the queries that are on the screen. Those refresh by themselves, and replacing them would cut a long list back to its first page.

@@ -10,7 +10,7 @@ import { useViewMode } from "@/shared/view-mode/view-mode-provider";
 import { ViewToggle } from "@/shared/view-mode/view-toggle";
 
 import { GiftForm } from "../components/gift-form";
-import { GiftList } from "../components/gift-list";
+import { GiftGroups } from "../components/gift-groups";
 import { GiftsEmptyState } from "../components/gifts-empty-state";
 import { GiftsToolbar } from "../components/gifts-toolbar";
 import { useGiftEditor } from "../hooks/use-gift-editor";
@@ -52,7 +52,7 @@ export function GiftsView(context: GiftsViewProps) {
           isFiltered={total > 0}
         />
       )}
-      <GiftList {...context} gifts={gifts} mode={mode} onEdit={editor.edit} />
+      <GiftGroups {...context} gifts={gifts} mode={mode} onEdit={editor.edit} />
       <LoadMore {...more} />
       {editor.isOpen && (
         <Suspense>

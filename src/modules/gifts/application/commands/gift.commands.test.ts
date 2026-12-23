@@ -37,6 +37,7 @@ function fakes(written: Result<null> = ok(null)) {
     findPhotoPath: vi.fn<GiftsRepository["findPhotoPath"]>(async () => OLD),
     create: vi.fn<GiftsRepository["create"]>(write),
     update: vi.fn<GiftsRepository["update"]>(write),
+    feature: vi.fn<GiftsRepository["feature"]>(write),
     delete: vi.fn<GiftsRepository["delete"]>(write),
   };
   const images = createTestImageStore(ok(NEW));

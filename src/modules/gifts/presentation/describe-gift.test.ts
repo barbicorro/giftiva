@@ -33,6 +33,7 @@ const gift = (addedBy: string | null): Gift => ({
   visibility: "friends",
   viewerIds: [],
   isSurprise: false,
+  isFeatured: false,
 });
 
 const describeAs = (viewerId: string, addedBy: string | null) =>

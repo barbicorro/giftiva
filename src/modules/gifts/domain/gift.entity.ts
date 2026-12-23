@@ -22,7 +22,12 @@ export type Gift = {
   viewerIds: string[];
   /** El dueño de la lista no lo ve. */
   isSurprise: boolean;
+  /** Lo eligió el dueño entre lo que más quiere. */
+  isFeatured: boolean;
 };
+
+/** La base tiene el mismo tope. */
+export const FEATURED_MAX = 6;
 
 /** `photoPath` sin definir deja la foto que ya tenía. */
 export type GiftInput = Pick<

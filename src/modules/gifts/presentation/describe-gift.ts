@@ -28,6 +28,7 @@ function noteOf(
 export const describeGift = (gift: Gift, context: ListContext) => ({
   canEdit:
     context.owner.id === context.viewerId || gift.addedBy === context.viewerId,
+  canFeature: context.owner.id === context.viewerId,
   note: noteOf(gift, context),
   audience: {
     text: describeAudience(gift, context),

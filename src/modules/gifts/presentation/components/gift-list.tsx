@@ -5,9 +5,8 @@ import type { Gift } from "../../domain/gift.entity";
 import { giftAnchor } from "../../gifts.routes";
 import type { ListContext } from "../describe-audience";
 import { describeGift } from "../describe-gift";
-import { AudienceBadge } from "./audience-badge";
 import { GiftDetails } from "./gift-details";
-import { GiftThumbnail } from "./gift-thumbnail";
+import { GiftPhoto } from "./gift-photo";
 
 type GiftListProps = ListContext & {
   gifts: Gift[];
@@ -53,21 +52,22 @@ type GiftItemProps = ReturnType<typeof describeGift> & {
   onEdit: () => void;
 };
 
-function GiftItem({ gift, mode, audience, ...details }: GiftItemProps) {
+function GiftItem(props: GiftItemProps) {
+  const { gift, mode, audience, canFeature, ...details } = props;
   const { item, photo } = LAYOUTS[mode];
-  // En una lista ajena, lo que ven todos los amigos no necesita aviso.
-  const showsAudience = details.canEdit || gift.visibility !== "friends";
 
   return (
     <li
       id={giftAnchor(gift.id)}
       className={cx("group/gift flex min-w-0 scroll-mt-24", item)}
     >
-      <div className={cx("relative self-start", photo)}>
-        <GiftThumbnail gift={gift} />
-        {showsAudience && (
-          <AudienceBadge visibility={gift.visibility} audience={audience} />
-        )}
+      <div className={cx("self-start", photo)}>
+        <GiftPhoto
+          gift={gift}
+          audience={audience}
+          canEdit={details.canEdit}
+          canFeature={canFeature}
+        />
       </div>
       <GiftDetails gift={gift} {...details} />
     </li>
