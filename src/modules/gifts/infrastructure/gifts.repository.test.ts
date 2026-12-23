@@ -77,6 +77,14 @@ test("avisar y arrepentirse nombran solo al regalo", async () => {
   expect(new URL(requests[1].url).searchParams.get("gift_id")).toBe("eq.7");
 });
 
+test("lo que regala una persona se busca en todas las listas", async () => {
+  const { gifts, requests } = await setup();
+  await gifts.findClaimedBy(OTHER_ID);
+  const params = new URL(requests[0].url).searchParams;
+  expect(params.get("gift_claims.person_id")).toBe(`eq.${OTHER_ID}`);
+  expect(params.has("owner_id")).toBe(false);
+});
+
 const ALL = {
   ownerId: OTHER_ID,
   isFeatured: false,

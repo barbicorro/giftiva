@@ -3,7 +3,7 @@ import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { type Cursor, cursorParams, type Page } from "@/core/pagination/page";
 import { fetchJson } from "@/core/tanstack-query/fetch-json";
 
-import type { Gift, GiftsSummary } from "../../domain/gift.entity";
+import type { ClaimedGift, Gift, GiftsSummary } from "../../domain/gift.entity";
 
 export type GiftCriteria = { search: string; categoryIds: string[] };
 
@@ -30,6 +30,12 @@ export const giftsQueryOptions = (ownerId: string, criteria: GiftCriteria) =>
       fetchJson<Page<Gift>>(urlOf(ownerId, criteria, pageParam)),
     initialPageParam: null,
     getNextPageParam: (page) => page.next,
+  });
+
+export const claimedGiftsQueryOptions = () =>
+  queryOptions({
+    queryKey: ["claimed-gifts"],
+    queryFn: () => fetchJson<ClaimedGift[]>("/api/gifts/claimed"),
   });
 
 export const giftsSummaryQueryOptions = (ownerId: string) =>

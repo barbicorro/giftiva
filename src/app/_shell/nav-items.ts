@@ -1,6 +1,7 @@
-import { Gift, House, type LucideIcon, Users } from "lucide-react";
+import { Gift, HandHeart, House, type LucideIcon, Users } from "lucide-react";
 
 import { HOME_PATH } from "@/modules/auth/auth.routes";
+import { CLAIMED_GIFTS_PATH } from "@/modules/gifts/gifts.routes";
 import { PEOPLE_PATH, personPath } from "@/modules/users/users.routes";
 
 export type NavItem = {
@@ -25,6 +26,12 @@ export function navItems(viewerId: string, pathname: string): NavItem[] {
       label: "Gifters",
       icon: Users,
       isCurrent: pathname.startsWith(PEOPLE_PATH) && pathname !== mine,
+    },
+    {
+      href: CLAIMED_GIFTS_PATH,
+      label: "Regalo yo",
+      icon: HandHeart,
+      isCurrent: pathname === CLAIMED_GIFTS_PATH,
     },
     {
       href: mine,

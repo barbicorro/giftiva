@@ -12,7 +12,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | Gifts | Save a photo, price, link, reason and category, then search and filter them. See them as cards or as a list. Feature up to 6 so your friends see them first |
 | Visibility | Show each gift to all your friends, to some of them or to nobody |
 | Surprises | Save an idea for a friend that they never see and plan it with the friends you choose |
-| Claims | Tell the other friends that you will give a gift. The owner of the list sees that someone will give it but not who, and the others stop seeing the price |
+| Claims | Tell the other friends that you will give a gift. The owner of the list sees that someone will give it but not who, and the others stop seeing the price. See all of yours in one page, by person |
 | Copy | Add a gift from the list of a friend to your own list |
 | Friends | See the list of a friend, add a gift idea with your name on it or stop being friends |
 | Dates | See how many days are left until the birthdays of your friends and the events you take part in. Create an event, such as a wedding or Christmas, add a photo and choose who sees it |

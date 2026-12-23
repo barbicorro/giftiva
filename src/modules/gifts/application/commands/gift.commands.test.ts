@@ -31,6 +31,7 @@ function fakes(written: Result<null> = ok(null)) {
   const write = async () => written;
   const gifts = {
     find: vi.fn<GiftsRepository["find"]>(async () => []),
+    findClaimedBy: vi.fn<GiftsRepository["findClaimedBy"]>(async () => []),
     summarize: vi.fn<GiftsRepository["summarize"]>(async () => ({
       total: 0,
       categoryIds: [],

@@ -15,6 +15,7 @@ import {
   type SaveGiftInput,
   saveGift,
 } from "./application/commands/save-gift.command";
+import { listClaimedGifts } from "./application/queries/list-claimed-gifts.query";
 import {
   listGifts,
   type ListGiftsInput,
@@ -28,6 +29,8 @@ export function createGiftsModule(db: SupabaseClient) {
 
   return {
     listGifts: (input: ListGiftsInput) => listGifts({ gifts }, input),
+    listClaimedGifts: (personId: string) =>
+      listClaimedGifts({ gifts }, personId),
     summarizeGifts: (ownerId: string) => summarizeGifts({ gifts }, ownerId),
     saveGift: (input: SaveGiftInput) => saveGift({ gifts, images }, input),
     featureGift: (input: FeatureGiftInput) => featureGift({ gifts }, input),

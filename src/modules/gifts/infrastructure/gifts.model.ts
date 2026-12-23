@@ -1,4 +1,9 @@
-import type { Gift, GiftInput, Visibility } from "../domain/gift.entity";
+import type {
+  ClaimedGift,
+  Gift,
+  GiftInput,
+  Visibility,
+} from "../domain/gift.entity";
 
 export type GiftRow = {
   id: string;
@@ -37,6 +42,13 @@ export const toGift = (row: GiftRow): Gift => ({
   isFeatured: row.is_featured,
   isClaimed: row.is_claimed,
   claimedBy: row.claimed_by,
+});
+
+export type ClaimedGiftRow = GiftRow & { owner_id: string };
+
+export const toClaimedGift = (row: ClaimedGiftRow): ClaimedGift => ({
+  ...toGift(row),
+  ownerId: row.owner_id,
 });
 
 export const toGiftRow = ({ photoPath, categoryId, ...gift }: GiftInput) => ({

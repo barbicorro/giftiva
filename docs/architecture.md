@@ -110,6 +110,7 @@ The login, sign-up and accept invitation forms use `RedirectForm` because they e
 | `/fechas` | Birthdays of your friends and your events. Events are created and edited here |
 | `/personas` | Your friends |
 | `/personas/[id]` | The gifts of a friend or your own and what to know about them. `?nuevo` opens the form for a new gift in that list |
+| `/regalo-yo` | The gifts you said you will give, grouped by person |
 | `/configuracion` | Form to edit your profile, with a live preview of your paper |
 | `/registro` | Sign-up page for someone without an invitation |
 | `/invitacion/[codigo]` | Sign-up page for an invitation link, or a button to accept it with an open session |

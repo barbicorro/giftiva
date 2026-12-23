@@ -54,6 +54,15 @@ test("avisa que la sesión venció cuando la base la rechaza", async () => {
   expect(await add(db)).toEqual({ ok: false, error: EXPIRED });
 });
 
+test("si alguien llegó antes, lo dice con las palabras de quien llama", async () => {
+  const { db } = await signedIn(dbError(409));
+  const write = () => db.from("things").insert({ label: "x" }).select("id");
+  expect(await writeRow(db, write, "Ya está.")).toEqual({
+    ok: false,
+    error: "Ya está.",
+  });
+});
+
 test("un fallo de la base se registra pero no se muestra", async () => {
   const logged = vi.spyOn(console, "error").mockImplementation(() => {});
   const { db } = await signedIn(dbError(400));

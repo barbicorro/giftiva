@@ -1,7 +1,7 @@
 import type { Cursor } from "@/core/pagination/page";
 import type { Result } from "@/core/result";
 
-import type { Gift, GiftInput, GiftsSummary } from "./gift.entity";
+import type { ClaimedGift, Gift, GiftInput, GiftsSummary } from "./gift.entity";
 
 export type GiftsFilter = {
   ownerId: string;
@@ -17,6 +17,8 @@ export type GiftsFilter = {
 export interface GiftsRepository {
   /** De lo más nuevo a lo más viejo. */
   find(filter: GiftsFilter): Promise<Gift[]>;
+  /** Lo que esa persona avisó que regala, de cualquier lista. */
+  findClaimedBy(personId: string): Promise<ClaimedGift[]>;
   summarize(ownerId: string): Promise<GiftsSummary>;
   findPhotoPath(id: string): Promise<string | null>;
   create(ownerId: string, input: GiftInput): Promise<Result<null>>;

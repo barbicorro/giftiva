@@ -4,12 +4,20 @@ import { olderThan } from "@/core/supabase/older-than";
 import { readRows, writeRow } from "@/core/supabase/rows";
 
 import type { GiftsRepository } from "../domain/gifts-repository.interface";
-import { GIFT_COLUMNS, type GiftRow, toGift, toGiftRow } from "./gifts.model";
+import {
+  type ClaimedGiftRow,
+  GIFT_COLUMNS,
+  type GiftRow,
+  toClaimedGift,
+  toGift,
+  toGiftRow,
+} from "./gifts.model";
 
 const TABLE = "gifts";
 const CLAIMS_TABLE = "gift_claims";
 /** `writeRow` cuenta las filas por su id. */
 const CLAIM_ID = "id:gift_id";
+const ALREADY_CLAIMED = "Otra persona ya lo va a regalar.";
 
 type GiftsSummaryRow = { total: number; category_ids: string[] };
 
@@ -37,6 +45,16 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
       if (categoryIds.length > 0) query = query.in("category_id", categoryIds);
       if (before) query = query.or(olderThan(before));
       return (await readRows<GiftRow>(query)).map(toGift);
+    },
+
+    async findClaimedBy(personId) {
+      const rows = await readRows<ClaimedGiftRow>(
+        table()
+          .select(`${GIFT_COLUMNS}, owner_id, ${CLAIMS_TABLE}!inner()`)
+          .eq(`${CLAIMS_TABLE}.person_id`, personId)
+          .order("created_at", { ascending: false }),
+      );
+      return rows.map(toClaimedGift);
     },
 
     async summarize(ownerId) {
@@ -71,7 +89,11 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
       ),
 
     claim: (id) =>
-      writeRow(db, () => claims().insert({ gift_id: id }).select(CLAIM_ID)),
+      writeRow(
+        db,
+        () => claims().insert({ gift_id: id }).select(CLAIM_ID),
+        ALREADY_CLAIMED,
+      ),
     release: (id) =>
       writeRow(db, () => claims().delete().eq("gift_id", id).select(CLAIM_ID)),
 

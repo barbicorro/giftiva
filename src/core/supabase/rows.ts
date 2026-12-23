@@ -9,6 +9,7 @@ export const MISSING = "Ese elemento ya no existe o no es tuyo.";
 export const FAILED = "No se pudo guardar. Probá de nuevo.";
 
 const UNAUTHORIZED = 401;
+const CONFLICT = 409;
 
 type Answer<T> = {
   data: T[] | null;
@@ -29,12 +30,15 @@ export async function readRows<T>(query: PromiseLike<Answer<T>>): Promise<T[]> {
 export async function writeRow(
   db: SupabaseClient,
   run: () => PromiseLike<Answer<{ id: string }>>,
+  /** Lo que se dice si alguien llegó antes a algo que no se repite. */
+  conflict = FAILED,
 ): Promise<Result<null>> {
   if (!(await getUserId(db))) return fail(EXPIRED);
 
   const { data, error, status } = await run();
   if (error) {
     if (status === UNAUTHORIZED) return fail(EXPIRED);
+    if (status === CONFLICT) return fail(conflict);
     console.error("No se pudo guardar:", error.message);
     return fail(FAILED);
   }

@@ -12,6 +12,7 @@ test.each([
   ["/personas", ["Gifters"]],
   ["/personas/beto", ["Gifters"]],
   ["/personas/ana", ["Mi lista"]],
+  ["/regalo-yo", ["Regalo yo"]],
   ["/configuracion", []],
 ])("en %s marca %j", (pathname, labels) => {
   expect(currentAt(pathname)).toEqual(labels);

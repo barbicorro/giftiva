@@ -55,3 +55,6 @@ export type GiftsSummary = { total: number; categoryIds: string[] };
 export type GiftTemplate = Partial<
   Pick<Gift, "name" | "url" | "price" | "photoPath" | "categoryId">
 >;
+
+/** Alguien lo va a regalar, y hace falta saber a quién. */
+export type ClaimedGift = Gift & { ownerId: string };

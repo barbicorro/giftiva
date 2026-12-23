@@ -8,6 +8,7 @@ import { createEventsModule } from "@/modules/events/events.module";
 import { feedQueryOptions } from "@/modules/feed";
 import { createFeedModule } from "@/modules/feed/feed.module";
 import {
+  claimedGiftsQueryOptions,
   EVERY_GIFT,
   giftsQueryOptions,
   giftsSummaryQueryOptions,
@@ -27,6 +28,16 @@ export const prefetchCategories = (client: QueryClient, db: SupabaseClient) =>
   client.fetchQuery({
     ...categoriesQueryOptions(),
     queryFn: createCategoriesModule(db).listCategories,
+  });
+
+export const prefetchClaimedGifts = (
+  client: QueryClient,
+  db: SupabaseClient,
+  viewerId: string,
+) =>
+  client.fetchQuery({
+    ...claimedGiftsQueryOptions(),
+    queryFn: () => createGiftsModule(db).listClaimedGifts(viewerId),
   });
 
 export const prefetchCommonFriends = (
