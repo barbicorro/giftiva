@@ -122,7 +122,6 @@ test.each([
   ["/api/keep-awake", false],
   ["/manifest.webmanifest", false],
   ["/sw.js", false],
-  ["/offline.html", false],
   ["/icon/192", false],
   ["/apple-icon", false],
 ])("la revisión de sesión en %s: %s", (url, expected) => {

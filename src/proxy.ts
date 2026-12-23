@@ -61,6 +61,6 @@ function redirectTo(
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|api/keep-awake|favicon.ico|icon|apple-icon|manifest.webmanifest|sw.js|offline.html).*)",
+    "/((?!_next/static|_next/image|api/keep-awake|favicon.ico|icon|apple-icon|manifest.webmanifest|sw.js).*)",
   ],
 };

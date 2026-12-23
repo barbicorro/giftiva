@@ -123,9 +123,9 @@ The feed reads the `activity` view and it joins gifts, tastes and new people. Th
 
 ## Installed app
 
-`src/app/manifest.ts` describes the app for the phone, with its icons and shortcuts. `public/sw.js` is the service worker, and it only shows `public/offline.html` when a page opens without a connection.
+`src/app/manifest.ts` describes the app for the phone, with its icons and shortcuts. `public/sw.js` is the service worker, and it only shows its own screen when a page opens without a connection.
 
-It does not store pages, data or photos. They depend on the session, and they would stay on the phone after signing out. After a change to `offline.html`, raise the number of `CACHE` in `sw.js` so phones download it again.
+It does not store pages, data or photos. They depend on the session, and they would stay on the phone after signing out. That screen is inside `sw.js`, so phones update it by themselves when it changes.
 
 ## Friends and visibility
 
