@@ -102,7 +102,7 @@ To add a pattern, add it to `PATTERNS` and draw its tile in `src/shared/ui/artwo
 
 Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title.
 
-`CARD_GRID` sets the columns of every cards view, with one on a phone, two on a tablet and three on a desktop. The list is the compact view. On a phone it only keeps the photo, category, name, price and who gives it.
+`CARD_GRID` sets the columns of every cards view, with one on a phone, two on a tablet and three from 1280 px, because a tablet on its side is 1024 px or more. The list is the compact view. On a phone it only keeps the photo, category, name, price and who gives it.
 
 `ViewToggle` switches the feed and the gifts between cards and a list. `useViewMode` reads the choice, and a cookie keeps it so the server renders the right view from the start.
 
