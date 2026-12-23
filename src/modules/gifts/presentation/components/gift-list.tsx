@@ -36,12 +36,14 @@ const LAYOUTS: Record<ViewMode, Layout> = {
     details: "row-span-7 grid grid-cols-1 grid-rows-subgrid",
     actions: "absolute top-1.5 right-1.5 flex rounded-full bg-white shadow-sm",
   },
+  // En pantallas angostas el texto no entra al lado de la foto, y va abajo.
   list: {
     list: "divide-y divide-line/30",
-    item: "flex gap-4 py-4",
-    photo: "w-24 flex-none self-start sm:w-32",
+    item: "flex gap-4 py-4 max-[24rem]:flex-col max-[24rem]:gap-3",
+    photo: "w-24 flex-none self-start sm:w-32 max-[24rem]:w-full",
     details: "min-w-0 flex-1",
-    actions: "-mt-2 -mr-2 flex flex-none flex-col self-start",
+    actions:
+      "-mt-2 -mr-2 flex flex-none flex-col self-start max-[24rem]:absolute max-[24rem]:top-5.5 max-[24rem]:right-1.5 max-[24rem]:m-0 max-[24rem]:flex-row max-[24rem]:rounded-full max-[24rem]:bg-white max-[24rem]:shadow-sm",
   },
 };
 

@@ -6,7 +6,7 @@ import { useAddGift } from "@/modules/gifts";
 import type { NavItem } from "./nav-items";
 
 const TAB =
-  "flex h-17 flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold text-ink-soft aria-[current]:text-paper";
+  "flex h-17 flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold whitespace-nowrap text-ink-soft min-[24rem]:text-xs aria-[current]:text-paper";
 
 /** La barra de abajo, solo en el celular. */
 export function TabBar({ items }: { items: NavItem[] }) {

@@ -29,7 +29,7 @@ export function navItems(viewerId: string, pathname: string): NavItem[] {
     },
     {
       href: CLAIMED_GIFTS_PATH,
-      label: "Regalo yo",
+      label: "Por regalar",
       icon: HandHeart,
       isCurrent: pathname === CLAIMED_GIFTS_PATH,
     },

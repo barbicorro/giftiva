@@ -1,6 +1,6 @@
 import { personPath } from "@/modules/users";
 
-export const CLAIMED_GIFTS_PATH = "/regalo-yo";
+export const CLAIMED_GIFTS_PATH = "/por-regalar";
 
 /** Abre la hoja para sumar un regalo a la lista que está en pantalla. */
 export const NEW_GIFT_PARAM = "nuevo";
