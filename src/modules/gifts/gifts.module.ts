@@ -23,6 +23,8 @@ import {
 import { summarizeGifts } from "./application/queries/summarize-gifts.query";
 import { createGiftsRepository } from "./infrastructure/gifts.repository";
 
+export { parseGiftsPage } from "./application/schemas/gifts-page.schema";
+
 export function createGiftsModule(db: SupabaseClient) {
   const gifts = createGiftsRepository(db);
   const images = createImageStore(db);

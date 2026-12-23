@@ -5,6 +5,8 @@ import { createInvitation } from "./application/commands/create-invitation.comma
 import { findInvitation } from "./application/queries/find-invitation.query";
 import { createInvitationsRepository } from "./infrastructure/invitations.repository";
 
+export { parseInvitationCode } from "./application/schemas/invitation-code.schema";
+
 export function createInvitationsModule(db: SupabaseClient) {
   const invitations = createInvitationsRepository(db);
 

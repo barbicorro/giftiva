@@ -1,8 +1,6 @@
 export { personPath } from "./users.routes";
-export {
-  PERSON_NAME_MAX_LENGTH,
-  personName,
-} from "./application/schemas/person-name.schema";
+export { personName } from "./application/schemas/person-name.schema";
+export { PERSON_NAME_MAX_LENGTH } from "./domain/user.entity";
 export { AboutNotes } from "./presentation/components/about-notes";
 export { BirthdayInfo } from "./presentation/components/birthday-info";
 export { FriendMenu } from "./presentation/components/friend-menu";

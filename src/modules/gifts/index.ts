@@ -1,5 +1,4 @@
 export { giftPath, newGiftPath } from "./gifts.routes";
-export { parseGiftsPage } from "./application/schemas/gifts-page.schema";
 export { GiftBox } from "./presentation/components/gift-box";
 export { SurpriseTag } from "./presentation/components/surprise-tag";
 export { GiftSummary } from "./presentation/components/gift-summary";

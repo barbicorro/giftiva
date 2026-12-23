@@ -7,10 +7,9 @@ import { PATTERNS } from "@/shared/theme/patterns";
 import { THEMES } from "@/shared/theme/theme";
 
 import type { Sizes } from "../../domain/sizes";
+import { SIZE_MAX_LENGTH } from "../../domain/user.entity";
 import { birthday } from "./birthday.schema";
 import { personName } from "./person-name.schema";
-
-export const SIZE_MAX_LENGTH = 20;
 
 export type SettingsInput = {
   name: string;

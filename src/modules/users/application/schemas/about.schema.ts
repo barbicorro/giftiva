@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Result } from "@/core/result";
 import { optionalText, parseWith, textField } from "@/core/validation";
 
-export const ABOUT_MAX_LENGTH = 1000;
+import { ABOUT_MAX_LENGTH } from "../../domain/user.entity";
 
 const aboutSchema = z.object({
   about: optionalText(

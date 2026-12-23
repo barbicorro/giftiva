@@ -8,12 +8,14 @@ import {
   textField,
 } from "@/core/validation";
 
-import type { EventInput } from "../../domain/event.entity";
+import {
+  EVENT_DATE_MAX,
+  EVENT_DATE_MIN,
+  EVENT_DESCRIPTION_MAX_LENGTH,
+  EVENT_NAME_MAX_LENGTH,
+  type EventInput,
+} from "../../domain/event.entity";
 
-export const EVENT_NAME_MAX_LENGTH = 60;
-export const EVENT_DESCRIPTION_MAX_LENGTH = 200;
-export const EVENT_DATE_MIN = "2000-01-01";
-export const EVENT_DATE_MAX = "2100-12-31";
 const GUESTS_MAX = 100;
 const BAD_DATE = "Elegí una fecha válida.";
 const BAD_GUEST = "Elegí a los participantes de la lista.";

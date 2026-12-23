@@ -5,8 +5,7 @@ import { parseWith, textField } from "@/core/validation";
 import { personName } from "@/modules/users";
 
 import type { NewAccount } from "../../domain/auth-gateway.interface";
-
-export const PASSWORD_MIN_LENGTH = 8;
+import { PASSWORD_MIN_LENGTH } from "../../domain/password";
 
 const signUpSchema = z.object({
   name: personName,

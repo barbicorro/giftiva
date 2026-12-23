@@ -4,19 +4,17 @@ import { Field, Input } from "@/shared/ui/forms/field";
 import { IconPicker } from "@/shared/ui/forms/icon-picker";
 import { Sheet } from "@/shared/ui/overlays/sheet";
 
-import { LIKE_MAX_LENGTH } from "../../application/schemas/like.schema";
-import type { Like } from "../../domain/like.entity";
+import { type Like, LIKE_MAX_LENGTH } from "../../domain/like.entity";
 import { useDeleteLike } from "../hooks/use-delete-like";
 import { useSaveLike } from "../hooks/use-save-like";
 
 type LikeFormProps = {
-  ownerId: string;
   like: Like | null;
   onClose: () => void;
 };
 
-export function LikeForm({ ownerId, like, onClose }: LikeFormProps) {
-  const save = useSaveLike(ownerId, like?.id ?? null);
+export function LikeForm({ like, onClose }: LikeFormProps) {
+  const save = useSaveLike(like?.id ?? null);
   const remove = useDeleteLike();
 
   return (

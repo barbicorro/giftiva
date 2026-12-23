@@ -4,9 +4,8 @@ import { ok, type Result } from "@/core/result";
 import { parseWith, requiredText, textField } from "@/core/validation";
 
 import type { IconChange } from "../../domain/icon-change";
+import { LIKE_MAX_LENGTH } from "../../domain/like.entity";
 import { parseIconChange } from "./icon-change.schema";
-
-export const LIKE_MAX_LENGTH = 60;
 
 const likeSchema = z.object({
   label: requiredText(

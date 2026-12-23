@@ -94,7 +94,7 @@ If the Supabase CLI cannot find Colima, set `DOCKER_HOST` to the socket that `co
 | Path | What it has |
 | --- | --- |
 | `src/app/` | Routes, pages and the read API |
-| `src/modules/` | One module each for auth, users, gifts, categories, likes, feed and invitations |
+| `src/modules/` | One module each for auth, users, gifts, events, categories, likes, feed and invitations |
 | `src/shared/` | Components, styles and hooks that every module uses |
 | `src/core/` | Supabase, TanStack Query, images and validation |
 | `supabase/` | Migrations with their tests, local config and test data |

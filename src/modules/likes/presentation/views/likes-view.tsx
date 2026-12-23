@@ -32,11 +32,7 @@ export function LikesView({ ownerId, isMine }: LikesViewProps) {
         onEdit={(like) => setEditing({ like })}
       />
       {editing && (
-        <LikeForm
-          ownerId={ownerId}
-          like={editing.like}
-          onClose={() => setEditing(null)}
-        />
+        <LikeForm like={editing.like} onClose={() => setEditing(null)} />
       )}
     </InfoBlock>
   );

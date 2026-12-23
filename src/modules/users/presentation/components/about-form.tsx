@@ -3,7 +3,7 @@
 import { CountedTextarea } from "@/shared/ui/forms/field";
 import { Sheet } from "@/shared/ui/overlays/sheet";
 
-import { ABOUT_MAX_LENGTH } from "../../application/schemas/about.schema";
+import { ABOUT_MAX_LENGTH } from "../../domain/user.entity";
 import { useSaveAbout } from "../hooks/use-save-about";
 
 type AboutFormProps = { about: string; onClose: () => void };

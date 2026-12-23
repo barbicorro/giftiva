@@ -1,8 +1,8 @@
 import { requiredText } from "@/core/validation";
-
-export const PERSON_NAME_MAX_LENGTH = 60;
-
 /** El nombre de una persona, al crear la cuenta y al cambiarlo. */
+
+import { PERSON_NAME_MAX_LENGTH } from "../../domain/user.entity";
+
 export const personName = requiredText(
   PERSON_NAME_MAX_LENGTH,
   "Escribí tu nombre.",

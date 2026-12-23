@@ -8,11 +8,14 @@ import {
   textField,
 } from "@/core/validation";
 
-import { type GiftInput, VISIBILITIES } from "../../domain/gift.entity";
+import {
+  GIFT_NAME_MAX_LENGTH,
+  GIFT_REASON_MAX_LENGTH,
+  type GiftInput,
+  VISIBILITIES,
+} from "../../domain/gift.entity";
 
-export const GIFT_NAME_MAX_LENGTH = 120;
 const URL_MAX = 2000;
-export const GIFT_REASON_MAX_LENGTH = 500;
 const BAD_LINK = "El link no es válido.";
 const LONG_LINK = "El link es muy largo.";
 /** Como se escribe acá: el punto separa los miles y la coma, los centavos. */

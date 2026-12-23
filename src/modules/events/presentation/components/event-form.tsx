@@ -9,12 +9,12 @@ import { PhotoPicker } from "@/shared/ui/forms/photo-picker";
 import { Sheet } from "@/shared/ui/overlays/sheet";
 
 import {
+  type CalendarEvent,
   EVENT_DATE_MAX,
   EVENT_DATE_MIN,
   EVENT_DESCRIPTION_MAX_LENGTH,
   EVENT_NAME_MAX_LENGTH,
-} from "../../application/schemas/event.schema";
-import type { CalendarEvent } from "../../domain/event.entity";
+} from "../../domain/event.entity";
 import { useDeleteEvent } from "../hooks/use-delete-event";
 import { useSaveEvent } from "../hooks/use-save-event";
 import { GuestsField } from "./guests-field";

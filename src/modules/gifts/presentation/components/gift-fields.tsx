@@ -3,10 +3,11 @@ import { Field, Input, Textarea } from "@/shared/ui/forms/field";
 import { PhotoPicker } from "@/shared/ui/forms/photo-picker";
 
 import {
+  type Gift,
   GIFT_NAME_MAX_LENGTH,
   GIFT_REASON_MAX_LENGTH,
-} from "../../application/schemas/gift.schema";
-import type { Gift, GiftTemplate } from "../../domain/gift.entity";
+  type GiftTemplate,
+} from "../../domain/gift.entity";
 import type { ListContext } from "../describe-audience";
 import { priceToText } from "../format-price";
 import { AudienceFields } from "./audience-fields";

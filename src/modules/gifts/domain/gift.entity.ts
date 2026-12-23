@@ -58,3 +58,7 @@ export type GiftTemplate = Partial<
 
 /** Alguien lo va a regalar, y hace falta saber a quién. */
 export type ClaimedGift = Gift & { ownerId: string };
+
+/** Los mismos topes que tiene la base. */
+export const GIFT_NAME_MAX_LENGTH = 120;
+export const GIFT_REASON_MAX_LENGTH = 500;

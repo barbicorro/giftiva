@@ -2,6 +2,9 @@
   "name": "giftiva",
   "version": "0.2.0",
   "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "packageManager": "pnpm@12.15.0",
   "engines": {
     "node": ">=24"

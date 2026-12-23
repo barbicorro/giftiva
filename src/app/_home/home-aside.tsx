@@ -1,5 +1,3 @@
-"use client";
-
 import { NearDatesView } from "@/modules/events";
 
 import { FriendsPanel } from "./friends-panel";

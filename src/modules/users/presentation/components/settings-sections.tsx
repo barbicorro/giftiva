@@ -5,9 +5,11 @@ import { Field, Input } from "@/shared/ui/forms/field";
 import { PhotoPicker } from "@/shared/ui/forms/photo-picker";
 import { PageTitle } from "@/shared/ui/layout/page-title";
 
-import { PERSON_NAME_MAX_LENGTH } from "../../application/schemas/person-name.schema";
-import { SIZE_MAX_LENGTH } from "../../application/schemas/settings.schema";
 import { type Sizes, SIZES } from "../../domain/sizes";
+import {
+  PERSON_NAME_MAX_LENGTH,
+  SIZE_MAX_LENGTH,
+} from "../../domain/user.entity";
 import { SIZES_ANCHOR } from "../../users.routes";
 import type { ThemedUser } from "../themed-user";
 import { ColorPicker } from "./color-picker";

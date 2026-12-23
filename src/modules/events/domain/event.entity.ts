@@ -18,3 +18,9 @@ export type CalendarEvent = {
 export type EventInput = Omit<CalendarEvent, "id" | "ownerId" | "photoPath"> & {
   photoPath?: string | null;
 };
+
+/** Los mismos topes que tiene la base. */
+export const EVENT_NAME_MAX_LENGTH = 60;
+export const EVENT_DESCRIPTION_MAX_LENGTH = 200;
+export const EVENT_DATE_MIN = "2000-01-01";
+export const EVENT_DATE_MAX = "2100-12-31";

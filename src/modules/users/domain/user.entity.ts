@@ -16,3 +16,8 @@ export type User = {
 };
 
 export type ProfileChanges = Partial<Omit<User, "id">>;
+
+/** Los mismos topes que tiene la base. */
+export const ABOUT_MAX_LENGTH = 1000;
+export const PERSON_NAME_MAX_LENGTH = 60;
+export const SIZE_MAX_LENGTH = 20;

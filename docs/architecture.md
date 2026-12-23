@@ -16,7 +16,7 @@ flowchart LR
 | `src/app` | Routes, pages, providers, the read API and the session check | Builds pages from modules |
 | `src/modules` | One module per topic | Imports another module only through its `index.ts` |
 | `src/shared` | UI, styles, theme and hooks | Never imports a module or the database |
-| `src/core` | Supabase, TanStack Query, images, validation and `Result` | Depends on no other layer |
+| `src/core` | Supabase, TanStack Query, images, calendar, pagination, validation and `Result` | Depends on no other layer |
 
 There is no `lib` or `utils` folder because those names accept anything. Each folder is named after what it does, and code that only one module or layer uses stays there. `src/core` keeps only what several layers or modules need. If something is part of the interface it goes in `src/shared`, and otherwise in `src/core`.
 
@@ -24,7 +24,7 @@ There is no `lib` or `utils` folder because those names accept anything. Each fo
 
 ```text
 modules/gifts/
-  domain/          entities and the repository interface
+  domain/          entities, their limits and the repository interface
   application/     commands, queries and schemas
   infrastructure/  row model and Supabase repository
   presentation/    actions, hooks, components and views
@@ -33,7 +33,9 @@ modules/gifts/
   index.ts         public API for the browser
 ```
 
-`domain` depends only on `core`. `application` uses the interfaces from `domain`, so its tests run without a database. `presentation` reaches the database only through the actions and the read API. `index.ts` never exports actions, infrastructure or the `*.module` file because browser code can import it.
+`domain` depends only on `core`. `application` uses the interfaces from `domain`, so its tests run without a database. `presentation` reaches the database only through the actions and the read API. `index.ts` never exports actions, infrastructure or the `*.module` file because browser code can import it. A limit that a form also needs, such as the length of a name, is in `domain` so the browser does not download zod.
+
+`presentation` also has pure functions that prepare data for the screen, such as `describeGift` and `datesFrom`. They are there and not in `application` because they use names, colors and texts of the interface.
 
 ## Reads
 
@@ -133,7 +135,7 @@ Whoever added a gift always sees it, and so does the owner of the list unless `i
 
 A surprise exists only in the list of someone else. The policy hides it from the owner, so it is also missing from their feed and their gift count. The form offers only friends in common because the others could not open the list. `describeAudience` writes who sees each gift with their names, and `AudienceBadge` shows it on the photo of the gift.
 
-A friend can say that they will give a gift. The claim is in `gift_claims` and not in `gifts`, because the owner reads the row of the gift. Its policy hides every claim from the owner. `is_claimed()` ignores that policy, so the owner knows that someone will give the gift and does not buy it. `claimed_by()` follows the policy, so the owner never knows who. For the other friends, `describeGift` and the `activity` view leave out the price of a claimed gift. The API still returns it, because it is a courtesy and not a secret.
+A friend can say that they will give a gift. The claim is in `gift_claims` and not in `gifts`, because the owner reads the row of the gift. Its policy hides every claim from the owner, and from a friend of the owner who is not a friend of whoever made it. `is_claimed()` ignores that policy, so the owner knows that someone will give the gift and does not buy it. `claimed_by()` follows the policy, so the owner never knows who. If the gift stops being visible to whoever claimed it, a trigger releases the claim. For the other friends, `describeGift` and the `activity` view leave out the price of a claimed gift. The API still returns it, because it is a courtesy and not a secret.
 
 A copied gift gets its own copy of the photo. Each photo belongs to one row, and the app deletes the photo with that row.
 
