@@ -44,7 +44,7 @@ export function PostCard(props: PostCardProps) {
       <div className={layout.picture}>{picture}</div>
       <div className="min-w-0">
         {eyebrow}
-        <h2 className="text-xl leading-tight font-bold wrap-anywhere">
+        <h2 className="text-lg leading-tight font-bold wrap-anywhere">
           <span className="line-clamp-3">{title}</span>
         </h2>
         {children}

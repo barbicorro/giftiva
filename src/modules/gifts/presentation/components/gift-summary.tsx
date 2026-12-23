@@ -9,13 +9,15 @@ type GiftPriceProps = {
 export function GiftPrice({ price, hasPrice }: GiftPriceProps) {
   if (price === null && hasPrice) return null;
   const text = price === null ? "Sin precio" : formatPrice(price);
-  return <p className="text-xl leading-snug font-bold">{text}</p>;
+  return (
+    <p className="mt-1 text-base leading-snug font-bold text-paper">{text}</p>
+  );
 }
 
 export function GiftReason({ reason }: { reason: string | null }) {
   if (!reason) return null;
   return (
-    <p className="mt-0.5 text-sm whitespace-pre-line text-ink-soft wrap-anywhere">
+    <p className="mt-1 text-sm whitespace-pre-line text-ink-soft wrap-anywhere">
       {reason}
     </p>
   );
