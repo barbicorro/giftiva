@@ -18,7 +18,7 @@ export function WrappedCard({ title, note, children }: WrappedCardProps) {
   return (
     <main
       style={themeStyle(theme)}
-      className="relative grid min-h-dvh flex-1 place-items-center overflow-hidden px-5 pt-[calc(2.5rem+env(safe-area-inset-top))] pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
+      className="relative flex min-h-dvh flex-1 flex-col items-center justify-center overflow-hidden px-5 py-3"
     >
       <meta name="theme-color" content={theme.paper} />
       <WrappingPaper theme={theme} />
@@ -26,24 +26,25 @@ export function WrappedCard({ title, note, children }: WrappedCardProps) {
         aria-hidden="true"
         className="absolute inset-y-0 left-1/2 w-10.5 -translate-x-1/2 bg-ribbon"
       />
-      <div className="relative w-full max-w-sm">
+      {/* El moño ocupa el alto que sobra: se achica antes de que haya scroll. */}
+      <div className="relative -mb-4 max-h-44 min-h-6 w-full flex-1">
         <Bow
           color={theme.ribbon}
           tail={theme.ribbonDark}
-          className="mx-auto -mb-5 size-44"
+          className="absolute inset-0 size-full"
         />
-        <div className="relative rounded-panel bg-white px-6 pt-8.5 pb-7">
-          <div className="mb-6.5 text-center text-balance">
-            <p className="text-5xl leading-none text-paper">
-              <Logo ribbon="white" />
-            </p>
-            <h1 className="mt-5 text-xl leading-snug font-bold wrap-anywhere">
-              {title}
-            </h1>
-            <p className="mt-1 text-ink-soft">{note}</p>
-          </div>
-          {children}
+      </div>
+      <div className="relative w-full max-w-sm rounded-panel bg-white p-6">
+        <div className="mb-4 text-center text-balance">
+          <p className="text-4xl leading-none text-paper">
+            <Logo ribbon="white" />
+          </p>
+          <h1 className="mt-3 text-xl leading-snug font-bold wrap-anywhere">
+            {title}
+          </h1>
+          <p className="text-ink-soft">{note}</p>
         </div>
+        {children}
       </div>
     </main>
   );

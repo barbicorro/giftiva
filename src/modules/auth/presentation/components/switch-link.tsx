@@ -5,7 +5,7 @@ type SwitchLinkProps = { question: string; label: string; href: string };
 /** Lleva de entrar a crear la cuenta, y al revés. */
 export function SwitchLink({ question, label, href }: SwitchLinkProps) {
   return (
-    <p className="mt-4 text-center text-ink-soft">
+    <p className="mt-1 text-center text-ink-soft">
       {question}{" "}
       <Link
         href={href}
