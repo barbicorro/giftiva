@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Figtree } from "next/font/google";
+import { Figtree, Poppins } from "next/font/google";
 
 import "@/shared/styles/globals.css";
 
 import { Providers } from "./providers";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
-const caprasimo = Caprasimo({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-caprasimo",
+  weight: "800",
+  variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${figtree.variable} ${caprasimo.variable} antialiased`}
+      className={`${figtree.variable} ${poppins.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <Providers>{children}</Providers>
