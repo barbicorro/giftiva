@@ -1,13 +1,9 @@
 import type { MetadataRoute } from "next";
 
 import { HOME_PATH } from "@/modules/auth/auth.routes";
-import { DATES_PATH } from "@/modules/events/events.routes";
-import {
-  ADD_GIFT_PARAM,
-  CLAIMED_GIFTS_PATH,
-} from "@/modules/gifts/gifts.routes";
 
 import { ICON_SIZES } from "./icon-sizes";
+import { SHORTCUT_ICON_SIZE, SHORTCUTS } from "./shortcuts";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -34,10 +30,16 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose,
       })),
     ),
-    shortcuts: [
-      { name: "Agregar regalo", url: `${HOME_PATH}?${ADD_GIFT_PARAM}` },
-      { name: "Por regalar", url: CLAIMED_GIFTS_PATH },
-      { name: "Fechas", url: DATES_PATH },
-    ],
+    shortcuts: SHORTCUTS.map(({ id, name, url }) => ({
+      name,
+      url,
+      icons: [
+        {
+          src: `/icon-shortcut/${id}`,
+          sizes: `${SHORTCUT_ICON_SIZE}x${SHORTCUT_ICON_SIZE}`,
+          type: "image/png",
+        },
+      ],
+    })),
   };
 }
