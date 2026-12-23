@@ -15,7 +15,7 @@ export function PeopleView({ viewerId, action }: PeopleViewProps) {
   return (
     <div className="page-width py-7 lg:py-10">
       <div className="flex items-center justify-between gap-4">
-        <PageTitle>Amigos</PageTitle>
+        <PageTitle>Gifters</PageTitle>
         {action}
       </div>
       <ul className="mt-8 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">

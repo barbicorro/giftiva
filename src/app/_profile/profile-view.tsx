@@ -15,7 +15,7 @@ import { ButtonLink } from "@/shared/ui/actions/button-link";
 
 import { AboutPerson } from "./about-person";
 
-const ABOUT_MINE = "Acá miran tus amigos cuando no saben qué regalarte.";
+const ABOUT_MINE = "Acá miran tus gifters cuando no saben qué regalarte.";
 const ABOUT_THEIRS = "Ideas para cuando no sepas qué regalarle.";
 
 type ProfileViewProps = { personId: string; viewerId: string };

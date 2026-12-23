@@ -6,7 +6,7 @@ import { SwitchLink } from "../components/switch-link";
 
 const WELCOME = {
   title: "Empezá tu lista de deseos.",
-  note: "Agregá tus favoritos y compartilos con tus amigos.",
+  note: "Agregá tus favoritos y compartilos con tus gifters.",
 };
 
 const invitedBy = (name: string) => ({

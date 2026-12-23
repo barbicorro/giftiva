@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Giftiva",
     short_name: "Giftiva",
-    description: "Armá tu lista y compartila con tus amigos.",
+    description: "Armá tu lista y compartila con tus gifters.",
     lang: "es",
     start_url: "/",
     display: "standalone",

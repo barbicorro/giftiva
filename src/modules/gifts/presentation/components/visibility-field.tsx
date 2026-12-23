@@ -23,7 +23,7 @@ type VisibilityFieldProps = {
 export function VisibilityField(props: VisibilityFieldProps) {
   const { ownerName, value: selected, onChange } = props;
   const labels: Record<Visibility, string> = {
-    friends: ownerName ? `Los amigos de ${ownerName}` : "Todos mis amigos",
+    friends: ownerName ? `Los gifters de ${ownerName}` : "Todos mis gifters",
     chosen: "Solo los que elija",
     private: "Nadie más",
   };

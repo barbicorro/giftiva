@@ -26,12 +26,12 @@ export function FriendMenu({ friend }: { friend: User }) {
           onClick={() => setAsking(true)}
         >
           <UserMinus aria-hidden="true" className="size-5" />
-          Dejar de ser amigos
+          Dejar de ser gifters
         </button>
       </Menu>
       {asking && (
         <ConfirmDialog
-          title={`¿Dejar de ser amigos con ${friend.name}?`}
+          title={`¿Dejar de ser gifters con ${friend.name}?`}
           note="Ninguno va a ver la lista del otro. Para volver, hace falta una invitación."
           confirmLabel="Dejar"
           pendingLabel="Dejando…"

@@ -22,7 +22,7 @@ export function navItems(viewerId: string, pathname: string): NavItem[] {
     },
     {
       href: PEOPLE_PATH,
-      label: "Amigos",
+      label: "Gifters",
       icon: Users,
       isCurrent: pathname.startsWith(PEOPLE_PATH) && pathname !== mine,
     },

@@ -19,10 +19,10 @@ const list = new Intl.ListFormat("es", { type: "conjunction" });
 
 function everyFriend(isSurprise: boolean, context: ListContext): string {
   const { owner, viewerId } = context;
-  if (owner.id === viewerId) return "Lo ven todos tus amigos";
+  if (owner.id === viewerId) return "Lo ven todos tus gifters";
   return isSurprise
-    ? `Lo ven los amigos de ${owner.name}, pero ${owner.name} no`
-    : `Lo ven ${owner.name} y todos sus amigos`;
+    ? `Lo ven los gifters de ${owner.name}, pero ${owner.name} no`
+    : `Lo ven ${owner.name} y todos sus gifters`;
 }
 
 /** Quiénes lo ven además de quien mira. */

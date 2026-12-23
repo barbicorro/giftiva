@@ -7,7 +7,7 @@ import { SwitchLink } from "../components/switch-link";
 
 const WELCOME = {
   title: "Regalá mejor. Recibí lo que querés.",
-  note: "Armá tu lista y compartila con tus amigos.",
+  note: "Armá tu lista y compartila con tus gifters.",
 };
 
 const INVITED = {

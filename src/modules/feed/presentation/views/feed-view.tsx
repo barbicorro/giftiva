@@ -24,7 +24,7 @@ export function FeedView({ viewerId }: { viewerId: string }) {
       </div>
       {posts.length === 0 && (
         <EmptyState>
-          Acá vas a ver lo que agreguen tus amigos. Invitá a alguien para
+          Acá vas a ver lo que agreguen tus gifters. Invitá a alguien para
           empezar.
         </EmptyState>
       )}

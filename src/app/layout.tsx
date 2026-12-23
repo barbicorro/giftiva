@@ -14,7 +14,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Giftiva",
-  description: "Armá tu lista y compartila con tus amigos.",
+  description: "Armá tu lista y compartila con tus gifters.",
   robots: { index: false, follow: false },
   appleWebApp: { capable: true, title: "Giftiva", statusBarStyle: "default" },
   other: {

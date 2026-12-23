@@ -29,7 +29,7 @@ export function AudienceBadge({ visibility, audience }: AudienceBadgeProps) {
 type BadgeContentProps = { visibility: Visibility; viewers: Viewers };
 
 function BadgeContent({ visibility, viewers }: BadgeContentProps) {
-  if (visibility === "friends") return <Label icon={Users} text="Amigos" />;
+  if (visibility === "friends") return <Label icon={Users} text="Gifters" />;
   // El primero es quien mira, que ya sabe que lo ve.
   const others = viewers.people.slice(1);
   const faces = others.slice(0, FACES_MAX);
