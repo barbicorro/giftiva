@@ -108,6 +108,7 @@ The login, sign-up and accept invitation forms use `RedirectForm` because they e
 | `/personas` | Your friends |
 | `/personas/[id]` | The gifts of a friend or your own and what to know about them. `?nuevo` opens the form for a new gift in that list |
 | `/configuracion` | Form to edit your profile, with a live preview of your paper |
+| `/registro` | Sign-up page for someone without an invitation |
 | `/invitacion/[codigo]` | Sign-up page for an invitation link, or a button to accept it with an open session |
 
 `?agregar` opens the form for a gift in your own list over any page with the menu. It is a parameter so the back button closes the form.
@@ -134,7 +135,7 @@ The app never writes to `friendships` directly. A friendship starts with an invi
 
 ## Invitations
 
-`create_invitation()` returns a random code and stores only its hash, so a copy of the database does not let anyone join. The `create_person` trigger runs for every new account and uses up the code in the same transaction. If the code is missing, expired or used, the account is not created. The new person becomes a friend of whoever invited them.
+`create_invitation()` returns a random code and stores only its hash, so a copy of the database does not let anyone join. The `create_person` trigger runs for every new account. With a code, it uses it up in the same transaction and makes the new person a friend of whoever invited them. If the code is expired or used, the account is not created. Without a code, the account starts with no friends and sees only its own data.
 
 Someone who already has an account opens the same link and `accept_invitation()` makes the friendship. The link of a friend, or your own, opens the list and does not use up the code.
 

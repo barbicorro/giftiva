@@ -16,6 +16,7 @@ export const MIGRATIONS = [
   "20261224120000_amistades_y_visibilidad.sql",
   "20261224130000_patron_del_papel.sql",
   "20261224140000_paginado_de_regalos.sql",
+  "20261225120000_registro_abierto.sql",
 ];
 
 // Lo mínimo de Supabase que las migraciones necesitan. Los permisos imitan los

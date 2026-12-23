@@ -14,7 +14,7 @@ La intención (acertar con los regalos sin tener que preguntar) es una suposici�
 - **Regalos:** nombre obligatorio, link y motivo opcionales. Se pueden agregar, editar y borrar.
 - **Fotos:** foto de perfil por persona y una foto opcional por regalo.
 - **Inicio:** novedades de los demás, y desde cada una se entra a la lista de esa persona.
-- **Invitaciones:** un link por persona, de un solo uso, que vence en 7 días. Sin invitación la base no crea la cuenta.
+- **Invitaciones:** un link por persona, de un solo uso, que vence en 7 días. También se puede crear una cuenta sin invitación, y empieza sin amigos.
 - **Precio:** opcional, en pesos.
 - **Categorías:** son 20, fijas y las mismas para todos, cada una con su ícono. Un regalo usa una o ninguna. Desde la app no se crean, cambian ni borran.
 - **Gustos:** textos cortos que se ven como etiquetas ("Marvel", "Leer"), con ícono opcional. Se pueden agregar, editar y borrar.
@@ -35,7 +35,6 @@ La intención (acertar con los regalos sin tener que preguntar) es una suposici�
 - Precios
 - Notificaciones
 - Grupos separados
-- Registro abierto
 
 ## Límites
 

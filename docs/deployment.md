@@ -18,6 +18,7 @@ Open **SQL Editor** and run each file from `supabase/migrations/` once, in this 
 6. `20261224120000_amistades_y_visibilidad.sql`
 7. `20261224130000_patron_del_papel.sql`
 8. `20261224140000_paginado_de_regalos.sql`
+9. `20261225120000_registro_abierto.sql`
 
 To update an existing app, run only the files that you have not run yet and do it **before** you deploy the new version.
 
@@ -25,37 +26,23 @@ The sixth file makes friends of everyone who already has an account, so nobody l
 
 The third file also creates the private `images` bucket for photos and icons. It accepts JPG and PNG files of up to 1 MB and the app shrinks each photo before the upload. Keep the bucket private because a public one shows every photo to anyone with its address.
 
-## 3. Create the first account
+## 3. Turn on sign-ups
 
-1. Add your user in **Authentication > Users** with an email and a password. Select the option that confirms the email automatically.
-2. Replace "Sin nombre" with your name in **Table Editor > people**.
-
-Skip this step if the app already has accounts. The first account is the only one that does not need an invitation, so create it **before** you turn on sign-ups.
-
-## 4. Turn on sign-ups
-
-People join with an invitation link, and the database rejects every account without a valid one. Set these options in the **Authentication** settings:
+Run all the migrations first, because they decide what a new account can see. Then set these options in the **Authentication** settings:
 
 | Option | Value | Why |
 | --- | --- | --- |
-| Allow new users to sign up | On | The invitation page creates the account |
+| Allow new users to sign up | On | `/registro` and the invitation page create accounts |
 | Confirm email | Off | The default Supabase email service only writes to members of the project |
 | Minimum password length | 8 | The app asks for the same length |
 
-Replace the two values and run this command to check that a stranger cannot join:
+Anyone with the address of the app can create an account. A new account has no friends, so it sees only its own list. Nobody checks that the email belongs to the person, and Supabase limits how many accounts can be created in a short time.
 
-```bash
-curl -i -X POST 'https://YOUR-PROJECT.supabase.co/auth/v1/signup' \
-  -H 'apikey: YOUR-PUBLISHABLE-KEY' \
-  -H 'Content-Type: application/json' \
-  -d '{"email":"test@example.com","password":"a-test-password-123"}'
-```
+If you get fake accounts, turn on **Confirm email** with your own email service. Supabase also supports a CAPTCHA, but the app does not send its token yet.
 
-The response must be an error such as `invitation_required` and **Authentication > Users** must not show the test account. If the account exists, turn off sign-ups and check that you ran the fourth migration.
+To add a friend, open the app and select **Invitar**. Each link works for one person and expires after 7 days. It creates an account that is already your friend, or adds you as a friend of someone who has one.
 
-To add someone, open the app and select **Invitar**. Each link works for one person and expires after 7 days. A new person is friends only with whoever invited them, so they need a link from each other person they want to see.
-
-## 5. Deploy to Vercel
+## 4. Deploy to Vercel
 
 The app needs two variables. Their values are in the API settings of the Supabase project.
 
@@ -73,7 +60,7 @@ pnpm dlx vercel env add NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY production
 npx vercel deploy --prod
 ```
 
-## 6. Install it on a phone
+## 5. Install it on a phone
 
 Use the main address under **Domains** in the Vercel project. The long address of each deployment can ask for a Vercel account.
 

@@ -1,17 +1,30 @@
+import { invitationPath } from "@/modules/invitations";
 import { WrappedCard } from "@/shared/ui/layout/wrapped-card";
 
+import { SIGN_UP_PATH } from "../../auth.routes";
 import { LoginForm } from "../components/login-form";
+import { SwitchLink } from "../components/switch-link";
+
+const WELCOME = {
+  title: "Regalá mejor. Recibí lo que querés.",
+  note: "Armá tu lista y compartila con tus amigos.",
+};
+
+const INVITED = {
+  title: "Tenés una invitación.",
+  note: "Entrá para aceptarla.",
+};
 
 /** Con una invitación, vuelve a ella después de entrar. */
 export function LoginView({ invitation }: { invitation: string | null }) {
   return (
-    <WrappedCard title="Giftiva" note="Lo que nos gustaría que nos regalen.">
+    <WrappedCard {...(invitation ? INVITED : WELCOME)}>
       <LoginForm invitation={invitation} />
-      {!invitation && (
-        <p className="mt-5 text-center text-sm text-ink-soft">
-          ¿No tenés cuenta? Pedile un link a alguien que ya esté.
-        </p>
-      )}
+      <SwitchLink
+        question="¿Primera vez en Giftiva?"
+        label="Crear cuenta"
+        href={invitation ? invitationPath(invitation) : SIGN_UP_PATH}
+      />
     </WrappedCard>
   );
 }

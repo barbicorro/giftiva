@@ -30,7 +30,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 ## Before you deploy this version
 
 > [!IMPORTANT]
-> The production database needs these six migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
+> The production database needs these seven migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
 
 1. Open **SQL Editor** in the Supabase project and run each pending file once, in this order:
    1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
@@ -39,11 +39,12 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
    4. [`20261224120000_amistades_y_visibilidad.sql`](supabase/migrations/20261224120000_amistades_y_visibilidad.sql)
    5. [`20261224130000_patron_del_papel.sql`](supabase/migrations/20261224130000_patron_del_papel.sql)
    6. [`20261224140000_paginado_de_regalos.sql`](supabase/migrations/20261224140000_paginado_de_regalos.sql)
-2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them anyone could create an account.
+   7. [`20261225120000_registro_abierto.sql`](supabase/migrations/20261225120000_registro_abierto.sql)
+2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them a new account could see every list.
 3. Deploy the app.
 4. Delete this section.
 
-The [deployment guide](docs/deployment.md) explains each step and how to check that a stranger cannot join.
+The [deployment guide](docs/deployment.md) explains each step.
 
 ## Run it locally
 

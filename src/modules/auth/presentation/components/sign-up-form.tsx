@@ -5,7 +5,7 @@ import { PASSWORD_MIN_LENGTH } from "../../application/schemas/sign-up.schema";
 import { signUpAction } from "../actions/auth.actions";
 import { EmailField, KeptField, PasswordField } from "./auth-fields";
 
-export function SignUpForm({ invitation }: { invitation: string }) {
+export function SignUpForm({ invitation }: { invitation: string | null }) {
   return (
     <RedirectForm
       action={signUpAction.bind(null, invitation)}

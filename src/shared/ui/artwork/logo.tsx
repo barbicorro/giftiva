@@ -22,17 +22,22 @@ const drawLetter = (letter: string, ribbon: string) => (
   </g>
 );
 
-/** El nombre de la app, con el logo como primera letra. Va sobre `bg-paper`. */
-export function Logo() {
+type LogoProps = {
+  /** El color del fondo, porque la cinta es un corte en la letra. */
+  ribbon?: string;
+};
+
+/** El nombre de la app, con el logo como primera letra. */
+export function Logo({ ribbon = "var(--paper)" }: LogoProps) {
   return (
-    <span className="inline-flex items-baseline gap-[0.08em] font-display text-2xl">
+    <span className="inline-flex items-baseline gap-[0.08em] font-display">
       <span className="sr-only">Giftiva</span>
       <svg
         aria-hidden="true"
         viewBox="2 2 96 96"
         className="size-[1.2em] translate-y-[0.18em]"
       >
-        {drawLetter("currentColor", "var(--paper)")}
+        {drawLetter("currentColor", ribbon)}
       </svg>
       <span aria-hidden="true">iftiva</span>
     </span>

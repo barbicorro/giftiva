@@ -15,11 +15,12 @@ export default async function InvitationPage({
   const { codigo } = await params;
   const db = await createServerSupabase();
   const invitation = await createInvitationsModule(db).findInvitation(codigo);
-  if (!invitation) return <ExpiredInvitationView />;
+  const signedIn = Boolean(await getUserId(db));
+  if (!invitation) return <ExpiredInvitationView signedIn={signedIn} />;
 
   const { inviterId, inviterName } = invitation;
-  if (!(await getUserId(db))) {
-    return <SignUpView code={codigo} inviterName={inviterName} />;
+  if (!signedIn) {
+    return <SignUpView invitation={{ code: codigo, inviterName }} />;
   }
 
   const people = await loadPeople();

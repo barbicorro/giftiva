@@ -17,11 +17,11 @@ const signUpSchema = z.object({
       PASSWORD_MIN_LENGTH,
       `La contraseña necesita al menos ${PASSWORD_MIN_LENGTH} letras o números.`,
     ),
-  invitation: z.string(),
+  invitation: z.string().nullable(),
 });
 
 export const parseSignUp = (
-  invitation: string,
+  invitation: string | null,
   form: FormData,
 ): Result<NewAccount> =>
   parseWith(signUpSchema, {

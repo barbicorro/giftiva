@@ -41,6 +41,8 @@ beforeAll(async () => {
 
 beforeEach(() => seed(db));
 
+const asC = (sql: string) => queryAs(db, "authenticated", C, sql);
+
 describe("invitaciones", () => {
   test("con un código válido se crea la cuenta", async () => {
     const invitation = await createCode();
@@ -50,13 +52,23 @@ describe("invitaciones", () => {
     ]);
   });
 
-  test.each<Record<string, string> | null>([
-    null,
-    { name: "Intruso" },
-    { invitation: "" },
-    { invitation: "x" },
-  ])("rechaza una cuenta con %j", async (meta) => {
-    await expect(signUp(C, meta)).rejects.toThrow(/invitation_required/);
+  test.each<Record<string, string> | null>([null, { name: "Carla" }])(
+    "sin código, con %j, la cuenta no ve nada de nadie",
+    async (meta) => {
+      await signUp(C, meta);
+      expect(await asC("select id from people")).toEqual([{ id: C }]);
+      expect(await asC("select id from gifts")).toEqual([]);
+      expect(await asC("select id from likes")).toEqual([]);
+      expect(
+        await asC("select id from activity where id <> auth.uid()"),
+      ).toEqual([]);
+    },
+  );
+
+  test.each(["", "x"])("rechaza el código %j", async (invitation) => {
+    await expect(signUp(C, { invitation })).rejects.toThrow(
+      /invalid_invitation/,
+    );
     expect((await db.query("select from auth.users")).rows).toHaveLength(2);
   });
 
@@ -65,7 +77,7 @@ describe("invitaciones", () => {
     await signUp(C, { invitation });
     await expect(
       signUp("00000000-0000-0000-0000-00000000000d", { invitation }),
-    ).rejects.toThrow(/invitation_required/);
+    ).rejects.toThrow(/invalid_invitation/);
     expect(await anon(FIND, [invitation])).toEqual([]);
   });
 
@@ -73,7 +85,7 @@ describe("invitaciones", () => {
     const invitation = await createCode();
     await db.exec("update public.invitations set expires_at = now()");
     await expect(signUp(C, { invitation })).rejects.toThrow(
-      /invitation_required/,
+      /invalid_invitation/,
     );
     expect(await anon(FIND, [invitation])).toEqual([]);
   });
@@ -84,11 +96,6 @@ describe("invitaciones", () => {
     expect(await anon(FIND, [invitation])).toEqual([
       { inviter_id: A, inviter_name: "Ana" },
     ]);
-  });
-
-  test("la primera cuenta no necesita código", async () => {
-    await db.exec("delete from auth.users");
-    await expect(signUp(C, null)).resolves.toBeDefined();
   });
 
   test("sin sesión no se puede invitar", async () => {

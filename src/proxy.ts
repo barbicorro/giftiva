@@ -1,8 +1,15 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 import { refreshSession } from "@/app/_server/refresh-session";
-import { HOME_PATH, LOGIN_PATH } from "@/modules/auth/auth.routes";
+import {
+  HOME_PATH,
+  LOGIN_PATH,
+  SIGN_UP_PATH,
+} from "@/modules/auth/auth.routes";
 import { INVITATION_PATH } from "@/modules/invitations/invitations.routes";
+
+/** Solo tienen sentido sin sesión. */
+const GUEST_PATHS = new Set([LOGIN_PATH, SIGN_UP_PATH]);
 
 const UNAUTHORIZED = 401;
 const CACHE_HEADERS = ["cache-control", "expires", "pragma"];
@@ -23,7 +30,7 @@ export default async function proxy(request: NextRequest) {
   // vuelve a dibujar la página y termina en /login.
   if (isAction && !signedIn) return NextResponse.next({ request });
 
-  if (isAction || signedIn !== (pathname === LOGIN_PATH)) return response;
+  if (isAction || signedIn !== GUEST_PATHS.has(pathname)) return response;
 
   // La API la lee el código del navegador, que espera un error y no una página.
   if (pathname.startsWith("/api/")) {

@@ -17,10 +17,15 @@ const SIGN_UP_ERRORS: Record<string, string> = {
   user_already_exists: "Ya hay una cuenta con ese email.",
   email_exists: "Ya hay una cuenta con ese email.",
   weak_password: "Elegí una contraseña más difícil.",
-  // La base rechazó la invitación. El código depende de la versión de Supabase.
-  P0001: INVALID_INVITATION,
-  unexpected_failure: INVALID_INVITATION,
 };
+
+/** La base rechazó la invitación. El código depende de la versión de Supabase. */
+const REJECTED_BY_DATABASE = new Set(["P0001", "unexpected_failure"]);
+
+function signUpError(code: string, invited: boolean): string {
+  if (invited && REJECTED_BY_DATABASE.has(code)) return INVALID_INVITATION;
+  return SIGN_UP_ERRORS[code] ?? SIGN_UP_FAILED;
+}
 
 export function createSupabaseAuthGateway(db: SupabaseClient): AuthGateway {
   return {
@@ -42,7 +47,7 @@ export function createSupabaseAuthGateway(db: SupabaseClient): AuthGateway {
       });
       if (!error) return created.session ? ok(null) : fail(UNCONFIRMED);
       console.error("No se pudo crear la cuenta:", error.message);
-      return fail(SIGN_UP_ERRORS[error.code ?? ""] ?? SIGN_UP_FAILED);
+      return fail(signUpError(error.code ?? "", data.invitation !== null));
     },
 
     async signOut() {

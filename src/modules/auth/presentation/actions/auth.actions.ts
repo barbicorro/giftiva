@@ -25,7 +25,7 @@ export async function signInAction(
 }
 
 export async function signUpAction(
-  invitation: string,
+  invitation: string | null,
   _previous: string | null,
   form: FormData,
 ): Promise<string | null> {

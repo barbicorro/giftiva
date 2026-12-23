@@ -14,7 +14,7 @@ const caprasimo = Caprasimo({
 
 export const metadata: Metadata = {
   title: "Giftiva",
-  description: "Lo que nos gustaría que nos regalen.",
+  description: "Armá tu lista y compartila con tus amigos.",
   robots: { index: false, follow: false },
   appleWebApp: { capable: true, title: "Giftiva", statusBarStyle: "default" },
   other: {

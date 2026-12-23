@@ -1,4 +1,5 @@
 export const LOGIN_PATH = "/login";
+export const SIGN_UP_PATH = "/registro";
 
 export const INVITATION_PARAM = "invitacion";
 

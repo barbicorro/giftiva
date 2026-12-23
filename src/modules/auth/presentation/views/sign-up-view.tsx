@@ -1,38 +1,34 @@
-import { ButtonLink } from "@/shared/ui/actions/button-link";
 import { WrappedCard } from "@/shared/ui/layout/wrapped-card";
 
-import { HOME_PATH, invitedLoginPath } from "../../auth.routes";
+import { invitedLoginPath, LOGIN_PATH } from "../../auth.routes";
 import { SignUpForm } from "../components/sign-up-form";
+import { SwitchLink } from "../components/switch-link";
 
-type SignUpViewProps = { code: string; inviterName: string };
+const WELCOME = {
+  title: "Empezá tu lista de deseos.",
+  note: "Agregá tus favoritos y compartilos con tus amigos.",
+};
 
-export function SignUpView({ code, inviterName }: SignUpViewProps) {
+const invitedBy = (name: string) => ({
+  title: `${name} te invitó.`,
+  note: "Creá tu cuenta para ver su lista y armar la tuya.",
+});
+
+type SignUpViewProps = {
+  invitation: { code: string; inviterName: string } | null;
+};
+
+export function SignUpView({ invitation }: SignUpViewProps) {
   return (
     <WrappedCard
-      title="Giftiva"
-      note={`${inviterName} te invitó. Creá tu cuenta y armá tu lista.`}
+      {...(invitation ? invitedBy(invitation.inviterName) : WELCOME)}
     >
-      <SignUpForm invitation={code} />
-      <ButtonLink
-        href={invitedLoginPath(code)}
-        variant="ghost"
-        className="mt-2 w-full"
-      >
-        Ya tengo cuenta
-      </ButtonLink>
-    </WrappedCard>
-  );
-}
-
-export function ExpiredInvitationView() {
-  return (
-    <WrappedCard
-      title="Giftiva"
-      note="Esta invitación ya no sirve: venció o alguien ya la usó. Pedí un link nuevo."
-    >
-      <ButtonLink href={HOME_PATH} variant="secondary" className="w-full">
-        Ir a Giftiva
-      </ButtonLink>
+      <SignUpForm invitation={invitation?.code ?? null} />
+      <SwitchLink
+        question="¿Ya tenés cuenta?"
+        label="Entrar"
+        href={invitation ? invitedLoginPath(invitation.code) : LOGIN_PATH}
+      />
     </WrappedCard>
   );
 }

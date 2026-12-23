@@ -18,7 +18,7 @@ export function TopBar({ viewer, items }: TopBarProps) {
   return (
     <header className="sticky top-0 z-20 bg-paper pt-[env(safe-area-inset-top)] text-white">
       <div className="page-width flex h-15 items-center gap-8 md:h-17">
-        <Link href={HOME_PATH} className="focus-visible:outline-white">
+        <Link href={HOME_PATH} className="text-2xl focus-visible:outline-white">
           <Logo />
         </Link>
         <nav aria-label="Principal" className="hidden h-full gap-1 md:flex">

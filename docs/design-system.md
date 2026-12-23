@@ -64,7 +64,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `EmptyState` | Empty list |
 | `PaperBanner` | Header with the paper of a person, its ribbon and its bow |
 | `ToggleChevron` | Arrow of something that opens and closes |
-| `Logo` | Name of the app with a wrapped G as its first letter. It goes on `bg-paper` because the ribbon is a cut |
+| `Logo` | Name of the app with a wrapped G as its first letter. `ribbon` is the color of the background, because the ribbon is a cut |
 | `AppIcon` | The wrapped G for the browser tab and the home screen |
 | `Bow`, `WrappingPaper` | Wrapping paper artwork |
 

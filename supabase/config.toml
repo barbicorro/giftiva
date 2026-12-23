@@ -18,7 +18,6 @@ sql_paths = ["./seed.sql"]
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
-# La base rechaza toda cuenta sin invitación.
 enable_signup = true
 minimum_password_length = 8
 
