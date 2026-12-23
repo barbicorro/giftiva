@@ -17,8 +17,12 @@ export const metadata: Metadata = {
   description: "Lo que nos gustaría que nos regalen.",
   robots: { index: false, follow: false },
   appleWebApp: { capable: true, title: "Giftiva", statusBarStyle: "default" },
-  // El iPhone lee este nombre; Next solo agrega la versión sin "apple".
-  other: { "apple-mobile-web-app-capable": "yes" },
+  other: {
+    // El iPhone lee este nombre; Next solo agrega la versión sin "apple".
+    "apple-mobile-web-app-capable": "yes",
+    // Dark Reader mezclaría el color de cada persona con el de la marca.
+    "darkreader-lock": "true",
+  },
 };
 
 export const viewport: Viewport = {
