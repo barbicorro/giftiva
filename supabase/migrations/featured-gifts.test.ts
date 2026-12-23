@@ -39,6 +39,31 @@ test("quien lo anotó en una lista ajena no lo destaca", async () => {
   ).rejects.toThrow(/permission denied/);
 });
 
+test.each([
+  ["is_featured", true],
+  ["created_at", "2100-01-01"],
+  ["id", "00000000-0000-0000-0000-0000000000ff"],
+])("al anotar no se elige %s", async (column, value) => {
+  await expect(
+    as(
+      B,
+      `insert into gifts (owner_id, name, ${column}) values ($1, 'Regalo', $2)`,
+      [A, value],
+    ),
+  ).rejects.toThrow(/permission denied/);
+});
+
+test("lo que pasa a ser sorpresa deja de estar destacado", async () => {
+  const id = await add(B, A);
+  await feature(A, id);
+  const surprise = "update gifts set is_surprise = $2 where id = $1";
+  await as(B, surprise, [id, true]);
+  await as(B, surprise, [id, false]);
+  expect(
+    await as(A, "select is_featured from gifts where id = $1", [id]),
+  ).toEqual([{ is_featured: false }]);
+});
+
 test("una sorpresa no se destaca", async () => {
   expect(await feature(A, await add(B, A, true))).toEqual([]);
 });

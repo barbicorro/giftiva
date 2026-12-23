@@ -55,10 +55,13 @@ beforeEach(async () => {
 });
 
 describe("lo regalo yo", () => {
-  test("los demás ven quién, y el dueño solo que alguien lo regala", async () => {
+  test("los amigos ven quién, y el dueño solo que alguien lo regala", async () => {
     expect(await claimSeenBy(A)).toEqual([{ claimed: false, by: null }]);
     expect(await as(B, CLAIM, [giftId])).toEqual([{ gift_id: giftId }]);
     expect(await claimSeenBy(B)).toEqual([{ claimed: true, by: B }]);
+    expect(await claimSeenBy(C)).toEqual([{ claimed: true, by: null }]);
+    expect(await as(C, "select * from gift_claims")).toEqual([]);
+    await db.query("select add_friendship($1, $2)", [B, C]);
     expect(await claimSeenBy(C)).toEqual([{ claimed: true, by: B }]);
     expect(await claimSeenBy(A)).toEqual([{ claimed: true, by: null }]);
     expect(await as(A, "select * from gift_claims")).toEqual([]);
@@ -100,6 +103,32 @@ describe("lo regalo yo", () => {
     await as(B, CLAIM, [giftId]);
     await as(B, "select id from remove_friend($1)", [A]);
     expect(await claimSeenBy(C)).toEqual([{ claimed: false, by: null }]);
+  });
+
+  test.each([
+    ["private", [], false],
+    ["chosen", [C], false],
+    ["chosen", [B, C], true],
+    ["friends", [], true],
+  ])("con visibilidad %s para %j, sigue: %s", async (visibility, ids, kept) => {
+    await as(B, CLAIM, [giftId]);
+    await as(
+      A,
+      "update gifts set visibility = $2, viewer_ids = $3 where id = $1",
+      [giftId, visibility, ids],
+    );
+    expect(await claimSeenBy(A)).toEqual([{ claimed: kept, by: null }]);
+  });
+
+  test("quien lo anotó lo sigue regalando aunque lo haga privado", async () => {
+    const [{ id }] = await as<{ id: string }>(
+      B,
+      "insert into gifts (owner_id, name) values ($1, 'Taza') returning id",
+      [A],
+    );
+    await as(B, CLAIM, [id]);
+    await as(B, "update gifts set visibility = 'private' where id = $1", [id]);
+    expect(await as(B, RELEASE, [id])).toEqual([{ gift_id: id }]);
   });
 });
 
