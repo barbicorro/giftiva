@@ -17,6 +17,10 @@
   --radius-card: 1.25rem;
   --radius-panel: 1.75rem;
 
+  /* Entre secciones o tarjetas, y de un título a lo suyo. */
+  --spacing-section: 2.5rem;
+  --spacing-heading: 1rem;
+
   --text-title: 1.75rem;
   --text-title--line-height: 1.1;
   --text-heading: 2rem;

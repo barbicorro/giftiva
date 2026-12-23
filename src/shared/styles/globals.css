@@ -17,8 +17,31 @@
   }
 }
 
+/* El aire arriba y abajo del contenido de una página. */
+@utility page-height {
+  padding-block: 1.75rem;
+
+  @media (width >= 64rem) {
+    padding-block: 2.5rem;
+  }
+}
+
+/*
+ * Pegado abajo, con su fondo detrás de la barra de gestos del teléfono. Ese
+ * lugar está reservado desde el principio y queda afuera de la pantalla hasta
+ * que el navegador se corre: así nada cambia de tamaño al deslizar.
+ */
+@utility bottom-bar {
+  bottom: calc(var(--gesture-bar) - var(--gesture-bar-max));
+  padding-bottom: var(--gesture-bar-max);
+}
+
 @layer base {
   :root {
+    /* Lo que tapa ahora, y lo máximo que puede tapar. */
+    --gesture-bar: env(safe-area-inset-bottom, 0px);
+    --gesture-bar-max: env(safe-area-max-inset-bottom, var(--gesture-bar));
+
     --paper: #c2134f;
     --paper-dark: #8c0a38;
     --paper-soft: #fdebf1;
@@ -34,6 +57,11 @@
        se corre al cambiar de página o de vista. */
     overflow-y: scroll;
     scrollbar-gutter: stable;
+  }
+
+  /* El teléfono pinta con este color lo que queda detrás de su barra de abajo. */
+  html:has([data-full-paper]) {
+    background: var(--paper);
   }
 
   /* Con una hoja abierta, lo de atrás no se mueve. */

@@ -14,6 +14,7 @@ Use the tokens from `src/shared/styles/tokens.css` instead of hex colors.
 | Radius | `rounded-control`, `rounded-card`, `rounded-panel` | Controls, cards and panels |
 | Font | `font-sans`, `font-display` | Text and titles |
 | Size | `text-title`, `text-heading` | Section and sheet titles |
+| Space | `section`, `heading` | Between sections or cards, and from a title to its content, such as `gap-section` and `mb-heading` |
 
 `themeStyle(theme)` from `@/shared/theme/theme` sets the person tokens. Without a person, the defaults come from `:root` in `globals.css`.
 
@@ -46,7 +47,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `Tag` | Short read-only fact. `filled` adds a background for a notice, with at most one on a card |
 | `TimeAgo` | How long ago something was added, such as "hace 5 horas" |
 | `Avatar` | Photo or initial of a person |
-| `Photo` | Saved image |
+| `Photo` | Saved image, without the white margins that stores add around it |
 | `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs |
 | `EntityIcon` | Library icon or uploaded icon |
 | `LoadMore` | Loads the next page near the end of a list |
@@ -54,7 +55,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `Sheet` | Panel with a form and a strip of the current paper on top. The save button stays at the bottom while the form scrolls. `removal` adds the delete button |
 | `Dialog` | Small box in the middle of the screen |
 | `RedirectForm` | Form that ends on another page |
-| `WrappedCard` | Full page without the menu, such as the login. The bow takes the height that is left, so the form fits on a phone screen |
+| `WrappedCard` | Full page without the menu, such as the login. The card is in the middle and the bow takes the height that is left above it, so the form fits on a phone screen |
 | `StatusScreen` | Page that only shows a notice, such as an error |
 | `ConfirmDialog` | Question before an action that cannot be undone |
 | `MoreMenu`, `MenuAction` | Three dots with the actions of an item |
@@ -76,9 +77,9 @@ They are in `src/shared/ui/`, grouped by use.
 | Variant | Use |
 | --- | --- |
 | `primary` | Main action, in the color of the person |
-| `secondary` | Alternative to the main action |
+| `secondary` | Alternative to the main action, or a way to see more, such as "Ver todos" |
 | `inverse` | Action on a colored background |
-| `ghost` | Minor action, such as "Ver todos". It has no background and takes the color of the person on hover |
+| `ghost` | Minor action, such as removing a photo. It has no background and takes the color of the person on hover |
 | `danger` | Confirmed delete inside a `ConfirmDialog` |
 | `danger-ghost` | Button that opens the delete question |
 
@@ -86,9 +87,9 @@ The default size is `md`. Use `lg` for the main action of a form.
 
 ## Page layout
 
-Use the `page-width` class for the content of every page so it lines up with the top bar. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones.
+Use the `page-width` and `page-height` classes for the content of every page, so it lines up with the top bar and has the same space above and below. `SectionHeading` and `PageHeader` already leave the space below the title, so their content has no margin at the top. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones.
 
-Do not set `viewportFit: "cover"` or add `safe-area-inset` space. The browser already keeps the page clear of the phone bars, and some Android browsers would count that space twice.
+Do not set `viewportFit: "cover"` or add space at the top. The browser already keeps the page clear of the status bar, and some Android browsers would count that space twice. At the bottom, Chrome moves the page behind the gesture bar after a scroll. A bar fixed there uses `bottom-bar`, and anything else fixed there adds `--gesture-bar`.
 
 The navigation uses the color of the person who is signed in. On a profile the whole app changes to the color of the owner.
 

@@ -10,7 +10,7 @@ import { PersonPost } from "./person-post";
 import { PostHeader } from "./post-header";
 
 const ITEMS: Record<ViewMode, string> = {
-  cards: "row-span-3 grid grid-cols-1 grid-rows-subgrid pb-10",
+  cards: "row-span-3 grid grid-cols-1 grid-rows-subgrid pb-section",
   list: "py-6 first:pt-0",
 };
 

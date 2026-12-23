@@ -32,15 +32,15 @@ type Layout = {
 const LAYOUTS: Record<ViewMode, Layout> = {
   // Las 8 filas de cada tarjeta son las de la grilla: la foto y 7 datos.
   cards: {
-    list: cx("-mb-10", CARD_GRID),
-    item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-10",
+    list: cx("-mb-section", CARD_GRID),
+    item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-section",
     photo: "mb-3",
     details: "row-span-7 grid grid-cols-1 grid-rows-subgrid",
     actions: "absolute top-1.5 right-1.5 flex rounded-full bg-white shadow-sm",
   },
   list: {
     list: "divide-y divide-line/30",
-    item: "flex gap-3 py-4 sm:gap-4",
+    item: "flex gap-3 py-4 first:pt-0 sm:gap-4",
     photo: "w-24 flex-none self-start sm:w-32",
     details: "min-w-0 flex-1",
     actions: "-mt-2 -mr-2 flex flex-none flex-col self-start",
@@ -51,7 +51,7 @@ export function GiftList(props: GiftListProps) {
   const { gifts, mode, onEdit, onCopy, onClaim, ...context } = props;
 
   return (
-    <ul className={cx("mt-6", LAYOUTS[mode].list)}>
+    <ul className={LAYOUTS[mode].list}>
       {gifts.map((gift) => (
         <GiftItem
           key={gift.id}

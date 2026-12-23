@@ -12,7 +12,7 @@ export function SectionHeading(props: SectionHeadingProps) {
   const { id, title, count, action } = props;
 
   return (
-    <div className="flex min-h-11 items-center justify-between gap-4">
+    <div className="mb-heading flex min-h-11 items-center justify-between gap-4">
       <h2 id={id} className="font-display text-title">
         {title}
         {Boolean(count) && (

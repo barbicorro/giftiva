@@ -26,5 +26,9 @@ export function GiftGroups({
 }
 
 function GroupTitle({ children }: { children: string }) {
-  return <h3 className="mt-8 font-display text-heading">{children}</h3>;
+  return (
+    <h3 className="mb-heading font-display text-title not-first-of-type:mt-section">
+      {children}
+    </h3>
+  );
 }
