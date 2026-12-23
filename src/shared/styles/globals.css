@@ -36,6 +36,11 @@
     scrollbar-gutter: stable;
   }
 
+  /* El teléfono pinta con este color lo que queda detrás de su barra de abajo. */
+  html:has([data-full-paper]) {
+    background: var(--paper);
+  }
+
   /* Con una hoja abierta, lo de atrás no se mueve. */
   html:has(dialog[open]) {
     overflow: hidden;

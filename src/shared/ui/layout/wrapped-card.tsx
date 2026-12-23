@@ -17,6 +17,7 @@ type WrappedCardProps = {
 export function WrappedCard({ title, note, children }: WrappedCardProps) {
   return (
     <main
+      data-full-paper
       style={themeStyle(theme)}
       className="relative grid min-h-dvh flex-1 grid-rows-[1fr_auto_1fr] justify-items-center overflow-hidden px-5 py-1.5"
     >
