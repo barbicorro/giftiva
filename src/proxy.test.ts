@@ -121,7 +121,9 @@ test.each([
   ["/api/images/x", true],
   ["/api/keep-awake", false],
   ["/manifest.webmanifest", false],
-  ["/icon", false],
+  ["/sw.js", false],
+  ["/offline.html", false],
+  ["/icon/192", false],
   ["/apple-icon", false],
 ])("la revisión de sesión en %s: %s", (url, expected) => {
   expect(unstable_doesMiddlewareMatch({ config, url })).toBe(expected);

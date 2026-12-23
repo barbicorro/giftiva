@@ -72,6 +72,8 @@ Use the main address under **Domains** in the Vercel project. The long address o
 - **iPhone:** open the address in Safari, tap **Share** and then **Add to Home Screen**.
 - **Android:** open it in Chrome, open the menu and tap **Install app** or **Add to Home screen**.
 
+Hold the icon on Android to open the shortcuts to add a gift, the gifts you will give and the dates.
+
 ## Daily visit
 
 Supabase can pause a free project after about a week without use. Vercel runs a small query once a day to lower that risk. If the project pauses anyway, restore it from the Supabase dashboard.
