@@ -2,8 +2,12 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 
 import { useAddGift } from "@/modules/gifts";
+import { cx } from "@/shared/styles/cx";
 
 import type { NavItem } from "./nav-items";
+
+const TAB =
+  "flex h-17 flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold whitespace-nowrap text-ink-soft xs:text-xs aria-[current]:text-paper";
 
 /** La barra de abajo, solo en el celular. Agregar va al medio. */
 export function TabBar({ items }: { items: NavItem[] }) {
@@ -18,16 +22,7 @@ export function TabBar({ items }: { items: NavItem[] }) {
       {items.slice(0, middle).map((item) => (
         <Tab key={item.href} item={item} />
       ))}
-      <button
-        type="button"
-        aria-label="Agregar regalo"
-        onClick={addGift}
-        className="grid h-17 flex-1 place-items-center"
-      >
-        <span className="grid size-12 place-items-center rounded-full bg-paper text-white">
-          <Plus aria-hidden="true" className="size-6" />
-        </span>
-      </button>
+      <AddTab onClick={addGift} />
       {items.slice(middle).map((item) => (
         <Tab key={item.href} item={item} />
       ))}
@@ -43,10 +38,30 @@ function Tab({ item }: { item: NavItem }) {
       href={href}
       prefetch
       aria-current={isCurrent ? "page" : undefined}
-      className="flex h-17 flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold whitespace-nowrap text-ink-soft xs:text-xs aria-[current]:text-paper"
+      className={TAB}
     >
       <Icon aria-hidden="true" className="size-6" />
       {label}
     </Link>
+  );
+}
+
+/** Sobresale de la barra, y el borde de la barra lo rodea. */
+function AddTab({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cx("group active:opacity-100", TAB)}
+    >
+      {/* Ocupa lo mismo que un ícono, así el texto queda en línea con los demás. */}
+      <span className="relative size-6">
+        <span className="absolute -bottom-1.5 left-1/2 size-17 -translate-x-1/2 rounded-full border border-line/25 bg-white [clip-path:inset(0_0_--spacing(10.5)_0)]" />
+        <span className="absolute bottom-0 left-1/2 grid size-14 -translate-x-1/2 place-items-center rounded-full bg-linear-to-b from-paper to-paper-dark text-white shadow-lg shadow-paper/30 transition-transform group-active:scale-90">
+          <Plus aria-hidden="true" className="size-7" />
+        </span>
+      </span>
+      Agregar
+    </button>
   );
 }

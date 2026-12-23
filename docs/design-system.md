@@ -89,7 +89,7 @@ The default size is `md`. Use `lg` for the main action of a form.
 
 ## Page layout
 
-A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that folder. A page with a banner from side to side stays out of it and puts its content inside `Page`. Each part of a page goes inside `Section`. These leave all the space, so the content adds no margin at its start or end. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones. The button that adds a gift is the circle in the middle of the bottom bar.
+A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that folder. A page with a banner from side to side stays out of it and puts its content inside `Page`. Each part of a page goes inside `Section`. These leave all the space, so the content adds no margin at its start or end. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones. The button that adds a gift is the circle that rises from the middle of the bottom bar.
 
 Do not set `viewportFit: "cover"` or add space at the top. The browser already keeps the page clear of the status bar, and some Android browsers would count that space twice. At the bottom, Chrome moves the page behind the gesture bar after a scroll. A bar fixed there uses `bottom-bar`, and anything else fixed there adds `--gesture-bar`.
 

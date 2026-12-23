@@ -21,7 +21,7 @@ export function Toast({ onDone, children }: ToastProps) {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(--spacing(21)+var(--gesture-bar))] z-30 flex justify-center px-5 md:bottom-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(--spacing(27)+var(--gesture-bar))] z-30 flex justify-center px-5 md:bottom-6">
       <output className="pointer-events-auto flex min-h-12 items-center gap-2.5 rounded-card bg-ink px-4 font-semibold text-white shadow-xl">
         <Check aria-hidden="true" className="size-5 flex-none" />
         {children}
