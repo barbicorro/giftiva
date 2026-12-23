@@ -2,7 +2,7 @@
 
 import { LoadMore } from "@/shared/ui/actions/load-more";
 import { FormError } from "@/shared/ui/forms/form-error";
-import { SectionHeading } from "@/shared/ui/layout/section-heading";
+import { TitleBar } from "@/shared/ui/layout/title-bar";
 import { useViewMode } from "@/shared/view-mode/view-mode-provider";
 import { ViewToggle } from "@/shared/view-mode/view-toggle";
 
@@ -30,7 +30,8 @@ export function GiftsView(context: ListContext) {
 
   return (
     <section aria-labelledby="regalos">
-      <SectionHeading
+      <TitleBar
+        as="h2"
         id="regalos"
         title="Ideas de regalo"
         count={total}

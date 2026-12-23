@@ -15,6 +15,7 @@ import {
 import { IconButton } from "@/shared/ui/actions/icon-button";
 import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
 import { FormError } from "@/shared/ui/forms/form-error";
+import { Title } from "@/shared/ui/layout/title";
 
 type Removal = Pick<DeleteButtonProps, "item" | "label" | "note"> & {
   id: string;
@@ -84,9 +85,9 @@ type SheetHeaderProps = {
 function SheetHeader({ titleId, title, locked, onClose }: SheetHeaderProps) {
   return (
     <div className="flex flex-none items-start justify-between gap-3 px-5 pt-4 pb-3">
-      <h2 id={titleId} className="pt-1 font-display text-title wrap-anywhere">
+      <Title as="h2" id={titleId} className="pt-1">
         {title}
-      </h2>
+      </Title>
       <IconButton
         label="Cerrar"
         icon={X}

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { type ThemedUser, usePeople } from "@/modules/users";
 import { EmptyState } from "@/shared/ui/layout/empty-state";
-import { PageHeader } from "@/shared/ui/layout/page-header";
+import { TitleBar } from "@/shared/ui/layout/title-bar";
 import { useViewMode } from "@/shared/view-mode/view-mode-provider";
 import { ViewToggle } from "@/shared/view-mode/view-toggle";
 
@@ -29,7 +29,7 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
 
   return (
     <div className="page-width page-height">
-      <PageHeader title="Por regalar" action={<ViewToggle />} />
+      <TitleBar as="h1" title="Por regalar" action={<ViewToggle />} />
       {groups.length === 0 && (
         <EmptyState illustration={<EmptyBox />}>
           Tocá “Lo regalo yo” en la lista de un gifter y lo vas a tener acá.

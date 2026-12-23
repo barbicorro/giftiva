@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { PageHeader } from "@/shared/ui/layout/page-header";
+import { TitleBar } from "@/shared/ui/layout/title-bar";
 
 import { PersonTile } from "../components/person-tile";
 import { useFriends } from "../hooks/use-friends";
@@ -14,7 +14,7 @@ export function PeopleView({ viewerId, action }: PeopleViewProps) {
 
   return (
     <div className="page-width page-height">
-      <PageHeader title="Gifters" action={action} />
+      <TitleBar as="h1" title="Gifters" action={action} />
       <ul className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
         {people.map((person) => (
           <li key={person.id}>

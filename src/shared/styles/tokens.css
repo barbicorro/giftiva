@@ -21,8 +21,27 @@
   --spacing-section: 2.5rem;
   --spacing-heading: 1rem;
 
+  /* El borde de la página: a los costados, y arriba y abajo. */
+  --spacing-gutter: 1.25rem;
+  --spacing-page: 1.75rem;
+
   --text-title: 1.75rem;
   --text-title--line-height: 1.1;
+  --text-subtitle: 1.125rem;
+  --text-subtitle--line-height: 1.25;
+}
+
+/* Lo que crece en la computadora. Los componentes usan siempre el mismo token. */
+@layer theme {
+  @media (width >= 64rem) {
+    :root {
+      --spacing-gutter: 2rem;
+      --spacing-page: 2.5rem;
+
+      --text-title: 2rem;
+      --text-subtitle: 1.25rem;
+    }
+  }
 }
 
 /* `inline`: el color sale de la variable del elemento, no de :root. */

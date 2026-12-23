@@ -4,7 +4,7 @@ import { usePeople } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { LoadMore } from "@/shared/ui/actions/load-more";
 import { EmptyState } from "@/shared/ui/layout/empty-state";
-import { PageHeader } from "@/shared/ui/layout/page-header";
+import { TitleBar } from "@/shared/ui/layout/title-bar";
 import { CARD_GRID } from "@/shared/view-mode/card-grid";
 import { useViewMode } from "@/shared/view-mode/view-mode-provider";
 import { ViewToggle } from "@/shared/view-mode/view-toggle";
@@ -19,7 +19,12 @@ export function FeedView({ viewerId }: { viewerId: string }) {
 
   return (
     <section aria-labelledby="novedades">
-      <PageHeader id="novedades" title="Novedades" action={<ViewToggle />} />
+      <TitleBar
+        as="h1"
+        id="novedades"
+        title="Novedades"
+        action={<ViewToggle />}
+      />
       {posts.length === 0 && (
         <EmptyState>
           Acá vas a ver lo que agreguen tus gifters. Invitá a alguien para

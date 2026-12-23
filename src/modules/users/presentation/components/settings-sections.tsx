@@ -3,7 +3,7 @@ import type { Theme } from "@/shared/theme/theme";
 import { PaperBanner } from "@/shared/ui/artwork/paper-banner";
 import { Field, Input } from "@/shared/ui/forms/field";
 import { PhotoPicker } from "@/shared/ui/forms/photo-picker";
-import { PageTitle } from "@/shared/ui/layout/page-title";
+import { Title } from "@/shared/ui/layout/title";
 
 import { type Sizes, SIZES } from "../../domain/sizes";
 import {
@@ -31,7 +31,7 @@ export function SettingsHeader({ person }: { person: ThemedUser }) {
           />
         </div>
         <div className="mt-4">
-          <PageTitle>Editar perfil</PageTitle>
+          <Title as="h1">Editar perfil</Title>
         </div>
       </div>
     </header>

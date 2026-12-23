@@ -2,7 +2,8 @@
 
 import { personPath } from "@/modules/users";
 import { ButtonLink } from "@/shared/ui/actions/button-link";
-import { SectionHeading } from "@/shared/ui/layout/section-heading";
+import { Title } from "@/shared/ui/layout/title";
+import { TitleBar } from "@/shared/ui/layout/title-bar";
 
 import { DATES_PATH } from "../../events.routes";
 import { DateRow } from "../components/date-row";
@@ -24,7 +25,7 @@ export function NearDatesView({ viewerId }: { viewerId: string }) {
 
   return (
     <section aria-labelledby="fechas">
-      <SectionHeading id="fechas" title="Próximos eventos" />
+      <TitleBar as="h2" id="fechas" title="Próximos eventos" />
       {near.length === 0 && <NothingNear />}
       <ul className="empty:hidden">
         {near.map((item) => (
@@ -47,7 +48,9 @@ function NothingNear() {
     <div className="flex items-center gap-4">
       <EventMark photoPath={null} />
       <div>
-        <p className="text-lg font-bold">No hay nada cerca</p>
+        <Title as="p" variant="subtitle">
+          No hay nada cerca
+        </Title>
         <p className="text-ink-soft">
           Los próximos {NEAR_DAYS} días están libres.
         </p>

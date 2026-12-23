@@ -5,8 +5,7 @@ import { useState } from "react";
 
 import { Button } from "@/shared/ui/actions/button";
 import { EmptyState } from "@/shared/ui/layout/empty-state";
-import { PageTitle } from "@/shared/ui/layout/page-title";
-import { SectionHeading } from "@/shared/ui/layout/section-heading";
+import { TitleBar } from "@/shared/ui/layout/title-bar";
 
 import type { CalendarEvent } from "../../domain/event.entity";
 import { DateList } from "../components/date-list";
@@ -26,13 +25,16 @@ export function DatesView({ viewerId }: { viewerId: string }) {
 
   return (
     <div className="page-width page-height max-w-3xl">
-      <div className="mb-heading flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <PageTitle>Próximos eventos</PageTitle>
-        <Button onClick={() => setEditing({ event: null })}>
-          <CalendarPlus aria-hidden="true" className="size-5" />
-          Crear evento
-        </Button>
-      </div>
+      <TitleBar
+        as="h1"
+        title="Próximos eventos"
+        action={
+          <Button onClick={() => setEditing({ event: null })}>
+            <CalendarPlus aria-hidden="true" className="size-5" />
+            Crear<span className="sr-only"> evento</span>
+          </Button>
+        }
+      />
       {upcoming.length === 0 && (
         <EmptyState>
           Acá vas a ver los cumpleaños de tus gifters y los eventos que
@@ -42,7 +44,7 @@ export function DatesView({ viewerId }: { viewerId: string }) {
       {upcoming.length > 0 && <DateList items={upcoming} {...list} />}
       {past.length > 0 && (
         <section aria-labelledby="pasadas" className="mt-section">
-          <SectionHeading id="pasadas" title="Ya pasaron" />
+          <TitleBar as="h2" id="pasadas" title="Ya pasaron" />
           <DateList items={past} {...list} />
         </section>
       )}

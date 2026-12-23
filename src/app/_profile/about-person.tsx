@@ -11,6 +11,7 @@ import {
 } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { ToggleChevron } from "@/shared/ui/display/toggle-chevron";
+import { Title } from "@/shared/ui/layout/title";
 
 type AboutPersonProps = { person: ThemedUser; isMine: boolean };
 
@@ -24,7 +25,7 @@ export function AboutPerson({ person, isMine }: AboutPersonProps) {
 
   return (
     <aside className="min-w-0 border-y border-line/30 py-2 lg:sticky lg:top-24 lg:order-last lg:self-start lg:border-y-0 lg:border-l lg:py-0 lg:pl-10">
-      <h2 className="font-display text-title">
+      <Title as="h2">
         <button
           type="button"
           aria-expanded={open}
@@ -35,8 +36,8 @@ export function AboutPerson({ person, isMine }: AboutPersonProps) {
           {title}
           <ToggleChevron open={open} />
         </button>
-        <span className="hidden lg:block">{title}</span>
-      </h2>
+        <span className="hidden min-h-11 items-center lg:flex">{title}</span>
+      </Title>
       <div id="sobre" className={cx("lg:block", !open && "hidden")}>
         <LikesView ownerId={person.id} isMine={isMine} />
         <AboutNotes about={person.about} isMine={isMine} />

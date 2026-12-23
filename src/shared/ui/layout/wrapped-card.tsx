@@ -5,6 +5,8 @@ import { Bow } from "@/shared/ui/artwork/bow";
 import { Logo } from "@/shared/ui/artwork/logo";
 import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper";
 
+import { Title } from "./title";
+
 const theme = THEMES[0];
 
 type WrappedCardProps = {
@@ -40,9 +42,9 @@ export function WrappedCard({ title, note, children }: WrappedCardProps) {
           <p className="text-4xl leading-none text-paper">
             <Logo ribbon="white" />
           </p>
-          <h1 className="mt-2 text-xl leading-snug font-bold wrap-anywhere">
+          <Title as="h1" variant="subtitle" className="mt-2">
             {title}
-          </h1>
+          </Title>
           <p className="text-ink-soft">{note}</p>
         </div>
         {children}
