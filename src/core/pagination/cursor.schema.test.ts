@@ -15,7 +15,7 @@ test("sin parámetros es la primera página", () => {
 test("lee la fecha como la manda la base", () => {
   expect(parse({ before: DATE, beforeId: ID })).toEqual({
     ok: true,
-    data: { createdAt: DATE, id: ID },
+    data: { date: DATE, id: ID },
   });
 });
 

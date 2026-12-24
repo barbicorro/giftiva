@@ -1,10 +1,15 @@
 /**
- * El dueño de la lista y quien lo anotó lo ven siempre. Esto dice quién más:
+ * El dueño de la lista y quien lo agregó lo ven siempre. Esto dice quién más:
  * todos los amigos del dueño, los de `viewerIds` o nadie.
  */
 export const VISIBILITIES = ["friends", "chosen", "private"] as const;
 
 export type Visibility = (typeof VISIBILITIES)[number];
+
+/** Se lo regalaron o se lo compró. */
+export const RECEPTIONS = ["gift", "purchase"] as const;
+
+export type Reception = (typeof RECEPTIONS)[number];
 
 export type Gift = {
   id: string;
@@ -16,7 +21,7 @@ export type Gift = {
   price: number | null;
   photoPath: string | null;
   categoryId: string | null;
-  /** Null si quien lo anotó ya no tiene cuenta. */
+  /** Null si quien lo agregó ya no tiene cuenta. */
   addedBy: string | null;
   visibility: Visibility;
   viewerIds: string[];
@@ -28,7 +33,17 @@ export type Gift = {
   isClaimed: boolean;
   /** Quién. Para el dueño siempre es null, porque es un secreto. */
   claimedBy: string | null;
+  /** Null mientras es una idea. Lo marca el dueño. */
+  receivedAs: Reception | null;
+  receivedAt: string | null;
 };
+
+/** Ya no hace falta regalarlo. */
+export const isTaken = ({
+  isClaimed,
+  receivedAs,
+}: Pick<Gift, "isClaimed" | "receivedAs">): boolean =>
+  isClaimed || receivedAs !== null;
 
 /** La base tiene el mismo tope. */
 export const FEATURED_MAX = 6;
@@ -49,7 +64,12 @@ export type GiftInput = Pick<
 };
 
 /** Lo que se sabe de la lista entera sin traer todos los regalos. */
-export type GiftsSummary = { total: number; categoryIds: string[] };
+export type GiftsGroupSummary = { total: number; categoryIds: string[] };
+
+export type GiftsSummary = {
+  ideas: GiftsGroupSummary;
+  received: GiftsGroupSummary;
+};
 
 /** Con qué empieza un regalo nuevo. */
 export type GiftTemplate = Partial<

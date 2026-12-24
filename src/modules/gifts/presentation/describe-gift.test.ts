@@ -36,6 +36,8 @@ const gift = (addedBy: string | null): Gift => ({
   isFeatured: false,
   isClaimed: false,
   claimedBy: null,
+  receivedAs: null,
+  receivedAt: null,
 });
 
 const describeAs = (viewerId: string, addedBy: string | null) =>
@@ -79,6 +81,37 @@ describe("quién lo regala", () => {
   });
 });
 
+const boughtAs = (viewerId: string, claimedBy: string | null) =>
+  describeGift(
+    {
+      ...gift("ana"),
+      receivedAs: "purchase",
+      isClaimed: claimedBy !== null,
+      claimedBy,
+    },
+    { owner: people[0], viewerId, people },
+  );
+
+describe("lo que ya tiene", () => {
+  test("lo ve distinto el dueño", () => {
+    expect(boughtAs("ana", null).claim).toMatchObject({ isOwner: true });
+    expect(boughtAs("beto", null)).toMatchObject({
+      claim: { kind: "received", as: "purchase", isOwner: false },
+      price: 5000,
+    });
+  });
+
+  test("solo quien lo iba a regalar se puede arrepentir", () => {
+    expect(boughtAs("beto", "beto").claim).toMatchObject({
+      canRelease: true,
+    });
+    expect(boughtAs("beto", "caro")).toMatchObject({
+      claim: { canRelease: false },
+      price: null,
+    });
+  });
+});
+
 test.each([
   ["lo ven todos", { visibility: "friends" }, null],
   ["lo ven algunos", { visibility: "chosen" }, "Lo ven vos y Beto"],
@@ -116,17 +149,17 @@ describe("describeGift", () => {
     });
   });
 
-  test("en mi lista veo quién anotó", () => {
+  test("en mi lista veo quién lo agregó", () => {
     expect(describeAs("ana", "beto")).toMatchObject({
       canEdit: true,
-      note: { text: "Lo anotó Beto", author: { id: "beto" } },
+      note: { text: "Lo agregó Beto", author: { id: "beto" } },
     });
   });
 
-  test("en otra lista edito lo que anoté yo", () => {
+  test("en otra lista edito lo que agregué yo", () => {
     expect(describeAs("beto", "beto")).toMatchObject({
       canEdit: true,
-      note: { text: "Lo anotaste vos" },
+      note: { text: "Lo agregaste vos" },
     });
   });
 

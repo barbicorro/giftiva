@@ -12,6 +12,10 @@ import {
   type FeatureGiftInput,
 } from "./application/commands/feature-gift.command";
 import {
+  receiveGift,
+  type ReceiveGiftInput,
+} from "./application/commands/receive-gift.command";
+import {
   type SaveGiftInput,
   saveGift,
 } from "./application/commands/save-gift.command";
@@ -36,6 +40,7 @@ export function createGiftsModule(db: SupabaseClient) {
     summarizeGifts: (ownerId: string) => summarizeGifts({ gifts }, ownerId),
     saveGift: (input: SaveGiftInput) => saveGift({ gifts, images }, input),
     featureGift: (input: FeatureGiftInput) => featureGift({ gifts }, input),
+    receiveGift: (input: ReceiveGiftInput) => receiveGift({ gifts }, input),
     claimGift: (input: ClaimGiftInput) => claimGift({ gifts }, input),
     deleteGift: (id: string) => deleteGift({ gifts, images }, id),
   };

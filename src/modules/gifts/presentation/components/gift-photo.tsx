@@ -1,4 +1,4 @@
-import type { Gift } from "../../domain/gift.entity";
+import { type Gift, isTaken } from "../../domain/gift.entity";
 import type { GiftAudience, GiftClaim } from "../describe-gift";
 import { AudienceBadge } from "./audience-badge";
 import { ClaimBadge } from "./claim-tag";
@@ -10,13 +10,13 @@ type GiftPhotoProps = {
   claim: GiftClaim | null;
 };
 
-/** Las caras son de quienes lo ven. Si ya lo regalan, eso se lee abajo. */
+/** Las caras son de quienes lo ven. Si ya lo regalan o lo tiene, eso se lee abajo. */
 export function GiftPhoto({ gift, audience, claim }: GiftPhotoProps) {
   return (
     <div className="relative">
       <GiftThumbnail gift={gift} />
       <div className="pointer-events-none absolute inset-x-2 bottom-2 flex gap-1">
-        {audience && !gift.isClaimed && <AudienceBadge audience={audience} />}
+        {audience && !isTaken(gift) && <AudienceBadge audience={audience} />}
         {claim && <ClaimBadge claim={claim} />}
       </div>
     </div>

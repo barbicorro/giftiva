@@ -1,13 +1,24 @@
+import { Skeleton } from "@/shared/ui/display/skeleton";
 import { Page } from "@/shared/ui/layout/page";
-import { WithAside } from "@/shared/ui/layout/with-aside";
+import { CARD_GRID } from "@/shared/view-mode/card-grid";
 
+const CARDS = ["primera", "segunda", "tercera"];
+
+/** Con la forma de lo que viene: un título y tarjetas con su foto. */
 export default function Loading() {
   return (
-    <output aria-label="Cargando" className="motion-safe:animate-pulse">
+    <output aria-label="Cargando">
       <Page>
-        <WithAside aside={<div className="h-60 rounded-panel bg-paper-soft" />}>
-          <div className="h-96 rounded-panel bg-paper-soft" />
-        </WithAside>
+        <Skeleton className="h-9 w-44 rounded-control" />
+        <div className={CARD_GRID}>
+          {CARDS.map((card) => (
+            <div key={card} className="space-y-3 pb-10">
+              <Skeleton className="aspect-4/3 rounded-card" />
+              <Skeleton className="h-5 w-2/3 rounded-full" />
+              <Skeleton className="h-4 w-1/3 rounded-full" />
+            </div>
+          ))}
+        </div>
       </Page>
     </output>
   );

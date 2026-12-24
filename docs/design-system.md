@@ -52,6 +52,8 @@ They are in `src/shared/ui/`, grouped by use.
 | `Photo` | Saved image, without the white margins that stores add around it |
 | `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs |
 | `EntityIcon` | Library icon or uploaded icon |
+| `Skeleton` | Place of something that is still loading |
+| `Tabs` | Switches between two lists of the same thing, such as ideas and past gifts |
 | `LoadMore` | Loads the next page near the end of a list |
 | `Toast` | Short notice that an action worked. Nobody draws it: `useActionMutation` shows the text of `success`, so every action that changes something needs one |
 | `Sheet` | Panel with a form and a strip of the current paper on top. The save button stays at the bottom while the form scrolls. `removal` adds the delete button |
@@ -64,6 +66,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `ConfirmMenu` | Three dots with one action that opens a `ConfirmDialog` |
 | `DeleteButton` | Delete action that opens a `ConfirmDialog` |
 | `Menu` | Button that opens a short list of links and actions |
+| `DropdownPanel` | The list that `Menu` and the selects open. On a phone it is a sheet from the bottom with a title, and on a computer it sits next to its button. Use it with `useDropdown` |
 | `InfoBlock` | One topic inside a panel |
 | `SearchInput` | Search field |
 | `FormError` | Error message |
@@ -93,7 +96,7 @@ A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that fo
 
 Do not set `viewportFit: "cover"` or add space at the top. The browser already keeps the page clear of the status bar, and some Android browsers would count that space twice. At the bottom, Chrome moves the page behind the gesture bar after a scroll. A bar fixed there uses `bottom-bar`, and anything else fixed there adds `--gesture-bar`.
 
-In the installed app, Chrome paints the gesture bar with `theme_color` from the manifest and does not follow the page. It is white to match the bottom bar.
+In the installed app, Chrome paints the gesture bar with `theme_color` from the manifest and does not follow the page. It is white to match the bottom bar. `background_color` is the color of the icon, so the screen that Android shows while the app opens has only the letter and not a square.
 
 The navigation uses the color of the person who is signed in. On a profile the whole app changes to the color of the owner.
 
@@ -105,7 +108,9 @@ Pages in the bottom bar fade in. On a phone, any other page comes in from the ri
 
 The back button of the phone changes the page without movement because React skips it to keep the scroll position.
 
-A sheet comes up from the bottom and goes down when it closes. Close it with `close` from `useModalDialog`, which waits for that. People who ask their phone for less motion get only the fade between pages.
+A sheet comes up from the bottom and goes down when it closes. Close it with `close` from `useModalDialog`, which waits for that. Menus and selects do the same on a phone, so every choice is near the thumb.
+
+A field with `data-autofocus` gets the focus only with a mouse or a trackpad. On a touch screen it would open the keyboard over a sheet that is still coming up. People who ask their phone for less motion get only the fade between pages.
 
 ## Paper
 
@@ -124,8 +129,8 @@ Every post in the feed uses `PostCard`, with a small line for who and when and t
 ## Rules
 
 - The gift is what people look at first. Who added it and when is context, so it stays small.
-- The category goes above the name in small text. Price and reason go below the name, and then the date and the author. A short badge on the photo says that someone will give it, and the name goes under the date because a long name does not fit on a photo. In the list view both are one tag under the text. The faces on a photo are always who sees the gift. Once someone gives it, the badge takes their place and the text under the date says who sees it.
-- The actions of a gift are over its photo, or beside the text in the list view. In your own list they are a star and a pencil, and in the list of a friend they are a menu.
+- The category goes above the name in small text. Price and reason go below the name, and then the date and the author. A short badge on the photo says that someone will give it or that the owner already has it, and the name goes under the date because a long name does not fit on a photo. In the list view both are one tag under the text. The faces on a photo are always who sees the gift. Once someone gives it, the badge takes their place and the text under the date says who sees it.
+- The actions of a gift are over its photo, or beside the text in the list view. They are always the three-dot menu. Only the owner can feature a gift, so that action is only in the menu of your own ideas.
 - In the cards view, each fact is a row of the grid, so photos, names and prices line up between cards. The name is a `subtitle` and the price is `text-base` in every view. The price also has the color of the paper and some space above, so it does not read as part of the name. A gift without a category or a price says so in the same style as the real one, also in the feed. The price that is hidden because someone else gives the gift leaves its row empty. The feed does the same with its header, picture and text.
 - Touch controls are at least 44 px high.
 - Fields use text of at least 16 px because iPhones zoom in on smaller text.

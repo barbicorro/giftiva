@@ -11,7 +11,7 @@ import { useGiftActions } from "../hooks/use-gift-actions";
 import { GiftDetails } from "./gift-details";
 import { GiftMenu } from "./gift-menu";
 import { GiftPhoto } from "./gift-photo";
-import { OwnerButtons } from "./owner-buttons";
+import { OwnerMenu } from "./owner-menu";
 
 type GiftListProps = ListContext & {
   gifts: Gift[];
@@ -35,14 +35,14 @@ const LAYOUTS: Record<ViewMode, Layout> = {
     item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-10",
     photo: "mb-3",
     details: "row-span-7 grid grid-cols-1 grid-rows-subgrid",
-    actions: "absolute top-1.5 right-1.5 flex rounded-full bg-white shadow-sm",
+    actions: "absolute top-1.5 right-1.5 rounded-full bg-white shadow-sm",
   },
   list: {
     list: "divide-y divide-line/30",
     item: "flex gap-3 py-4 first:pt-0 sm:gap-4",
     photo: "w-24 flex-none self-start sm:w-32",
     details: "min-w-0 flex-1",
-    actions: "-mt-2 -mr-2 flex flex-none flex-col self-start",
+    actions: "-mt-2 -mr-2 flex-none self-start",
   },
 };
 
@@ -74,7 +74,7 @@ type GiftItemProps = ReturnType<typeof describeGift> & {
 
 function GiftItem(props: GiftItemProps) {
   const { gift, mode, audience, note, price, claim, copy } = props;
-  const { canFeature, canEdit, onEdit, onCopy } = props;
+  const { isMine, canEdit, onEdit, onCopy } = props;
   const layout = LAYOUTS[mode];
   const actions = useGiftActions(gift);
   // En la lista la foto es chica, y el aviso no entra encima.
@@ -100,8 +100,8 @@ function GiftItem(props: GiftItemProps) {
         className={layout.details}
       />
       <div className={layout.actions}>
-        {canFeature ? (
-          <OwnerButtons gift={gift} actions={actions} onEdit={onEdit} />
+        {isMine ? (
+          <OwnerMenu gift={gift} actions={actions} onEdit={onEdit} />
         ) : (
           <GiftMenu
             gift={gift}

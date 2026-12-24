@@ -18,7 +18,11 @@ export function AccountMenu({ viewer }: { viewer: ThemedUser }) {
       }
       triggerClassName="block rounded-full focus-visible:outline-white"
     >
-      <Title as="p" variant="subtitle" className="truncate px-3 pt-2 pb-2.5">
+      <Title
+        as="p"
+        variant="subtitle"
+        className="truncate px-3 pt-2 pb-2.5 max-md:hidden"
+      >
         {viewer.name}
       </Title>
       <Link href={personPath(viewer.id)} className={MENU_ITEM}>

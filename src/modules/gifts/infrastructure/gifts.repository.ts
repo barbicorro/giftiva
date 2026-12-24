@@ -3,7 +3,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { olderThan } from "@/core/supabase/older-than";
 import { readRows, writeRow } from "@/core/supabase/rows";
 
-import type { GiftsRepository } from "../domain/gifts-repository.interface";
+import type {
+  GiftGroup,
+  GiftsRepository,
+} from "../domain/gifts-repository.interface";
 import {
   type ClaimedGiftRow,
   GIFT_COLUMNS,
@@ -19,7 +22,19 @@ const CLAIMS_TABLE = "gift_claims";
 const CLAIM_ID = "id:gift_id";
 const ALREADY_CLAIMED = "Ya lo va a regalar alguien.";
 
-type GiftsSummaryRow = { total: number; category_ids: string[] };
+/** Lo que alguien se compró sigue ahí, para que quien lo iba a regalar se entere. */
+const NOT_GIVEN_YET = "received_as.is.null,received_as.eq.purchase";
+
+type GiftsSummaryRow = {
+  total: number;
+  category_ids: string[];
+  received_total: number;
+  received_category_ids: string[];
+};
+
+/** Según qué fecha se ordena y se pide cada página. */
+const dateColumnOf = (group: GiftGroup) =>
+  group === "received" ? "received_at" : "created_at";
 
 /**
  * En `like`, el % y el _ son comodines: acá se buscan tal cual. El * no se puede
@@ -33,17 +48,19 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
   const claims = () => db.from(CLAIMS_TABLE);
 
   return {
-    async find({ ownerId, isFeatured, search, categoryIds, before, limit }) {
+    async find({ ownerId, group, search, categoryIds, before, limit }) {
+      const date = dateColumnOf(group);
       let query = table()
         .select(GIFT_COLUMNS)
         .eq("owner_id", ownerId)
-        .eq("is_featured", isFeatured)
-        .order("created_at", { ascending: false })
+        .eq("is_featured", group === "featured")
+        .filter("received_at", group === "received" ? "not.is" : "is", null)
+        .order(date, { ascending: false })
         .order("id", { ascending: false })
         .limit(limit);
       if (search) query = query.like("search_text", containing(search));
       if (categoryIds.length > 0) query = query.in("category_id", categoryIds);
-      if (before) query = query.or(olderThan(before));
+      if (before) query = query.or(olderThan(before, date));
       return (await readRows<GiftRow>(query)).map(toGift);
     },
 
@@ -52,6 +69,7 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
         table()
           .select(`${GIFT_COLUMNS}, owner_id, ${CLAIMS_TABLE}!inner()`)
           .eq(`${CLAIMS_TABLE}.person_id`, personId)
+          .or(NOT_GIVEN_YET)
           .order("created_at", { ascending: false }),
       );
       return rows.map(toClaimedGift);
@@ -61,7 +79,13 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
       const [row] = await readRows<GiftsSummaryRow>(
         db.rpc("summarize_gifts", { owner: ownerId }),
       );
-      return { total: row.total, categoryIds: row.category_ids };
+      return {
+        ideas: { total: row.total, categoryIds: row.category_ids },
+        received: {
+          total: row.received_total,
+          categoryIds: row.received_category_ids,
+        },
+      };
     },
 
     async findPhotoPath(id) {
@@ -86,6 +110,11 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
     feature: (id, isFeatured) =>
       writeRow(db, () =>
         db.rpc("feature_gift", { gift: id, featured: isFeatured }),
+      ),
+
+    receive: (id, receivedAs) =>
+      writeRow(db, () =>
+        db.rpc("receive_gift", { gift: id, received: receivedAs }),
       ),
 
     claim: (id) =>

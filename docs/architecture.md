@@ -54,7 +54,7 @@ Each module keeps its own query keys next to its hooks. After a write, `useActio
 
 ### Pages of data
 
-The feed and the gifts arrive in pages because a long list makes the first view slow. `src/core/pagination` has the cursor, which is the date and the id of the last row. A cursor stays correct when someone adds a row while another person scrolls.
+The feed and the gifts arrive in pages because a long list makes the first view slow. `src/core/pagination` has the cursor, which is the date and the id of the last row. The date is when it was added, or when it was received in the past gifts. A cursor stays correct when someone adds a row while another person scrolls.
 
 The database searches and filters the gifts because the browser has only some of them. `gifts.search_text` holds the text without accents, and `normalize_text()` must give the same result as `normalizeText`. `summarize_gifts()` returns the count and the categories of the whole list without its rows.
 

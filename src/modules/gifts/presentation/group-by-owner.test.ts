@@ -34,6 +34,8 @@ const gift = (id: string, ownerId: string): ClaimedGift => ({
   isSurprise: false,
   isFeatured: false,
   isClaimed: true,
+  receivedAs: null,
+  receivedAt: null,
   claimedBy: "yo",
 });
 

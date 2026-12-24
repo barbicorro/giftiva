@@ -24,6 +24,7 @@ export function MultiSelect(props: MultiSelectProps) {
   return (
     <Dropdown
       label={label}
+      isMultiple
       value={<span className="truncate">{names || emptyLabel}</span>}
     >
       {options.map((option) => (

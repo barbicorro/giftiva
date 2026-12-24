@@ -2,6 +2,7 @@ import type {
   ClaimedGift,
   Gift,
   GiftInput,
+  Reception,
   Visibility,
 } from "../domain/gift.entity";
 
@@ -21,10 +22,12 @@ export type GiftRow = {
   is_featured: boolean;
   is_claimed: boolean;
   claimed_by: string | null;
+  received_as: Reception | null;
+  received_at: string | null;
 };
 
 export const GIFT_COLUMNS =
-  "id, created_at, name, url, reason, price, photo_path, category_id, added_by, visibility, viewer_ids, is_surprise, is_featured, is_claimed, claimed_by";
+  "id, created_at, name, url, reason, price, photo_path, category_id, added_by, visibility, viewer_ids, is_surprise, is_featured, is_claimed, claimed_by, received_as, received_at";
 
 export const toGift = (row: GiftRow): Gift => ({
   id: row.id,
@@ -42,6 +45,8 @@ export const toGift = (row: GiftRow): Gift => ({
   isFeatured: row.is_featured,
   isClaimed: row.is_claimed,
   claimedBy: row.claimed_by,
+  receivedAs: row.received_as,
+  receivedAt: row.received_at,
 });
 
 export type ClaimedGiftRow = GiftRow & { owner_id: string };

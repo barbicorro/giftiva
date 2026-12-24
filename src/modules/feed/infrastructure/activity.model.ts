@@ -1,4 +1,5 @@
 import { deserializeIcon } from "@/core/icon";
+import type { Reception } from "@/modules/gifts";
 
 import type { Activity } from "../domain/activity.entity";
 
@@ -17,12 +18,13 @@ export type ActivityRow = {
   is_surprise: boolean;
   is_claimed: boolean;
   claimed_by: string | null;
+  received_as: Reception | null;
   icon: string | null;
   created_at: string;
 };
 
 export const ACTIVITY_COLUMNS =
-  "id, kind, actor_id, owner_id, title, url, reason, price, has_price, photo_path, category_id, is_surprise, is_claimed, claimed_by, icon, created_at";
+  "id, kind, actor_id, owner_id, title, url, reason, price, has_price, photo_path, category_id, is_surprise, is_claimed, claimed_by, received_as, icon, created_at";
 
 export function toActivity(row: ActivityRow): Activity {
   const base = {
@@ -46,6 +48,7 @@ export function toActivity(row: ActivityRow): Activity {
       isSurprise: row.is_surprise,
       isClaimed: row.is_claimed,
       claimedBy: row.claimed_by,
+      receivedAs: row.received_as,
     };
   }
   if (row.kind === "like") {

@@ -22,6 +22,8 @@ const GIFT: Gift = {
   isFeatured: true,
   isClaimed: false,
   claimedBy: null,
+  receivedAs: null,
+  receivedAt: null,
 };
 
 const setup = (featured: number) => ({
@@ -43,7 +45,7 @@ test("con el máximo avisa y no guarda, pero deja sacar", async () => {
   const input = { id: "g2", ownerId: "ana" };
   expect(await featureGift({ gifts }, { ...input, isFeatured: true })).toEqual({
     ok: false,
-    error: "Podés destacar hasta 6 regalos. Sacá uno para sumar otro.",
+    error: "Podés destacar hasta 6 regalos. Sacá uno para agregar otro.",
   });
   expect(gifts.feature).not.toHaveBeenCalled();
   await featureGift({ gifts }, { ...input, isFeatured: false });

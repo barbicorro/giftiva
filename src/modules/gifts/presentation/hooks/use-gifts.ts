@@ -19,6 +19,7 @@ export function useGifts(ownerId: string, criteria: GiftCriteria) {
   });
   return {
     ...pagesOf(query),
+    isPending: query.isLoading,
     error: query.isLoadingError ? SEARCH_ERROR : null,
   };
 }

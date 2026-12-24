@@ -14,7 +14,7 @@ export function useGiftFilter(availableIds: string[]) {
   // Al borrar el último regalo de una categoría elegida, deja de filtrar.
   const available = (id: string) => availableIds.includes(id);
   const selectedIds = picked.filter(available);
-  const criteria: GiftCriteria = {
+  const criteria: Omit<GiftCriteria, "isReceived"> = {
     search: useDebouncedValue(search, TYPING_MS).trim(),
     categoryIds: selectedIds,
   };

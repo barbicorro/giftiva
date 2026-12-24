@@ -7,13 +7,13 @@ import { SearchInput } from "@/shared/ui/forms/search-input";
 import type { GiftFilter } from "../hooks/use-gift-filter";
 
 type GiftsToolbarProps = {
-  isMine: boolean;
   filter: GiftFilter;
-  onAdd: () => void;
+  /** Sin esto no hay botón para agregar. */
+  onAdd?: () => void;
 };
 
 /** En el celular el buscador ocupa toda una fila, así se lee lo que se escribe. */
-export function GiftsToolbar({ isMine, filter, onAdd }: GiftsToolbarProps) {
+export function GiftsToolbar({ filter, onAdd }: GiftsToolbarProps) {
   return (
     <div className="mb-6 flex flex-wrap gap-3">
       <div className="w-full md:w-auto md:flex-1">
@@ -30,10 +30,12 @@ export function GiftsToolbar({ isMine, filter, onAdd }: GiftsToolbarProps) {
           onChange={filter.setSelectedIds}
         />
       </div>
-      <Button className="min-h-13" onClick={onAdd}>
-        <Plus aria-hidden="true" className="size-5" />
-        {isMine ? "Agregar" : "Anotar"}
-      </Button>
+      {onAdd && (
+        <Button className="min-h-13" onClick={onAdd}>
+          <Plus aria-hidden="true" className="size-5" />
+          Agregar
+        </Button>
+      )}
     </div>
   );
 }

@@ -13,6 +13,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | Visibility | Show each gift to all your friends, to some of them or to nobody |
 | Surprises | Save an idea for a friend that they never see and plan it with the friends you choose |
 | Claims | Tell the other friends that you will give a gift. The owner of the list sees that someone will give it but not who, and the others stop seeing the price. See all of yours in one page, by person |
+| Past gifts | Mark a gift as received or bought. It leaves your ideas and stays in a history that your friends can see for inspiration |
 | Copy | Add a gift from the list of a friend to your own list |
 | Friends | See the list of a friend, add a gift idea with your name on it or stop being friends |
 | Dates | See how many days are left until the birthdays of your friends and the events you take part in. Create an event, such as a wedding or Christmas, add a photo and choose who sees it |
@@ -30,10 +31,14 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | --- | --- | --- | --- |
 | ![Feed on a phone](docs/images/feed-phone.png) | ![Profile on a phone](docs/images/profile-phone.png) | ![Gift form with the friends who can see the gift](docs/images/gift-form.png) | ![Form to edit your profile, with your paper at the top](docs/images/edit-profile-phone.png) |
 
+On a phone, menus and selects open from the bottom, and the past gifts are next to the ideas:
+
+![Menu of a gift, notice, past gifts, form and categories on a phone](docs/images/lists-phone.png)
+
 ## Before you deploy this version
 
 > [!IMPORTANT]
-> The production database needs these thirteen migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
+> The production database needs these fourteen migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
 
 1. Open **SQL Editor** in the Supabase project and run each pending file once, in this order:
    1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
@@ -49,6 +54,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
    11. [`20261227120000_permisos_mas_finos.sql`](supabase/migrations/20261227120000_permisos_mas_finos.sql)
    12. [`20261228120000_novedades_con_link_y_precio.sql`](supabase/migrations/20261228120000_novedades_con_link_y_precio.sql)
    13. [`20261229120000_novedades_con_quien_regala.sql`](supabase/migrations/20261229120000_novedades_con_quien_regala.sql)
+   14. [`20261230120000_regalos_pasados.sql`](supabase/migrations/20261230120000_regalos_pasados.sql)
 2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them a new account could see every list.
 3. Deploy the app.
 4. Delete this section.
