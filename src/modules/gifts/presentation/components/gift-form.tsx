@@ -2,7 +2,9 @@
 
 import { Suspense } from "react";
 
+import { personPath } from "@/modules/users";
 import { Sheet } from "@/shared/ui/overlays/sheet";
+import type { Notice } from "@/shared/ui/overlays/toast";
 
 import type { Gift, GiftTemplate } from "../../domain/gift.entity";
 import type { ListContext } from "../describe-audience";
@@ -15,12 +17,20 @@ type GiftFormProps = ListContext & {
   /** Solo para un regalo nuevo. */
   template?: GiftTemplate;
   onClose: () => void;
-  onSaved?: () => void;
 };
 
 function titleOf({ gift, owner, viewerId }: GiftFormProps): string {
   if (gift) return "Editar regalo";
   return owner.id === viewerId ? "Nuevo regalo" : `Anotar para ${owner.name}`;
+}
+
+function noticeOf({ gift, owner, viewerId }: GiftFormProps): Notice {
+  if (gift) return { text: "Se guardaron los cambios." };
+  if (owner.id !== viewerId) return { text: `Se anotó para ${owner.name}.` };
+  return {
+    text: "Se agregó a tu lista.",
+    link: { href: personPath(viewerId), label: "Verla" },
+  };
 }
 
 export function GiftForm(props: GiftFormProps) {
@@ -32,8 +42,8 @@ export function GiftForm(props: GiftFormProps) {
 }
 
 function GiftSheet(props: GiftFormProps) {
-  const { gift, template, onClose, onSaved, ...context } = props;
-  const save = useSaveGift(context.owner.id, gift?.id ?? null);
+  const { gift, template, onClose, ...context } = props;
+  const save = useSaveGift(context.owner.id, gift?.id ?? null, noticeOf(props));
   const remove = useDeleteGift();
 
   return (
@@ -49,7 +59,6 @@ function GiftSheet(props: GiftFormProps) {
         }
       }
       onClose={onClose}
-      onSaved={onSaved}
     >
       <GiftFields {...context} gift={gift} template={template} />
     </Sheet>

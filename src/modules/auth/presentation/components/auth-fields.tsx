@@ -1,7 +1,9 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 
+import { IconButton } from "@/shared/ui/actions/icon-button";
 import { Field, Input } from "@/shared/ui/forms/field";
 
 type AuthFieldProps = ComponentProps<typeof Input> & { label: string };
@@ -29,9 +31,29 @@ export function EmailField() {
 }
 
 export function PasswordField(props: ComponentProps<typeof Input>) {
+  const [isVisible, setIsVisible] = useState(false);
+
   return (
-    <Field label="Contraseña">
-      <Input name="password" type="password" required {...props} />
-    </Field>
+    <div className="relative">
+      <Field label="Contraseña">
+        <Input
+          name="password"
+          type={isVisible ? "text" : "password"}
+          required
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          className="pr-13"
+          {...props}
+        />
+      </Field>
+      {/* Afuera del `label`, para que no se lea como parte de su nombre. */}
+      <IconButton
+        label={isVisible ? "Ocultar la contraseña" : "Ver la contraseña"}
+        icon={isVisible ? EyeOff : Eye}
+        onClick={() => setIsVisible(!isVisible)}
+        className="absolute right-1 bottom-1 text-ink-soft"
+      />
+    </div>
   );
 }

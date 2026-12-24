@@ -4,6 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { SubmitEvent } from "react";
 
 import type { Result } from "@/core/result";
+import type { Notice } from "@/shared/ui/overlays/toast";
+import { useToast } from "@/shared/ui/overlays/toast-provider";
 
 const CONNECTION_ERROR =
   "No se pudo guardar. Revisá tu conexión. Si sigue igual, copiá lo que escribiste y recargá la página.";
@@ -15,8 +17,6 @@ export type ActionMutation<Input, Output = null> = {
   data: Output | null;
   error: string | null;
   isPending: boolean;
-  /** Lo que se está guardando, para mostrarlo sin esperar. */
-  pending: Input | null;
   mutate: (input: Input, options?: { onSuccess?: () => void }) => void;
 };
 
@@ -25,7 +25,9 @@ function messageOf(error: Error | null): string | null {
   return error instanceof ActionError ? error.message : CONNECTION_ERROR;
 }
 
-type Options = {
+type Options<Input> = {
+  /** El aviso de que salió bien. Sin esto, tiene que notarse de otra forma. */
+  success?: (input: Input) => Notice;
   /** Falso cuando la acción no cambia nada de lo que se ve. */
   refreshes?: boolean;
   /** Corre aunque el componente ya no esté, a diferencia del de `mutate`. */
@@ -39,21 +41,23 @@ type Options = {
  */
 export function useActionMutation<Input = void, Output = null>(
   action: (input: Input) => Promise<Result<Output>>,
-  { refreshes = true, onSuccess }: Options = {},
+  { success, refreshes = true, onSuccess }: Options<Input> = {},
 ): ActionMutation<Input, Output> {
   const client = useQueryClient();
-  const { data, error, isPending, variables, mutate } = useMutation({
+  const showToast = useToast();
+  const { data, error, isPending, mutate } = useMutation({
     mutationFn: async (input: Input) => {
       const result = await action(input);
       if (!result.ok) throw new ActionError(result.error);
       return result.data;
     },
     onSuccess: () => onSuccess?.(),
-    onSettled: (_data, failure) => {
-      if (!refreshes) return undefined;
-      const refreshed = client.invalidateQueries();
+    onSettled: async (_data, failure, input) => {
+      const refreshed = refreshes ? client.invalidateQueries() : undefined;
       // Un error se muestra ya, sin esperar a que la lista se actualice.
-      return failure ? undefined : refreshed;
+      if (failure) return;
+      await refreshed;
+      if (success) showToast(success(input));
     },
   });
 
@@ -61,7 +65,6 @@ export function useActionMutation<Input = void, Output = null>(
     data: data ?? null,
     error: messageOf(error),
     isPending,
-    pending: isPending ? variables : null,
     mutate: (input, options) =>
       mutate(input, { onSuccess: () => options?.onSuccess?.() }),
   };

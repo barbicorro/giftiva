@@ -10,16 +10,22 @@ export const PICTURE = "aspect-4/3 w-full rounded-card";
 export const TITLE_LINK =
   "underline-offset-4 group-hover:underline after:absolute after:inset-0";
 
-const LAYOUTS: Record<ViewMode, { card: string; picture: string }> = {
-  // Sus 4 filas son las de la grilla, así un encabezado largo no baja la foto.
+const LAYOUTS: Record<
+  ViewMode,
+  { card: string; picture: string; menu: string }
+> = {
+  // Sus 3 filas son las de la grilla, así un encabezado largo no baja la foto.
   cards: {
-    card: "row-span-4 grid-cols-1 grid-rows-subgrid",
-    picture: "my-3",
+    card: "row-span-3 grid-cols-1 grid-rows-subgrid",
+    picture: "col-start-1 row-start-2 my-3",
+    menu: "relative col-start-1 row-start-2 mt-4.5 mr-1.5 self-start justify-self-end rounded-full bg-white shadow-sm",
   },
   // La foto a la izquierda y todo el texto en una sola columna.
   list: {
-    card: "content-start grid-cols-[6rem_minmax(0,1fr)] grid-rows-[auto_auto_1fr] gap-x-4 gap-y-1.5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-5",
-    picture: "col-start-1 row-span-3 row-start-1",
+    card: "content-start grid-cols-[6rem_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-4 gap-y-1.5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-5",
+    picture: "col-start-1 row-span-2 row-start-1",
+    // Su columna existe solo en las que tienen menú.
+    menu: "col-start-3 row-span-2 row-start-1 -mt-2 -mr-2 -ml-2 self-start",
   },
 };
 
@@ -33,12 +39,12 @@ type PostCardProps = PostFrame & {
   title: ReactNode;
   children?: ReactNode;
   /** Lo que se puede hacer sin salir de Novedades. */
-  reactions?: ReactNode;
+  menu?: ReactNode;
 };
 
 /** Todas las novedades tienen la misma forma, sean de lo que sean. */
 export function PostCard(props: PostCardProps) {
-  const { mode, header, picture, eyebrow, title, children, reactions } = props;
+  const { mode, header, picture, eyebrow, title, children, menu } = props;
   const layout = LAYOUTS[mode];
 
   return (
@@ -52,8 +58,8 @@ export function PostCard(props: PostCardProps) {
         </Title>
         {children}
       </div>
-      {/* Encima del link de la tarjeta. Va aunque esté vacía, porque es una fila. */}
-      <div className="relative z-10 not-empty:mt-3">{reactions}</div>
+      {/* Al final, para quedar encima del link que cubre la tarjeta. */}
+      {menu && <div className={layout.menu}>{menu}</div>}
     </article>
   );
 }

@@ -8,11 +8,6 @@ import { OwnGiftSheet } from "./own-gift-sheet";
 export function NewGift({ viewerId }: { viewerId: string }) {
   const sheet = useSheetParam(ADD_GIFT_PARAM);
 
-  return (
-    <OwnGiftSheet
-      viewerId={viewerId}
-      isOpen={sheet.isOpen}
-      onClose={sheet.close}
-    />
-  );
+  if (!sheet.isOpen) return null;
+  return <OwnGiftSheet viewerId={viewerId} onClose={sheet.close} />;
 }

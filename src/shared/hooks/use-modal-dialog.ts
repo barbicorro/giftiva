@@ -20,14 +20,14 @@ export function useModalDialog({ locked = false, onClose }: ModalDialog) {
   }, []);
 
   /** Espera a que termine la animación de salida, si el diálogo tiene una. */
-  async function close(done = onClose) {
+  async function close() {
     const dialog = ref.current;
     if (!dialog || "closing" in dialog.dataset) return;
     dialog.dataset.closing = "";
     await Promise.allSettled(
       dialog.getAnimations().map(({ finished }) => finished),
     );
-    done();
+    onClose();
   }
 
   const props = {

@@ -1,17 +1,35 @@
 import { ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
 
 import { CategoryTag } from "@/modules/categories";
-import { GiftBox, GiftSummary, SurpriseTag } from "@/modules/gifts";
+import {
+  ClaimBadge,
+  ClaimTag,
+  GiftBox,
+  GiftMenu,
+  GiftSummary,
+  GiverTag,
+  SurpriseTag,
+  useSharedGift,
+} from "@/modules/gifts";
 import { Photo } from "@/shared/ui/display/photo";
+import { FormError } from "@/shared/ui/forms/form-error";
 
 import type { GiftActivity } from "../../domain/activity.entity";
 import { PICTURE, PostCard, type PostFrame, TITLE_LINK } from "./post-card";
 
-type GiftPostProps = PostFrame & { gift: GiftActivity; reactions: ReactNode };
+type GiftPostProps = PostFrame &
+  Pick<ComponentProps<typeof GiftMenu>, "onCopy"> & {
+    gift: GiftActivity;
+    context: Parameters<typeof useSharedGift>[1];
+  };
 
-export function GiftPost({ gift, ...frame }: GiftPostProps) {
-  const picture = gift.photoPath ? (
+export function GiftPost(props: GiftPostProps) {
+  const { gift, context, onCopy, ...frame } = props;
+  const { claim, copy, actions, error } = useSharedGift(gift, context);
+  // En la lista la foto es chica, y el aviso no entra encima.
+  const isClaimOnPhoto = frame.mode === "cards";
+  const photo = gift.photoPath ? (
     <Photo path={gift.photoPath} alt="" className={PICTURE} />
   ) : (
     <GiftBox giftId={gift.id} className={PICTURE} />
@@ -20,7 +38,27 @@ export function GiftPost({ gift, ...frame }: GiftPostProps) {
   return (
     <PostCard
       {...frame}
-      picture={picture}
+      picture={
+        <div className="relative">
+          {photo}
+          {claim && isClaimOnPhoto && (
+            <div className="absolute inset-x-2 bottom-2 flex">
+              <ClaimBadge claim={claim} />
+            </div>
+          )}
+        </div>
+      }
+      menu={
+        copy && (
+          <GiftMenu
+            gift={gift}
+            actions={actions}
+            claim={claim}
+            copy={copy}
+            onCopy={onCopy}
+          />
+        )
+      }
       eyebrow={<CategoryTag id={gift.categoryId} />}
       title={
         gift.url ? <StoreTitle url={gift.url} name={gift.name} /> : gift.name
@@ -31,11 +69,12 @@ export function GiftPost({ gift, ...frame }: GiftPostProps) {
         hasPrice={gift.hasPrice}
         reason={gift.reason}
       />
-      {gift.isSurprise && (
-        <div className="mt-2">
-          <SurpriseTag />
-        </div>
-      )}
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 empty:hidden">
+        {gift.isSurprise && <SurpriseTag />}
+        {claim && isClaimOnPhoto && <GiverTag claim={claim} />}
+        {claim && !isClaimOnPhoto && <ClaimTag claim={claim} />}
+      </div>
+      <FormError message={error} />
     </PostCard>
   );
 }

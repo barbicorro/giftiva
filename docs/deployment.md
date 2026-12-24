@@ -42,6 +42,8 @@ Run all the migrations first, because they decide what a new account can see. Th
 | Confirm email | Off | The default Supabase email service only writes to members of the project |
 | Minimum password length | 8 | The app asks for the same length |
 
+If **Confirm email** stays on, a sign-up fails with "Se crearon muchas cuentas seguidas" or "Giftiva no está aceptando cuentas nuevas", because Supabase cannot send that email or only sends a few per hour. The logs of the deployment have the exact code.
+
 Anyone with the address of the app can create an account. A new account has no friends, so it sees only its own list. Nobody checks that the email belongs to the person, and Supabase limits how many accounts can be created in a short time.
 
 If you get fake accounts, turn on **Confirm email** with your own email service. Supabase also supports a CAPTCHA, but the app does not send its token yet.

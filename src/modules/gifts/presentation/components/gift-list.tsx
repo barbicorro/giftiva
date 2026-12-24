@@ -4,22 +4,21 @@ import { cx } from "@/shared/styles/cx";
 import { CARD_GRID } from "@/shared/view-mode/card-grid";
 import type { ViewMode } from "@/shared/view-mode/view-mode";
 
-import type { Gift } from "../../domain/gift.entity";
+import type { Gift, GiftTemplate } from "../../domain/gift.entity";
 import type { ListContext } from "../describe-audience";
 import { describeGift } from "../describe-gift";
-import type { FriendGiftHandlers } from "../hooks/use-friend-gift";
 import { useGiftActions } from "../hooks/use-gift-actions";
 import { GiftDetails } from "./gift-details";
 import { GiftMenu } from "./gift-menu";
 import { GiftPhoto } from "./gift-photo";
 import { OwnerButtons } from "./owner-buttons";
 
-type GiftListProps = ListContext &
-  FriendGiftHandlers & {
-    gifts: Gift[];
-    mode: ViewMode;
-    onEdit: (gift: Gift) => void;
-  };
+type GiftListProps = ListContext & {
+  gifts: Gift[];
+  mode: ViewMode;
+  onEdit: (gift: Gift) => void;
+  onCopy: (template: GiftTemplate) => void;
+};
 
 type Layout = {
   list: string;
@@ -48,7 +47,7 @@ const LAYOUTS: Record<ViewMode, Layout> = {
 };
 
 export function GiftList(props: GiftListProps) {
-  const { gifts, mode, onEdit, onCopy, onClaim, ...context } = props;
+  const { gifts, mode, onEdit, onCopy, ...context } = props;
 
   return (
     <ul className={LAYOUTS[mode].list}>
@@ -60,22 +59,22 @@ export function GiftList(props: GiftListProps) {
           {...describeGift(gift, context)}
           onEdit={() => onEdit(gift)}
           onCopy={onCopy}
-          onClaim={onClaim}
         />
       ))}
     </ul>
   );
 }
 
-type GiftItemProps = ReturnType<typeof describeGift> &
-  FriendGiftHandlers & {
-    gift: Gift;
-    mode: ViewMode;
-    onEdit: () => void;
-  };
+type GiftItemProps = ReturnType<typeof describeGift> & {
+  gift: Gift;
+  mode: ViewMode;
+  onEdit: () => void;
+  onCopy: (template: GiftTemplate) => void;
+};
 
 function GiftItem(props: GiftItemProps) {
-  const { gift, mode, audience, note, price, canFeature, ...menu } = props;
+  const { gift, mode, audience, note, price, claim, copy } = props;
+  const { canFeature, canEdit, onEdit, onCopy } = props;
   const layout = LAYOUTS[mode];
   const actions = useGiftActions(gift);
   // En la lista la foto es chica, y el aviso no entra encima.
@@ -87,7 +86,7 @@ function GiftItem(props: GiftItemProps) {
         <GiftPhoto
           gift={gift}
           audience={audience}
-          claim={isClaimOnPhoto ? menu.claim : null}
+          claim={isClaimOnPhoto ? claim : null}
         />
       </div>
       <GiftDetails
@@ -95,16 +94,23 @@ function GiftItem(props: GiftItemProps) {
         note={note}
         price={price}
         audience={audience}
-        claim={menu.claim}
+        claim={claim}
         isClaimOnPhoto={isClaimOnPhoto}
         error={actions.error}
         className={layout.details}
       />
       <div className={layout.actions}>
         {canFeature ? (
-          <OwnerButtons gift={gift} actions={actions} onEdit={menu.onEdit} />
+          <OwnerButtons gift={gift} actions={actions} onEdit={onEdit} />
         ) : (
-          <GiftMenu {...menu} gift={gift} actions={actions} />
+          <GiftMenu
+            gift={gift}
+            actions={actions}
+            claim={claim}
+            copy={copy}
+            onCopy={onCopy}
+            onEdit={canEdit ? onEdit : undefined}
+          />
         )}
       </div>
     </li>
