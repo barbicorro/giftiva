@@ -37,7 +37,7 @@ export function PersonPost({ person, ...frame }: PersonPostProps) {
     <PostCard
       {...frame}
       picture={picture}
-      eyebrow={<Tag icon={Users}>Gifters</Tag>}
+      eyebrow={<Tag icon={Users}>Amigos</Tag>}
       title={
         <Link href={personPath(person.id)} className={TITLE_LINK}>
           La lista de {person.name}

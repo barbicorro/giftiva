@@ -80,14 +80,14 @@ function EventFields({ event }: { event: CalendarEvent | null }) {
           name="description"
           rows={2}
           maxLength={EVENT_DESCRIPTION_MAX_LENGTH}
-          placeholder="Cena en lo de Ana, cada uno lleva algo."
+          placeholder="Cena en lo de Ana, cada uno lleva algo"
           defaultValue={event?.description ?? ""}
         />
       </Field>
       <Checkbox
         name="is_yearly"
         label="Se repite todos los años"
-        hint="Como Navidad o un aniversario."
+        hint="Como Navidad o un aniversario"
         defaultChecked={event?.isYearly}
       />
       <PhotoPicker

@@ -61,7 +61,7 @@ describe("parseGift", () => {
       expect(gift({ name: "Libro", visibility: "chosen", ...viewers })).toEqual(
         {
           ok: false,
-          error: "Elegí al menos una persona.",
+          error: "Elegí al menos una persona",
         },
       );
     },
@@ -77,14 +77,14 @@ describe("parseGift", () => {
   test.each(["", "public"])("rechaza la visibilidad %j", (visibility) => {
     expect(gift({ name: "Libro", visibility })).toEqual({
       ok: false,
-      error: "Elegí quién lo ve.",
+      error: "Elegí quién lo ve",
     });
   });
 
   test("pide un nombre", () => {
     expect(gift({ name: "  " })).toEqual({
       ok: false,
-      error: "Escribí un nombre.",
+      error: "Escribí un nombre",
     });
   });
 
@@ -105,7 +105,7 @@ describe("parseGift", () => {
     (price) => {
       expect(gift({ name: "Libro", price })).toEqual({
         ok: false,
-        error: "Escribí el precio así: 45.000 o 1.250,50.",
+        error: "Escribí el precio así: 45.000 o 1.250,50",
       });
     },
   );
@@ -139,7 +139,7 @@ describe("parseGift", () => {
   ])("rechaza el link %s", (url) => {
     expect(gift({ name: "Libro", url })).toEqual({
       ok: false,
-      error: "El link no es válido.",
+      error: "El link no es válido",
     });
   });
 
@@ -172,7 +172,7 @@ describe("parseGift", () => {
   test("rechaza una categoría que no es un id", () => {
     expect(gift({ name: "Libro", category_id: "libros" })).toEqual({
       ok: false,
-      error: "Elegí una categoría de la lista.",
+      error: "Elegí una categoría de la lista",
     });
   });
 });

@@ -23,7 +23,7 @@ export function BirthdayInfo({ birthday, isMine }: BirthdayInfoProps) {
       {birthday ? (
         <p>{formatMonthDay(birthday)}</p>
       ) : (
-        <p className="text-ink-soft">Para que tus gifters sepan cuándo es.</p>
+        <p className="text-ink-soft">Lo ven tus amigos</p>
       )}
     </InfoBlock>
   );

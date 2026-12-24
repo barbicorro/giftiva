@@ -9,7 +9,7 @@ export function FriendsPanel({ viewerId }: { viewerId: string }) {
   const friends = useFriends(viewerId);
 
   return (
-    <Section as="h2" title="Gifters" action={<InviteButton />}>
+    <Section as="h2" title="Amigos" action={<InviteButton />}>
       {/* Cada avatar tiene 0.75rem de aire a los costados: con px-2 queda al ras del título. */}
       <ul className="-mx-5 -my-2 flex gap-2 overflow-x-auto px-2 py-2 empty:hidden lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-y-6 lg:overflow-visible lg:px-0">
         {friends.map((friend) => (

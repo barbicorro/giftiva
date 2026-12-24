@@ -21,12 +21,7 @@ export function FeedView({ viewerId }: { viewerId: string }) {
 
   return (
     <Section as="h1" title="Novedades" action={<ViewToggle />}>
-      {posts.length === 0 && (
-        <EmptyState>
-          Acá vas a ver lo que agreguen tus gifters. Invitá a alguien para
-          empezar.
-        </EmptyState>
-      )}
+      {posts.length === 0 && <EmptyState>No hay novedades</EmptyState>}
       <ul className={cx("empty:hidden", LIST_LAYOUT[mode])}>
         {posts.map((post) => (
           <FeedPost

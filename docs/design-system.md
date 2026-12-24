@@ -62,7 +62,7 @@ The library is in `src/shared/ui/`, grouped by use. Every component file ends in
 | `Sheet` | Panel with a form and a strip of the current paper on top. The save button stays at the bottom while the form scrolls. `removal` adds the delete button |
 | `Dialog` | Small box in the middle of the screen |
 | `RedirectForm` | Form that ends on another page |
-| `WrappedCard` | Full page without the menu, such as the login. The card is in the middle and the bow takes the height that is left above it, so the form fits on a phone screen |
+| `WrappedCard` | Full page without the menu, such as the login. The card is in the middle and the bow takes the height that is left above it, so the form fits on a phone screen. The logo is the title, so it takes a single `intro` line without bold |
 | `StatusScreen` | Page that only shows a notice, such as an error |
 | `ConfirmDialog` | Question before an action that cannot be undone |
 | `MoreMenu`, `MenuAction`, `MenuLink` | Three dots with the actions of an item, and what goes inside a menu |
@@ -142,6 +142,9 @@ Every post in the feed uses `PostCard`, with a small line for who and when and t
 - Fields use text of at least 16 px because iPhones zoom in on smaller text.
 - Every icon button has an accessible name.
 - Interface text is in Rioplatense Spanish.
+- A title, the text under it or an empty state is one sentence. An empty state says what is missing or the first step, such as "No hay novedades" or "Agregá tu primer regalo", and not what the page is for. A notice confirms in a few words, such as "Regalo eliminado". None of them ends with a period. Never write slogans. An error follows the same rule and joins what happened with what to do, such as "No se pudo guardar, probá de nuevo".
 - Do not put a background or a box behind a group of content. Use space or a thin line to separate it.
 - A filter only filters. Creating and editing go in a form or in the settings.
 - Modules never define their own title, button or field styles.
+
+![Login, sign-up, invitations, empty pages and the question before deleting, on a phone](images/texts-phone.png)

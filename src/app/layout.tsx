@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Poppins } from "next/font/google";
 
+import { APP_DESCRIPTION, APP_NAME } from "@/shared/brand";
+
 import "@/shared/styles/globals.css";
 
 import { Providers } from "./providers.component";
@@ -14,10 +16,10 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Giftiva",
-  description: "Armá tu lista y compartila con tus gifters.",
+  title: APP_NAME,
+  description: APP_DESCRIPTION,
   robots: { index: false, follow: false },
-  appleWebApp: { capable: true, title: "Giftiva", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
   other: {
     // El iPhone lee este nombre; Next solo agrega la versión sin "apple".
     "apple-mobile-web-app-capable": "yes",

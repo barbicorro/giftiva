@@ -17,19 +17,19 @@ import {
 } from "../../domain/event.entity";
 
 const GUESTS_MAX = 100;
-const BAD_DATE = "Elegí una fecha válida.";
-const BAD_GUEST = "Elegí a los participantes de la lista.";
+const BAD_DATE = "Elegí una fecha válida";
+const BAD_GUEST = "Elegí a los participantes de la lista";
 
 const eventSchema = z
   .object({
     name: requiredText(
       EVENT_NAME_MAX_LENGTH,
-      "Escribí un nombre.",
-      `El nombre puede tener hasta ${EVENT_NAME_MAX_LENGTH} letras.`,
+      "Escribí un nombre",
+      `El nombre puede tener hasta ${EVENT_NAME_MAX_LENGTH} letras`,
     ),
     description: optionalText(
       EVENT_DESCRIPTION_MAX_LENGTH,
-      `La descripción puede tener hasta ${EVENT_DESCRIPTION_MAX_LENGTH} letras.`,
+      `La descripción puede tener hasta ${EVENT_DESCRIPTION_MAX_LENGTH} letras`,
     ),
     date: z.iso
       .date(BAD_DATE)
@@ -43,7 +43,7 @@ const eventSchema = z
       .transform((ids) => [...new Set(ids)])
       .refine(
         (ids) => ids.length <= GUESTS_MAX,
-        `Pueden participar hasta ${GUESTS_MAX} personas.`,
+        `Pueden participar hasta ${GUESTS_MAX} personas`,
       ),
   })
   .transform(({ is_yearly, guest_ids, ...event }) => ({

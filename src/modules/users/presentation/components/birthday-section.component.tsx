@@ -38,9 +38,7 @@ export function BirthdaySection({ birthday }: { birthday: MonthDay | null }) {
           defaultValue={String(birthday?.month ?? "")}
         />
       </div>
-      <p className="mt-3 text-ink-soft">
-        Lo ven tus gifters, para que no se les pase.
-      </p>
+      <p className="mt-3 text-ink-soft">Lo ven tus amigos</p>
     </SettingsGroup>
   );
 }

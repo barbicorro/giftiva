@@ -9,8 +9,8 @@ import {
   MAX_IMAGE_BYTES,
 } from "./image";
 
-const NOT_AN_IMAGE = "Elegí una imagen JPG o PNG.";
-const TOO_BIG = "La imagen es muy pesada. Probá con otra.";
+const NOT_AN_IMAGE = "Elegí una imagen JPG o PNG";
+const TOO_BIG = "La imagen es muy pesada, probá con otra";
 
 const SIGNATURES: { type: ImageType; bytes: number[] }[] = [
   { type: "image/jpeg", bytes: [0xff, 0xd8, 0xff] },

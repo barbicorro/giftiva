@@ -21,7 +21,7 @@ export function SizeList({ sizes, isMine }: SizeListProps) {
   return (
     <InfoBlock title="Talles" action={edit}>
       {filled.length === 0 && (
-        <p className="text-ink-soft">Para que la ropa te quede bien.</p>
+        <p className="text-ink-soft">Remera, pantalón y calzado</p>
       )}
       <dl className="flex flex-wrap gap-x-8 gap-y-3 empty:hidden">
         {filled.map(({ key, label }) => (

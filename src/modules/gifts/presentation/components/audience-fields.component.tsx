@@ -23,7 +23,7 @@ export function AudienceFields({ gift, ...context }: AudienceFieldsProps) {
         <Checkbox
           name="is_surprise"
           label="Es una sorpresa"
-          hint={`${owner.name} no lo va a ver.`}
+          hint={`${owner.name} no lo va a ver`}
           checked={audience.isSurprise}
           onChange={(event) => audience.setIsSurprise(event.target.checked)}
         />

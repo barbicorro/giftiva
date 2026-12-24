@@ -38,10 +38,7 @@ export function DatesView({ viewerId }: { viewerId: string }) {
         }
       >
         {upcoming.length === 0 && (
-          <EmptyState>
-            Acá vas a ver los cumpleaños de tus gifters y los eventos que
-            compartan.
-          </EmptyState>
+          <EmptyState>No hay eventos próximos</EmptyState>
         )}
         {upcoming.length > 0 && <DateList items={upcoming} {...list} />}
       </Section>

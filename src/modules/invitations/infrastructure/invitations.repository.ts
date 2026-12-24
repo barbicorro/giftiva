@@ -5,8 +5,8 @@ import { readRows } from "@/core/supabase/rows";
 
 import type { InvitationsRepository } from "../domain/invitations-repository.interface";
 
-const CREATE_FAILED = "No se pudo crear el link. Probá de nuevo.";
-const ACCEPT_FAILED = "No se pudo aceptar la invitación. Probá de nuevo.";
+const CREATE_FAILED = "No se pudo crear el link, probá de nuevo";
+const ACCEPT_FAILED = "No se pudo aceptar la invitación, probá de nuevo";
 
 type InvitationRow = { inviter_id: string; inviter_name: string };
 

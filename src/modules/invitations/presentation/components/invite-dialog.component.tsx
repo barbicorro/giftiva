@@ -18,7 +18,7 @@ export function InviteDialog({ link, error, onClose }: InviteDialogProps) {
   return (
     <Dialog
       title="Invitar a alguien"
-      note="Mandale este link para ser gifters, tenga cuenta o no. Sirve para una sola persona y vence en 7 días."
+      note="Sirve para una persona y vence en 7 días"
       onClose={onClose}
     >
       {error ? <FormError message={error} /> : <InviteLink link={link} />}

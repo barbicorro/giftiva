@@ -12,7 +12,7 @@ export type FeatureGiftInput = {
   isFeatured: boolean;
 };
 
-const TOO_MANY = `Podés destacar hasta ${FEATURED_MAX} regalos. Dejá de destacar uno para agregar otro.`;
+const TOO_MANY = `Podés destacar hasta ${FEATURED_MAX} regalos a la vez`;
 
 export async function featureGift(
   { gifts }: Deps,

@@ -20,7 +20,7 @@ export function useAudience(gift: Gift | undefined, context: ListContext) {
     setVisibility,
     setViewerIds,
     summary: isChoosing
-      ? "Elegí al menos una persona."
-      : `${describeAudience(audience, context)}.`,
+      ? "Elegí al menos una persona"
+      : describeAudience(audience, context),
   };
 }

@@ -5,7 +5,7 @@ import { parseWith } from "@/core/validation";
 
 import type { Cursor } from "./page";
 
-const INVALID = "Esa página no existe.";
+const INVALID = "Esa página no existe";
 
 const cursorSchema = z.object({
   date: z.iso.datetime({ offset: true, error: INVALID }),

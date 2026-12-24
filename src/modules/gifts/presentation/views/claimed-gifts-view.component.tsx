@@ -33,8 +33,7 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
       <Section as="h1" title="Por regalar" action={<ViewToggle />}>
         {groups.length === 0 && (
           <EmptyState illustration={<EmptyBox />}>
-            En Inicio o en la lista de un gifter, tocá los tres puntos de un
-            regalo y elegí “Lo regalo yo”.
+            No tenés regalos pendientes
           </EmptyState>
         )}
         <Stack>

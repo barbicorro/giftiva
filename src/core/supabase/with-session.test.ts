@@ -44,7 +44,7 @@ test("con sesión pasa quién es la persona", async () => {
 
 test("si no se guardó, las páginas ya pedidas siguen valiendo", async () => {
   await signIn(true);
-  await withSession(async () => fail("No se pudo guardar."));
+  await withSession(async () => fail("No se pudo guardar"));
   expect(revalidatePath).not.toHaveBeenCalled();
 });
 

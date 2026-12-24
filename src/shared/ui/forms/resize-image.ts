@@ -5,8 +5,8 @@ const AVATAR_SIDE = 512;
 const ICON_SIDE = 128;
 const JPEG_QUALITIES = [0.82, 0.7, 0.55, 0.4];
 
-const UNREADABLE = "No pudimos leer esa imagen. Probá con otra, en JPG o PNG.";
-const TOO_BIG = "La imagen es muy pesada. Probá con otra.";
+const UNREADABLE = "No se pudo leer la imagen, elegí un JPG o PNG";
+const TOO_BIG = "La imagen es muy pesada, probá con otra";
 
 type Area = { x: number; y: number; width: number; height: number };
 type Size = { width: number; height: number };

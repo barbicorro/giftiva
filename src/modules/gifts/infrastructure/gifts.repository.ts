@@ -20,7 +20,7 @@ const TABLE = "gifts";
 const CLAIMS_TABLE = "gift_claims";
 /** `writeRow` cuenta las filas por su id. */
 const CLAIM_ID = "id:gift_id";
-const ALREADY_CLAIMED = "Ya lo va a regalar alguien.";
+const ALREADY_CLAIMED = "Ya lo va a regalar alguien";
 
 /** Lo que alguien se compró sigue ahí, para que quien lo iba a regalar se entere. */
 const NOT_GIVEN_YET = "received_as.is.null,received_as.eq.purchase";

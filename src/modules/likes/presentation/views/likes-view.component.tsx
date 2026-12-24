@@ -11,8 +11,8 @@ import { useLikes } from "../hooks/use-likes";
 
 type LikesViewProps = { ownerId: string; isMine: boolean };
 
-const EMPTY_MINE = "Una saga, un hobby, un sabor: lo que ayude a elegir.";
-const EMPTY_THEIRS = "Todavía no contó qué le gusta.";
+const EMPTY_MINE = "Por ejemplo, un hobby, una banda o un sabor";
+const EMPTY_THEIRS = "Todavía no contó qué le gusta";
 
 export function LikesView({ ownerId, isMine }: LikesViewProps) {
   const likes = useLikes(ownerId);

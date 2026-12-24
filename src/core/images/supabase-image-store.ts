@@ -8,8 +8,8 @@ import { IMAGE_TYPES, type ImageFile } from "./image";
 import type { ImageStore } from "./image-store.interface";
 
 const BUCKET = "images";
-const UPLOAD_FAILED = "No se pudo subir la imagen. Probá de nuevo.";
-const COPY_FAILED = "No se pudo copiar la foto. Elegí otra o quitala.";
+const UPLOAD_FAILED = "No se pudo subir la imagen, probá de nuevo";
+const COPY_FAILED = "No se pudo copiar la foto, elegí otra o quitala";
 
 export function createImageStore(db: SupabaseClient): ImageStore {
   const bucket = () => db.storage.from(BUCKET);

@@ -55,7 +55,7 @@ const OFFLINE_PAGE = `<!doctype html>
   </head>
   <body>
     <h1>Sin conexión</h1>
-    <p>Cuando vuelva internet, Giftiva se abre sola.</p>
+    <p>Cuando vuelva internet, Giftiva se abre sola</p>
     <button type="button" onclick="location.reload()">Reintentar</button>
     <script>
       // El evento "online" avisa que hay red, no que el sitio ya responde.

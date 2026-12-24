@@ -10,7 +10,7 @@ import { Button } from "./button.component";
 /** Pide la página siguiente antes de que se llegue al final. */
 const MARGIN = "600px";
 
-const LOAD_ERROR = "No se pudo cargar más. Revisá tu conexión.";
+const LOAD_ERROR = "No se pudo cargar más, revisá tu conexión";
 
 /** Carga sola al acercarse. El botón queda para el teclado y si algo falla. */
 export function LoadMore({ shown, exists, isLoading, failed, load }: More) {

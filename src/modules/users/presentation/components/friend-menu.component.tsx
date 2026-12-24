@@ -14,9 +14,9 @@ export function FriendMenu({ friend }: { friend: User }) {
     <ConfirmMenu
       label={`Opciones de ${friend.name}`}
       icon={UserMinus}
-      action="Dejar de ser gifters"
-      title={`¿Dejar de ser gifters con ${friend.name}?`}
-      note="Ninguno va a ver la lista del otro. Para volver, hace falta una invitación."
+      action="Dejar de ser amigos"
+      title={`¿Dejar de ser amigos con ${friend.name}?`}
+      note="Los dos van a dejar de ver la lista del otro"
       confirmLabel="Dejar"
       pendingLabel="Dejando…"
       isPending={isPending}

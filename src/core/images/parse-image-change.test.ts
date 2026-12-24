@@ -47,7 +47,7 @@ describe("parseImageFile", () => {
     expect((await parseImageFile(sized(MAX_IMAGE_BYTES))).ok).toBe(true);
     expect(await parseImageFile(sized(MAX_IMAGE_BYTES + 1))).toEqual({
       ok: false,
-      error: "La imagen es muy pesada. Probá con otra.",
+      error: "La imagen es muy pesada, probá con otra",
     });
   });
 

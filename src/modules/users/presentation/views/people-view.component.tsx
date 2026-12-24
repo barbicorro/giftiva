@@ -14,7 +14,7 @@ export function PeopleView({ viewerId, action }: PeopleViewProps) {
   const people = useFriends(viewerId);
 
   return (
-    <Section as="h1" title="Gifters" action={action}>
+    <Section as="h1" title="Amigos" action={action}>
       <ul className="grid empty:hidden grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
         {people.map((person) => (
           <li key={person.id}>
@@ -22,11 +22,7 @@ export function PeopleView({ viewerId, action }: PeopleViewProps) {
           </li>
         ))}
       </ul>
-      {people.length === 0 && (
-        <EmptyState>
-          Por ahora estás solo vos. Invitá a alguien para ver su lista.
-        </EmptyState>
-      )}
+      {people.length === 0 && <EmptyState>Invitá a tu primer amigo</EmptyState>}
     </Section>
   );
 }

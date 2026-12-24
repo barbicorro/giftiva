@@ -52,7 +52,7 @@ describe("saveSettings", () => {
   });
 
   test("si no se pudo guardar borra la foto recién subida", async () => {
-    const { deps, remove } = fakes(fail("No se pudo guardar."));
+    const { deps, remove } = fakes(fail("No se pudo guardar"));
 
     expect((await saveSettings(deps, settings)).ok).toBe(false);
     expect(remove).toHaveBeenCalledExactlyOnceWith(NEW_PATH);

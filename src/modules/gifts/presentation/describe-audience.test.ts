@@ -33,12 +33,12 @@ const describeFor = (viewerId: string, values: Partial<Gift>) =>
   );
 
 test.each<[string, Partial<Gift>, string]>([
-  ["ana", { visibility: "friends" }, "Lo ven todos tus gifters"],
-  ["beto", { visibility: "friends" }, "Lo ven Ana y todos sus gifters"],
+  ["ana", { visibility: "friends" }, "Lo ven todos tus amigos"],
+  ["beto", { visibility: "friends" }, "Lo ven Ana y todos sus amigos"],
   [
     "beto",
     { visibility: "friends", isSurprise: true, addedBy: "beto" },
-    "Lo ven los gifters de Ana, pero Ana no",
+    "Lo ven los amigos de Ana, pero Ana no",
   ],
   ["ana", { visibility: "private" }, "Lo ves solo vos"],
   ["ana", { visibility: "private", addedBy: "beto" }, "Lo ven vos y Beto"],

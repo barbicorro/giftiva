@@ -2,8 +2,8 @@ import { z } from "zod";
 
 import { isMonthDay } from "@/core/calendar/calendar-date";
 
-const INCOMPLETE = "Completá el día y el mes de tu cumpleaños.";
-const BAD_DATE = "Esa fecha de cumpleaños no existe.";
+const INCOMPLETE = "Completá el día y el mes de tu cumpleaños";
+const BAD_DATE = "Esa fecha de cumpleaños no existe";
 
 /** El día y el mes, o ninguno de los dos. */
 export const birthday = z

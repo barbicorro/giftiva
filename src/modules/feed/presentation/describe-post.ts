@@ -1,4 +1,5 @@
 import type { ThemedUser } from "@/modules/users";
+import { APP_NAME } from "@/shared/brand";
 
 import type { Post } from "./group-activity";
 
@@ -6,7 +7,7 @@ type Context = { owner: ThemedUser; viewerId: string };
 
 /** Lo que va después del nombre: "agregó un regalo a su lista". */
 export function describePost(post: Post, { owner, viewerId }: Context): string {
-  if (post.kind === "person") return "se sumó a Giftiva";
+  if (post.kind === "person") return `se sumó a ${APP_NAME}`;
   if (post.kind === "likes") {
     const amount = post.likes.length;
     return amount === 1

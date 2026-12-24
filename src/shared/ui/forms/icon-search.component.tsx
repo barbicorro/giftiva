@@ -19,7 +19,7 @@ export function IconSearch({ selected, onSelect }: IconSearchProps) {
     <div className="flex flex-col gap-2">
       <SearchInput label="Buscar ícono" value={query} onChange={setQuery} />
       {found.length === 0 && (
-        <p className="text-ink-soft">No encontramos ningún ícono.</p>
+        <p className="text-ink-soft">No hay íconos que coincidan</p>
       )}
       <div className="grid max-h-52 grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-1 overflow-y-auto p-1">
         {found.map((preset) => (

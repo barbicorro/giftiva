@@ -3,7 +3,6 @@
 import { personPath } from "@/modules/users";
 import { ButtonLink } from "@/shared/ui/actions/button-link.component";
 import { Section } from "@/shared/ui/layout/section.component";
-import { Title } from "@/shared/ui/layout/title.component";
 
 import { DATES_PATH } from "../../events.routes";
 import { DateRow } from "../components/date-row.component";
@@ -42,14 +41,9 @@ function NothingNear() {
   return (
     <div className="flex items-center gap-4">
       <EventMark photoPath={null} />
-      <div>
-        <Title as="p" variant="subtitle">
-          No hay nada cerca
-        </Title>
-        <p className="text-ink-soft">
-          Los próximos {NEAR_DAYS} días están libres.
-        </p>
-      </div>
+      <p className="text-balance text-ink-soft">
+        No hay eventos en los próximos {NEAR_DAYS} días
+      </p>
     </div>
   );
 }

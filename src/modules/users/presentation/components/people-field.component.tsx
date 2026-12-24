@@ -24,7 +24,7 @@ export function PeopleField(props: PeopleFieldProps) {
     <FieldGroup label={legend} isLabelHidden>
       <UnknownPeople name={name} friends={friends} ids={ids} />
       {friends.length === 0 && (
-        <p className="text-ink-soft">Todavía no hay nadie para elegir.</p>
+        <p className="text-ink-soft">Todavía no hay nadie para elegir</p>
       )}
       <div className="flex max-h-60 flex-wrap gap-2 overflow-y-auto">
         {friends.map((friend) => (

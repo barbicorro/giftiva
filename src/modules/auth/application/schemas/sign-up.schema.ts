@@ -9,12 +9,12 @@ import { PASSWORD_MIN_LENGTH } from "../../domain/password";
 
 const signUpSchema = z.object({
   name: personName,
-  email: z.string().trim().pipe(z.email("Revisá el email.")),
+  email: z.string().trim().pipe(z.email("Revisá el email")),
   password: z
     .string()
     .min(
       PASSWORD_MIN_LENGTH,
-      `La contraseña necesita al menos ${PASSWORD_MIN_LENGTH} letras o números.`,
+      `La contraseña necesita al menos ${PASSWORD_MIN_LENGTH} letras o números`,
     ),
   invitation: z.string().nullable(),
 });

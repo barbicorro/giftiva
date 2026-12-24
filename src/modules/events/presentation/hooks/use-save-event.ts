@@ -7,6 +7,6 @@ import { saveEventAction } from "../actions/events.actions";
 export const useSaveEvent = (id: string | null) =>
   useActionMutation((form: FormData) => saveEventAction(id, form), {
     success: () => ({
-      text: id ? "Se guardaron los cambios." : "Se agregó el evento.",
+      text: id ? "Cambios guardados" : "Evento agregado",
     }),
   });

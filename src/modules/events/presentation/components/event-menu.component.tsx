@@ -17,7 +17,7 @@ export function EventMenu({ event }: { event: CalendarEvent }) {
       icon={LogOut}
       action="No participar más"
       title={`¿Salir de ${event.name}?`}
-      note="No lo vas a ver más. Para volver, te tienen que agregar."
+      note="Vas a dejar de verlo"
       confirmLabel="Salir"
       pendingLabel="Saliendo…"
       isPending={isPending}

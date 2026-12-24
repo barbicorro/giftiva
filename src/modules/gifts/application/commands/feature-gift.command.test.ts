@@ -45,8 +45,7 @@ test("con el máximo avisa y no guarda, pero deja sacar", async () => {
   const input = { id: "g2", ownerId: "ana" };
   expect(await featureGift({ gifts }, { ...input, isFeatured: true })).toEqual({
     ok: false,
-    error:
-      "Podés destacar hasta 6 regalos. Dejá de destacar uno para agregar otro.",
+    error: "Podés destacar hasta 6 regalos a la vez",
   });
   expect(gifts.feature).not.toHaveBeenCalled();
   await featureGift({ gifts }, { ...input, isFeatured: false });

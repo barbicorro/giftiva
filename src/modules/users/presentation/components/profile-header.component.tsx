@@ -9,12 +9,11 @@ import { PersonAvatar } from "./person-avatar.component";
 type ProfileHeaderProps = {
   person: ThemedUser;
   title: string;
-  description: string;
   action?: ReactNode;
 };
 
 export function ProfileHeader(props: ProfileHeaderProps) {
-  const { person, title, description, action } = props;
+  const { person, title, action } = props;
 
   return (
     <header>
@@ -25,7 +24,6 @@ export function ProfileHeader(props: ProfileHeaderProps) {
         </span>
         <div className="min-w-0 flex-1 pt-3 max-xs:order-1 max-xs:basis-full max-xs:pt-0">
           <Title as="h1">{title}</Title>
-          <p className="text-ink-soft">{description}</p>
         </div>
         {action}
       </div>
