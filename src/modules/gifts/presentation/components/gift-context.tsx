@@ -4,7 +4,7 @@ import { PersonAvatar } from "@/modules/users";
 import { Tag } from "@/shared/ui/display/tag";
 import { TimeAgo } from "@/shared/ui/display/time-ago";
 
-import type { Gift } from "../../domain/gift.entity";
+import { type Gift, isTaken } from "../../domain/gift.entity";
 import type { GiftAudience, GiftClaim, GiftNote } from "../describe-gift";
 import { GiverTag } from "./claim-tag";
 import { SurpriseTag } from "./surprise-tag";
@@ -17,19 +17,19 @@ type GiftContextProps = {
   claim: GiftClaim | null;
 };
 
-/** Cuándo se anotó, quién y si es sorpresa. Va chico: lo importante es el regalo. */
+/** Cuándo se agregó o se recibió, quién y si es sorpresa. Va chico: lo importante es el regalo. */
 export function GiftContext(props: GiftContextProps) {
   const { gift, note, audience, claim } = props;
 
   return (
     <div className="mt-2 flex flex-wrap content-start items-center gap-x-3 gap-y-1">
       <Tag icon={<Clock aria-hidden="true" className="size-3.5 flex-none" />}>
-        <TimeAgo date={gift.createdAt} />
+        <TimeAgo date={gift.receivedAt ?? gift.createdAt} />
       </Tag>
       {note && <AuthorTag note={note} />}
       {gift.isSurprise && <SurpriseTag />}
       {claim && <GiverTag claim={claim} />}
-      {audience && gift.isClaimed && <AudienceTag audience={audience} />}
+      {audience && isTaken(gift) && <AudienceTag audience={audience} />}
     </div>
   );
 }

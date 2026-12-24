@@ -2,6 +2,11 @@
 
 import { type SyntheticEvent, useLayoutEffect, useRef } from "react";
 
+import { playExit } from "./play-exit";
+
+/** Con el dedo, dar foco a un campo abre el teclado y tapa lo que recién aparece. */
+const HAS_KEYBOARD = "(pointer: fine)";
+
 type ModalDialog = {
   /** Mientras algo se guarda, no se puede cerrar. */
   locked?: boolean;
@@ -15,19 +20,17 @@ export function useModalDialog({ locked = false, onClose }: ModalDialog) {
   useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
-    dialog?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    const field = window.matchMedia(HAS_KEYBOARD).matches
+      ? dialog?.querySelector<HTMLElement>("[data-autofocus]")
+      : dialog;
+    field?.focus();
     return () => dialog?.close();
   }, []);
 
   /** Espera a que termine la animación de salida, si el diálogo tiene una. */
   async function close() {
     const dialog = ref.current;
-    if (!dialog || "closing" in dialog.dataset) return;
-    dialog.dataset.closing = "";
-    await Promise.allSettled(
-      dialog.getAnimations().map(({ finished }) => finished),
-    );
-    onClose();
+    if (dialog && (await playExit(dialog))) onClose();
   }
 
   const props = {

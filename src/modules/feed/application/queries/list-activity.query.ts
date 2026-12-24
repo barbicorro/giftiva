@@ -19,5 +19,9 @@ export async function listActivity(
   input: ListActivityInput,
 ): Promise<Page<Activity>> {
   const limit = limitFor(PAGE_SIZE);
-  return toPage(await activity.find({ ...input, limit }), PAGE_SIZE);
+  return toPage(
+    await activity.find({ ...input, limit }),
+    PAGE_SIZE,
+    ({ createdAt }) => createdAt,
+  );
 }

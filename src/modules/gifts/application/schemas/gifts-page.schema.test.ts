@@ -11,23 +11,30 @@ const parse = (query: string) => parseGiftsPage(new URLSearchParams(query));
 test("solo con el dueño, es la primera página sin filtros", () => {
   expect(parse(`ownerId=${ANA}`)).toEqual({
     ok: true,
-    data: { ownerId: ANA, search: "", categoryIds: [], before: null },
+    data: {
+      ownerId: ANA,
+      isReceived: false,
+      search: "",
+      categoryIds: [],
+      before: null,
+    },
   });
 });
 
-test("lee el texto, varias categorías y desde dónde seguir", () => {
+test("lee si es lo recibido, el texto, varias categorías y desde dónde seguir", () => {
   const cursor = new URLSearchParams({ before: DATE, beforeId: ANA });
   expect(
     parse(
-      `ownerId=${ANA}&search=mate&categoryId=${BOOKS}&categoryId=${ANA}&${cursor}`,
+      `ownerId=${ANA}&received=&search=mate&categoryId=${BOOKS}&categoryId=${ANA}&${cursor}`,
     ),
   ).toEqual({
     ok: true,
     data: {
       ownerId: ANA,
+      isReceived: true,
       search: "mate",
       categoryIds: [BOOKS, ANA],
-      before: { createdAt: DATE, id: ANA },
+      before: { date: DATE, id: ANA },
     },
   });
 });

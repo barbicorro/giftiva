@@ -5,13 +5,22 @@ import { fetchJson } from "@/core/tanstack-query/fetch-json";
 
 import type { ClaimedGift, Gift, GiftsSummary } from "../../domain/gift.entity";
 
-export type GiftCriteria = { search: string; categoryIds: string[] };
+export type GiftCriteria = {
+  isReceived: boolean;
+  search: string;
+  categoryIds: string[];
+};
 
-export const EVERY_GIFT: GiftCriteria = { search: "", categoryIds: [] };
+/** Todas las ideas, que es lo primero que se ve. */
+export const EVERY_GIFT: GiftCriteria = {
+  isReceived: false,
+  search: "",
+  categoryIds: [],
+};
 
 function urlOf(
   ownerId: string,
-  { search, categoryIds }: GiftCriteria,
+  { isReceived, search, categoryIds }: GiftCriteria,
   before: Cursor | null,
 ): string {
   const params = new URLSearchParams({
@@ -19,6 +28,7 @@ function urlOf(
     search,
     ...cursorParams(before),
   });
+  if (isReceived) params.set("received", "");
   for (const id of categoryIds) params.append("categoryId", id);
   return `/api/gifts?${params}`;
 }

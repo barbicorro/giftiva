@@ -21,12 +21,13 @@ type GiftFormProps = ListContext & {
 
 function titleOf({ gift, owner, viewerId }: GiftFormProps): string {
   if (gift) return "Editar regalo";
-  return owner.id === viewerId ? "Nuevo regalo" : `Anotar para ${owner.name}`;
+  return owner.id === viewerId ? "Nuevo regalo" : `Agregar para ${owner.name}`;
 }
 
 function noticeOf({ gift, owner, viewerId }: GiftFormProps): Notice {
   if (gift) return { text: "Se guardaron los cambios." };
-  if (owner.id !== viewerId) return { text: `Se anotó para ${owner.name}.` };
+  if (owner.id !== viewerId)
+    return { text: `Se agregó a la lista de ${owner.name}.` };
   return {
     text: "Se agregó a tu lista.",
     link: { href: personPath(viewerId), label: "Verla" },

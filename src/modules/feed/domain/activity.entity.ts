@@ -1,4 +1,5 @@
 import type { Icon } from "@/core/icon";
+import type { Reception } from "@/modules/gifts";
 
 type Base = { id: string; actorId: string; ownerId: string; createdAt: string };
 
@@ -17,6 +18,8 @@ export type GiftActivity = Base & {
   isClaimed: boolean;
   /** Quién, si quien mira lo puede saber. */
   claimedBy: string | null;
+  /** Null mientras es una idea. */
+  receivedAs: Reception | null;
 };
 export type LikeActivity = Base & {
   kind: "like";

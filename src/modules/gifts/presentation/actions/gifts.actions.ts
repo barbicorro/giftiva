@@ -1,13 +1,18 @@
 "use server";
 
+import { z } from "zod";
+
 import { parseImageChange } from "@/core/images/parse-image-change";
 import { ok, type Result } from "@/core/result";
 import { withSession } from "@/core/supabase/with-session";
-import { parseId, parseOptionalId } from "@/core/validation";
+import { parseId, parseOptionalId, parseWith } from "@/core/validation";
 
 import type { SaveGiftInput } from "../../application/commands/save-gift.command";
 import { parseGift } from "../../application/schemas/gift.schema";
+import { type Reception, RECEPTIONS } from "../../domain/gift.entity";
 import { createGiftsModule } from "../../gifts.module";
+
+const receptionSchema = z.enum(RECEPTIONS).nullable();
 
 async function readSaveGift(
   id: string | null,
@@ -66,6 +71,23 @@ export async function claimGiftAction(
 
   return withSession(({ db }) =>
     createGiftsModule(db).claimGift({ id: target.data, isClaimed }),
+  );
+}
+
+export async function receiveGiftAction(
+  id: string,
+  receivedAs: Reception | null,
+): Promise<Result<null>> {
+  const target = parseId(id);
+  if (!target.ok) return target;
+  const reception = parseWith(receptionSchema, receivedAs);
+  if (!reception.ok) return reception;
+
+  return withSession(({ db }) =>
+    createGiftsModule(db).receiveGift({
+      id: target.data,
+      receivedAs: reception.data,
+    }),
   );
 }
 

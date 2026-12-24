@@ -32,5 +32,5 @@ test("si sobra algo, sigue desde lo último que se mostró", async () => {
   const page = await pageOf(PAGE_SIZE + 1);
   const last = PAGE_SIZE - 1;
   expect(page.items).toHaveLength(PAGE_SIZE);
-  expect(page.next).toEqual({ createdAt: `fecha-${last}`, id: String(last) });
+  expect(page.next).toEqual({ date: `fecha-${last}`, id: String(last) });
 });

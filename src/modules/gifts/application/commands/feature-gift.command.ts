@@ -12,7 +12,7 @@ export type FeatureGiftInput = {
   isFeatured: boolean;
 };
 
-const TOO_MANY = `Podés destacar hasta ${FEATURED_MAX} regalos. Sacá uno para sumar otro.`;
+const TOO_MANY = `Podés destacar hasta ${FEATURED_MAX} regalos. Sacá uno para agregar otro.`;
 
 export async function featureGift(
   { gifts }: Deps,
@@ -23,7 +23,7 @@ export async function featureGift(
   // La base también lo controla, pero no dice por qué no se pudo.
   const featured = await gifts.find({
     ownerId,
-    isFeatured: true,
+    group: "featured",
     search: "",
     categoryIds: [],
     before: null,

@@ -50,7 +50,7 @@
   }
 
   /* Con una hoja abierta, lo de atrás no se mueve. */
-  html:has(dialog[open]) {
+  html:has(dialog:modal) {
     overflow: hidden;
   }
 
@@ -82,12 +82,20 @@
 }
 
 @layer components {
-  /* Hoja para cargar datos: sube desde abajo en el celular. */
-  .sheet {
+  /* Al abrirse recibe el foco, pero no es algo que se pueda tocar. */
+  dialog:focus-visible {
+    outline: none;
+  }
+
+  /*
+   * Las dos hojas que suben desde abajo en el celular: `sheet` para cargar datos
+   * y `dropdown` para elegir de una lista, que en pantallas grandes va pegada a
+   * su botón.
+   */
+  .sheet,
+  .dropdown {
     width: 100%;
     max-width: 36rem;
-    height: 88dvh;
-    max-height: none;
     margin: auto auto 0;
     border-radius: 1.75rem 1.75rem 0 0;
     background: white;
@@ -95,17 +103,29 @@
     animation: sheet-in 0.3s var(--ease-screen);
   }
 
-  .sheet::backdrop {
+  .sheet {
+    height: 88dvh;
+    max-height: none;
+  }
+
+  .dropdown {
+    max-height: 80dvh;
+  }
+
+  .sheet::backdrop,
+  .dropdown::backdrop {
     animation: fade-in 0.3s;
   }
 
-  /* `use-modal-dialog` espera a que esto termine para sacarla. */
-  .sheet[data-closing] {
+  /* `playExit` espera a que esto termine para sacarla. */
+  .sheet[data-closing],
+  .dropdown[data-closing] {
     pointer-events: none;
     animation: sheet-out 0.2s ease-in forwards;
   }
 
-  .sheet[data-closing]::backdrop {
+  .sheet[data-closing]::backdrop,
+  .dropdown[data-closing]::backdrop {
     animation: fade-out 0.2s forwards;
   }
 
@@ -117,10 +137,12 @@
     border-radius: var(--radius-panel);
     background: white;
     color: var(--color-ink);
+    animation: fade-in 0.2s;
   }
 
   .dialog::backdrop,
-  .sheet::backdrop {
+  .sheet::backdrop,
+  .dropdown::backdrop {
     background: rgb(43 27 82 / 0.6);
   }
 
@@ -130,6 +152,13 @@
       max-height: 90dvh;
       margin: auto;
       border-radius: 1.75rem;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .dropdown,
+    .dropdown[data-closing] {
+      animation: none;
     }
   }
 
@@ -147,7 +176,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sheet,
-    .sheet[data-closing] {
+    .sheet[data-closing],
+    .dropdown,
+    .dropdown[data-closing] {
       animation: none;
     }
   }

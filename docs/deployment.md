@@ -25,6 +25,7 @@ Open **SQL Editor** and run each file from `supabase/migrations/` once, in this 
 13. `20261227120000_permisos_mas_finos.sql`
 14. `20261228120000_novedades_con_link_y_precio.sql`
 15. `20261229120000_novedades_con_quien_regala.sql`
+16. `20261230120000_regalos_pasados.sql`
 
 To update an existing app, run only the files that you have not run yet and do it **before** you deploy the new version.
 

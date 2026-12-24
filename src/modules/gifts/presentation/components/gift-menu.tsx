@@ -43,6 +43,9 @@ export function GiftMenu(props: GiftMenuProps) {
   );
 }
 
+const isClaimedByMe = (claim: GiftClaim) =>
+  claim.kind === "mine" || (claim.kind === "received" && claim.canRelease);
+
 type ClaimActionProps = {
   claim: GiftClaim | null;
   isPending: boolean;
@@ -50,8 +53,8 @@ type ClaimActionProps = {
 };
 
 function ClaimAction({ claim, isPending, onChange }: ClaimActionProps) {
-  if (claim?.kind !== "free" && claim?.kind !== "mine") return null;
-  const isMine = claim.kind === "mine";
+  const isMine = claim !== null && isClaimedByMe(claim);
+  if (claim?.kind !== "free" && !isMine) return null;
 
   return (
     <MenuAction

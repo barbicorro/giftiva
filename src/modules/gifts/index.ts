@@ -1,4 +1,4 @@
-export type { GiftTemplate } from "./domain/gift.entity";
+export type { GiftTemplate, Reception } from "./domain/gift.entity";
 export { newGiftPath } from "./gifts.routes";
 export { GiftBox } from "./presentation/components/gift-box";
 export { SurpriseTag } from "./presentation/components/surprise-tag";

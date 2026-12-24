@@ -27,5 +27,9 @@ export function parseGiftsPage(
   if (!filter.ok) return filter;
   const before = parseCursor(params);
   if (!before.ok) return before;
-  return ok({ ...filter.data, before: before.data });
+  return ok({
+    ...filter.data,
+    isReceived: params.has("received"),
+    before: before.data,
+  });
 }

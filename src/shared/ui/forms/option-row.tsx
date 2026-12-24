@@ -18,7 +18,7 @@ export function OptionRow({ option, onPick, ...input }: OptionRowProps) {
       // El clic va acá y no en el input: Safari se lo pasa sin `detail`, igual
       // que las flechas del teclado, que no tienen que cerrar la lista.
       onClick={({ detail }) => detail > 0 && onPick?.()}
-      className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 hover:bg-paper-soft has-checked:font-bold has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-ink"
+      className="relative flex min-h-13 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 hover:bg-paper-soft has-checked:font-bold has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-ink md:min-h-11"
     >
       <input {...input} value={option.value} className="peer sr-only" />
       {option.icon}

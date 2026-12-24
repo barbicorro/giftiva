@@ -11,20 +11,29 @@ export const PAGE_SIZE = 24;
 
 type Deps = { gifts: Pick<GiftsRepository, "find"> };
 
-export type ListGiftsInput = Omit<GiftsFilter, "limit" | "isFeatured">;
+export type ListGiftsInput = Omit<GiftsFilter, "limit" | "group"> & {
+  /** Lo que ya recibió, en vez de sus ideas. */
+  isReceived: boolean;
+};
 
 /** Los destacados son pocos: van enteros al principio de la primera página. */
 export async function listGifts(
   { gifts }: Deps,
-  input: ListGiftsInput,
+  { isReceived, ...input }: ListGiftsInput,
 ): Promise<Page<Gift>> {
   const filter = { ...input, search: normalizeText(input.search) };
   const [featured, others] = await Promise.all([
-    input.before
+    input.before || isReceived
       ? []
-      : gifts.find({ ...filter, isFeatured: true, limit: FEATURED_MAX }),
-    gifts.find({ ...filter, isFeatured: false, limit: limitFor(PAGE_SIZE) }),
+      : gifts.find({ ...filter, group: "featured", limit: FEATURED_MAX }),
+    gifts.find({
+      ...filter,
+      group: isReceived ? "received" : "ideas",
+      limit: limitFor(PAGE_SIZE),
+    }),
   ]);
-  const page = toPage(others, PAGE_SIZE);
+  const page = toPage(others, PAGE_SIZE, dateOf);
   return { ...page, items: [...featured, ...page.items] };
 }
+
+const dateOf = ({ receivedAt, createdAt }: Gift) => receivedAt ?? createdAt;
