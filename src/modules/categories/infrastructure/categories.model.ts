@@ -1,8 +1,9 @@
 import { deserializeIcon } from "@/core/icon";
+import type { Tables } from "@/core/supabase/database.types";
 
 import type { Category } from "../domain/category.entity";
 
-export type CategoryRow = { id: string; name: string; icon: string };
+export type CategoryRow = Pick<Tables<"categories">, "id" | "name" | "icon">;
 
 export const CATEGORY_COLUMNS = "id, name, icon";
 

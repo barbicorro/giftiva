@@ -1,20 +1,20 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import type { Db } from "./client";
 import { getUserId } from "./get-user-id";
 import { EXPIRED, FAILED, MISSING, readRows, writeRow } from "./rows";
 import { createTestClient, json, USER_ID } from "./test-client";
 
-const add = (db: SupabaseClient) =>
-  writeRow(db, () => db.from("things").insert({ label: "x" }).select("id"));
-const edit = (db: SupabaseClient) =>
+const add = (db: Db) =>
+  writeRow(db, () => db.from("likes").insert({ label: "x" }).select("id"));
+const edit = (db: Db) =>
   writeRow(db, () =>
-    db.from("things").update({ label: "x" }).eq("id", "1").select("id"),
+    db.from("likes").update({ label: "x" }).eq("id", "1").select("id"),
   );
-const remove = (db: SupabaseClient) =>
-  writeRow(db, () => db.from("things").delete().eq("id", "1").select("id"));
+const remove = (db: Db) =>
+  writeRow(db, () => db.from("likes").delete().eq("id", "1").select("id"));
 
-const read = (db: SupabaseClient) => readRows(db.from("things").select("id"));
+const read = (db: Db) => readRows(db.from("likes").select("id"));
 
 const signedIn = (answer: () => Response) =>
   createTestClient({ signedIn: true, answer });
@@ -56,7 +56,7 @@ test("avisa que la sesión venció cuando la base la rechaza", async () => {
 
 test("si alguien llegó antes, lo dice con las palabras de quien llama", async () => {
   const { db } = await signedIn(dbError(409));
-  const write = () => db.from("things").insert({ label: "x" }).select("id");
+  const write = () => db.from("likes").insert({ label: "x" }).select("id");
   expect(await writeRow(db, write, "Ya está")).toEqual({
     ok: false,
     error: "Ya está",

@@ -5,7 +5,6 @@ These are the known problems that nobody has fixed yet. They come from the revie
 | Problem | Area | Priority | Fix it when |
 | --- | --- | --- | --- |
 | [Surprise photo visible during the upload](#surprise-photo-visible-during-the-upload) | Security | Medium | Surprises must hold against an owner with technical knowledge |
-| [Database rows have no generated types](#database-rows-have-no-generated-types) | Quality | Medium | Before the next change to several tables |
 | [Lists download full-size photos](#lists-download-full-size-photos) | Performance | Medium | The first load feels slow |
 | [Search renders the whole list on each key](#search-renders-the-whole-list-on-each-key) | Performance | Low | Typing feels slow in a long list |
 | [Ending a friendship reveals a claim](#ending-a-friendship-reveals-a-claim) | Security | Low | Someone cares more about this than about freeing the gift |
@@ -79,12 +78,6 @@ Photos are up to 1280 px and avatars are 512 px, and the cards and small avatars
 **Fix:** keep the text inside the search field and pass up only the final value.
 
 ## Quality
-
-### Database rows have no generated types
-
-The Supabase client has no types for the tables, and each `*.model.ts` writes its row type and its columns by hand. A wrong column name compiles and fails only when the app runs.
-
-**Fix:** generate the types with the Supabase CLI and use `SupabaseClient<Database>`. Check first that the calculated columns `is_claimed` and `claimed_by` are in the result.
 
 ### Components and hooks have no tests
 

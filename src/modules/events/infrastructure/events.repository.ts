@@ -1,32 +1,24 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
+import type { Db } from "@/core/supabase/client";
 import { readRows, writeRow } from "@/core/supabase/rows";
 
 import type { EventsRepository } from "../domain/events-repository.interface";
-import {
-  EVENT_COLUMNS,
-  type EventRow,
-  toEvent,
-  toEventRow,
-} from "./events.model";
+import { EVENT_COLUMNS, toEvent, toEventRow } from "./events.model";
 
 const TABLE = "events";
 
-export function createEventsRepository(db: SupabaseClient): EventsRepository {
+export function createEventsRepository(db: Db): EventsRepository {
   const table = () => db.from(TABLE);
 
   return {
     async findAll() {
-      const rows = await readRows<EventRow>(
+      const rows = await readRows(
         table().select(EVENT_COLUMNS).order("date").order("id"),
       );
       return rows.map(toEvent);
     },
 
     async findPhotoPath(id) {
-      const [row] = await readRows<Pick<EventRow, "photo_path">>(
-        table().select("photo_path").eq("id", id),
-      );
+      const [row] = await readRows(table().select("photo_path").eq("id", id));
       return row?.photo_path ?? null;
     },
 

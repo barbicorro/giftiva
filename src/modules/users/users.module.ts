@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { createImageStore } from "@/core/images/supabase-image-store";
+import type { Db } from "@/core/supabase/client";
 
 import { removeFriend } from "./application/commands/remove-friend.command";
 import {
@@ -15,7 +14,7 @@ import { listCommonFriendIds } from "./application/queries/list-common-friend-id
 import { listUsers } from "./application/queries/list-users.query";
 import { createUsersRepository } from "./infrastructure/users.repository";
 
-export function createUsersModule(db: SupabaseClient) {
+export function createUsersModule(db: Db) {
   const users = createUsersRepository(db);
   const images = createImageStore(db);
 

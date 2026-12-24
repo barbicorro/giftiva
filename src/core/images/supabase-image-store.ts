@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { fail, ok, type Result } from "@/core/result";
+import type { Db } from "@/core/supabase/client";
 import { getUserId } from "@/core/supabase/get-user-id";
 import { EXPIRED } from "@/core/supabase/rows";
 
@@ -11,7 +10,7 @@ const BUCKET = "images";
 const UPLOAD_FAILED = "No se pudo subir la imagen, probá de nuevo";
 const COPY_FAILED = "No se pudo copiar la foto, elegí otra o quitala";
 
-export function createImageStore(db: SupabaseClient): ImageStore {
+export function createImageStore(db: Db): ImageStore {
   const bucket = () => db.storage.from(BUCKET);
 
   async function newPath(ownerId: string, extension: string) {

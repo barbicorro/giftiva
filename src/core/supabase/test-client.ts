@@ -1,4 +1,6 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js";
+
+import type { Db } from "./client";
 
 export const USER_ID = "00000000-0000-0000-0000-00000000000a";
 
@@ -20,7 +22,7 @@ function fakeToken(): string {
 export async function createTestClient(options: {
   signedIn: boolean;
   answer: () => Response;
-}): Promise<{ db: SupabaseClient; requests: Request[] }> {
+}): Promise<{ db: Db; requests: Request[] }> {
   const requests: Request[] = [];
   const db = createClient("https://test.supabase.co", "public-key", {
     auth: { persistSession: false, autoRefreshToken: false },

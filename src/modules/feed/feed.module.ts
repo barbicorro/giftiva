@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Db } from "@/core/supabase/client";
 
 import {
   listActivity,
@@ -6,7 +6,7 @@ import {
 } from "./application/queries/list-activity.query";
 import { createActivityRepository } from "./infrastructure/activity.repository";
 
-export function createFeedModule(db: SupabaseClient) {
+export function createFeedModule(db: Db) {
   const activity = createActivityRepository(db);
 
   return {

@@ -1,18 +1,17 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
+import type { Db } from "@/core/supabase/client";
 import { readRows, writeRow } from "@/core/supabase/rows";
 
 import type { UsersRepository } from "../domain/users-repository.interface";
-import { toUser, toUserRow, USER_COLUMNS, type UserRow } from "./users.model";
+import { toUser, toUserRow, USER_COLUMNS } from "./users.model";
 
 const TABLE = "people";
 
-export function createUsersRepository(db: SupabaseClient): UsersRepository {
+export function createUsersRepository(db: Db): UsersRepository {
   const table = () => db.from(TABLE);
 
   return {
     async findAll() {
-      const rows = await readRows<UserRow>(
+      const rows = await readRows(
         table()
           .select(USER_COLUMNS)
           .order("created_at")
@@ -24,12 +23,10 @@ export function createUsersRepository(db: SupabaseClient): UsersRepository {
     },
 
     findCommonFriendIds: (personId) =>
-      readRows<string>(db.rpc("common_friends", { person: personId })),
+      readRows(db.rpc("common_friends", { person: personId })),
 
     async findAvatarPath(id) {
-      const [row] = await readRows<Pick<UserRow, "avatar_path">>(
-        table().select("avatar_path").eq("id", id),
-      );
+      const [row] = await readRows(table().select("avatar_path").eq("id", id));
       return row?.avatar_path ?? null;
     },
 

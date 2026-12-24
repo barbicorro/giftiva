@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { fail, ok } from "@/core/result";
+import type { Db } from "@/core/supabase/client";
 import { readRows } from "@/core/supabase/rows";
 
 import type { InvitationsRepository } from "../domain/invitations-repository.interface";
@@ -8,11 +7,7 @@ import type { InvitationsRepository } from "../domain/invitations-repository.int
 const CREATE_FAILED = "No se pudo crear el link, probá de nuevo";
 const ACCEPT_FAILED = "No se pudo aceptar la invitación, probá de nuevo";
 
-type InvitationRow = { inviter_id: string; inviter_name: string };
-
-export function createInvitationsRepository(
-  db: SupabaseClient,
-): InvitationsRepository {
+export function createInvitationsRepository(db: Db): InvitationsRepository {
   return {
     async create() {
       const { data, error } = await db.rpc("create_invitation");
@@ -22,9 +17,7 @@ export function createInvitationsRepository(
     },
 
     async find(code) {
-      const [row] = await readRows<InvitationRow>(
-        db.rpc("find_invitation", { code }),
-      );
+      const [row] = await readRows(db.rpc("find_invitation", { code }));
       return row
         ? { inviterId: row.inviter_id, inviterName: row.inviter_name }
         : null;

@@ -1,27 +1,30 @@
 import { deserializeIcon } from "@/core/icon";
+import type { Tables } from "@/core/supabase/database.types";
 import type { Reception } from "@/modules/gifts";
 
 import type { Activity } from "../domain/activity.entity";
 
-export type ActivityRow = {
-  id: string;
-  kind: Activity["kind"];
-  actor_id: string;
-  owner_id: string;
-  title: string;
-  url: string | null;
-  reason: string | null;
-  price: number | null;
-  has_price: boolean;
-  photo_path: string | null;
-  category_id: string | null;
-  is_surprise: boolean;
-  is_claimed: boolean;
-  claimed_by: string | null;
-  received_as: Reception | null;
-  icon: string | null;
-  created_at: string;
-};
+type View = Tables<"activity">;
+
+type AlwaysFilled =
+  | "id"
+  | "actor_id"
+  | "owner_id"
+  | "title"
+  | "has_price"
+  | "is_surprise"
+  | "is_claimed"
+  | "created_at";
+
+/**
+ * Lo que la base asegura y los tipos generados no saben: en una vista, para
+ * ellos cualquier columna puede ser null.
+ */
+export type ActivityFacts = {
+  [Column in AlwaysFilled]: NonNullable<View[Column]>;
+} & { kind: Activity["kind"]; received_as: Reception | null };
+
+export type ActivityRow = Omit<View, keyof ActivityFacts> & ActivityFacts;
 
 export const ACTIVITY_COLUMNS =
   "id, kind, actor_id, owner_id, title, url, reason, price, has_price, photo_path, category_id, is_surprise, is_claimed, claimed_by, received_as, icon, created_at";

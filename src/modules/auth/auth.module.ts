@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Db } from "@/core/supabase/client";
 
 import { signIn } from "./application/commands/sign-in.command";
 import { signOut } from "./application/commands/sign-out.command";
@@ -7,7 +7,7 @@ import { getCurrentUserId } from "./application/queries/get-current-user-id.quer
 import type { Credentials, NewAccount } from "./domain/auth-gateway.interface";
 import { createSupabaseAuthGateway } from "./infrastructure/supabase-auth.gateway";
 
-export function createAuthModule(db: SupabaseClient) {
+export function createAuthModule(db: Db) {
   const auth = createSupabaseAuthGateway(db);
 
   return {

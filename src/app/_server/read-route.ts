@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { ok, type Result } from "@/core/result";
+import type { Db } from "@/core/supabase/client";
 import { getUserId } from "@/core/supabase/get-user-id";
 import { createServerSupabase } from "@/core/supabase/server";
 import { parseId } from "@/core/validation";
@@ -10,7 +9,7 @@ const UNAUTHORIZED = 401;
 /** Para que ninguna caché intermedia guarde datos de una persona. */
 const PRIVATE = { headers: { "cache-control": "private, no-store" } };
 
-type Session = { db: SupabaseClient; viewerId: string };
+type Session = { db: Db; viewerId: string };
 type Read<Input> = (session: Session, input: Input) => Promise<unknown>;
 
 /** Un GET que valida lo que llega en la dirección antes de leer. */
