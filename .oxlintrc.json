@@ -16,6 +16,10 @@
   },
   "overrides": [
     {
+      "files": ["video/**"],
+      "rules": { "eslint/no-console": "off" }
+    },
+    {
       "files": ["src/core/**"],
       "rules": {
         "eslint/no-restricted-imports": ["error", { "patterns": [

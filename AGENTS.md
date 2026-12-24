@@ -7,6 +7,7 @@ These rules are for everyone who changes the code, people and agents.
 - Read [Architecture](docs/architecture.md) for the layers and [Design system](docs/design-system.md) for anything that is on a screen.
 - Use what exists before you create something: the components in `src/shared/ui`, the native classes of Tailwind and the ways to do things listed in the architecture. Do not hardcode a size, a color or a text that already has a place.
 - Solve the cause of a problem. If a clean solution needs a bigger change, say so before you do it.
+- To make or change a video, read [Videos](docs/video.md). Reuse its scenes, flows and music before you add new ones.
 
 ## Texts of the app
 

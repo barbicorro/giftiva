@@ -1,0 +1,288 @@
+:root {
+  --ink: #2b1b52;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  background: #000;
+  overflow: hidden;
+}
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: Poppins;
+  -webkit-font-smoothing: antialiased;
+}
+.scene,
+.fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.scene {
+  will-change: transform;
+}
+.at {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Los bordes de arriba y abajo los tapan Instagram y TikTok. */
+.title {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 190px;
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+  z-index: 5;
+}
+.title.big {
+  font-size: 128px;
+  line-height: 1.02;
+}
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0.02em 0.16em;
+  margin-bottom: -0.2em;
+}
+.word > span {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+.phone {
+  position: absolute;
+  width: 640px;
+  height: 1450px;
+  left: 50%;
+  top: 0;
+  margin-left: -320px;
+  border-radius: 92px;
+  background: #17102e;
+  padding: 14px;
+  box-shadow:
+    0 0 0 3px #4a3f6b,
+    0 70px 130px -20px #1a0f3a73,
+    0 20px 40px #1a0f3a33;
+  transform-origin: 50% 0;
+}
+.screen {
+  position: relative;
+  width: 612px;
+  height: 1422px;
+  border-radius: 78px;
+  overflow: hidden;
+  background: #fff;
+}
+.screen canvas {
+  display: block;
+  width: 612px;
+}
+.island {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 172px;
+  height: 48px;
+  margin-left: -86px;
+  border-radius: 30px;
+  background: #000;
+}
+.clock {
+  position: absolute;
+  top: 24px;
+  left: 62px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 26px;
+}
+.battery {
+  position: absolute;
+  top: 31px;
+  right: 58px;
+  width: 46px;
+  height: 23px;
+  border: 3px solid #fff;
+  border-radius: 8px;
+}
+.battery::after {
+  content: "";
+  position: absolute;
+  inset: 3px 9px 3px 3px;
+  background: #fff;
+  border-radius: 2px;
+}
+.touch {
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  margin: -52px;
+  border-radius: 50%;
+  background: #2b1b5238;
+  border: 5px solid #fff;
+  box-shadow: 0 6px 24px #0004;
+}
+
+.face {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 10px solid #fff;
+  box-shadow: 0 24px 60px #2b1b5238;
+  background: #fff;
+}
+.face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pill {
+  white-space: nowrap;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 18px 44px #2b1b5229;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.bubble {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.bubble.right {
+  flex-direction: row-reverse;
+}
+.bubble p {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 46px;
+  padding: 26px 40px;
+  border-radius: 44px 44px 44px 12px;
+  box-shadow: 0 18px 44px #2b1b521f;
+  white-space: nowrap;
+}
+.bubble.right p {
+  border-radius: 44px 44px 12px 44px;
+  background: #c2134f;
+  color: #fff;
+}
+.bubble {
+  transform-origin: 0 100%;
+}
+.bubble.right {
+  left: auto;
+  right: 0;
+  transform-origin: 100% 100%;
+}
+.bubble .face {
+  width: 128px;
+  height: 128px;
+  border-width: 6px;
+  flex: none;
+}
+.ring {
+  width: 460px;
+  height: 460px;
+  margin: -230px;
+  border-radius: 50%;
+  background: #ffb3cd;
+}
+.pill {
+  translate: -50% -50%;
+}
+.badge {
+  font-size: 44px;
+  padding: 18px 40px;
+  background: #ffc94d;
+}
+.link {
+  font-size: 52px;
+  padding: 26px 56px;
+}
+.tag {
+  z-index: 3;
+  font-size: 42px;
+  padding: 10px 34px 10px 12px;
+}
+.tag img {
+  width: 76px;
+  border-radius: 50%;
+}
+.note {
+  z-index: 3;
+  font-size: 50px;
+  padding: 26px 44px;
+  color: #fff;
+}
+.veil {
+  z-index: 4;
+  width: 1080px;
+  height: 520px;
+}
+.ribbon {
+  left: -210px;
+  width: 1500px;
+  height: 120px;
+  background: #ffc94d;
+  box-shadow: 0 0 60px #0003;
+}
+.flash {
+  background: #fff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.26em;
+  translate: -50% -50%;
+  font-family: Nunito;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.logo .mark {
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 24%;
+  overflow: hidden;
+}
+.logo .name {
+  overflow: hidden;
+  padding: 0.1em 0.06em 0.16em 0;
+  margin-bottom: -0.06em;
+}
+.logo b {
+  display: inline-block;
+}
+.tagline {
+  width: 1080px;
+  font-weight: 600;
+  font-size: 50px;
+  color: #fff;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+/* Lo que viene de los componentes de la app trae clases de Tailwind. */
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

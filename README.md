@@ -113,10 +113,12 @@ If the Supabase CLI cannot find Colima, set `DOCKER_HOST` to the socket that `co
 | `src/shared/` | Components, styles and hooks that every module uses |
 | `src/core/` | Supabase, TanStack Query, images and validation |
 | `supabase/` | Migrations with their tests, local config and test data |
+| `video/` | The videos of the app, made with code from recordings of the real screens |
 
 ## Docs
 
 - [Architecture](docs/architecture.md)
 - [Design system](docs/design-system.md)
 - [Deployment](docs/deployment.md)
+- [Videos](docs/video.md)
 - [Tech debt](docs/technical/TECH_DEBT.md)
