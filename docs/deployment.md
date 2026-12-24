@@ -72,6 +72,14 @@ pnpm dlx vercel deploy --prod
 
 After the first deploy, only a push to `main` deploys the app. `vercel.json` turns off the previews of the other branches.
 
+### Protect `main`
+
+A push to `main` goes straight to the people who use the app, so only code that passed the checks should get there. `.github/workflows/check.yml` runs them in every pull request, but GitHub does not block the merge until an admin of the repository turns it on:
+
+1. Open **Settings**, then **Rules** and **Rulesets**, and create a branch ruleset for the default branch with its enforcement on **Active**.
+2. Turn on **Require a pull request before merging** with 0 approvals.
+3. Turn on **Require status checks to pass** and add `Types, lint, format, tests and build`.
+
 ## 5. Install it on a phone
 
 Use the main address under **Domains** in the Vercel project. The long address of each deployment can ask for a Vercel account.
