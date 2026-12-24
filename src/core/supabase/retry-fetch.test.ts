@@ -18,7 +18,7 @@ test("reintenta con un encabezado nuevo cuando el reloj está desfasado", async 
 
   expect(await response.text()).toBe("ok");
   const headers = send.mock.calls.map(([, init]) => new Headers(init?.headers));
-  expect(headers.map((h) => h.get("x-giftiva-retry"))).toEqual([
+  expect(headers.map((h) => h.get("x-regaloteca-retry"))).toEqual([
     null,
     "1",
     "2",

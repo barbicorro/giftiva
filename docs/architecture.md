@@ -1,6 +1,6 @@
 # Architecture
 
-Giftiva is a Next.js app split into modules, and each module has the same layers. Changing how one topic stores or shows its data does not touch the others.
+Regaloteca is a Next.js app split into modules, and each module has the same layers. Changing how one topic stores or shows its data does not touch the others.
 
 ## Layers
 

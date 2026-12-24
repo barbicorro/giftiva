@@ -26,7 +26,7 @@ export function TopBar(props: TopBarProps) {
       <div className="page-width flex h-15 items-center gap-4 md:h-17 lg:gap-8">
         {hasBack && <BackButton />}
         <Link href={HOME_PATH} className="text-2xl focus-visible:outline-white">
-          <Logo />
+          <Logo tone="onPaper" />
         </Link>
         <nav aria-label="Principal" className="hidden h-full gap-1 md:flex">
           {items.map((item) => (

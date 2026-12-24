@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Poppins } from "next/font/google";
+import { Figtree, Nunito, Poppins } from "next/font/google";
 
 import { APP_DESCRIPTION, APP_NAME } from "@/shared/brand";
 
@@ -13,6 +13,12 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: "800",
   variable: "--font-poppins",
+});
+/** Solo para el nombre en el logo. */
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: "900",
+  variable: "--font-nunito",
 });
 
 export const metadata: Metadata = {
@@ -39,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${figtree.variable} ${poppins.variable} antialiased`}
+      className={`${figtree.variable} ${poppins.variable} ${nunito.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <Providers>{children}</Providers>

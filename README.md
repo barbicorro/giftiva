@@ -1,6 +1,6 @@
-# Giftiva
+# Regaloteca
 
-Giftiva is a private wish list app for a small group of people. Each person saves the gifts and tastes they like, sees the lists of their friends and follows what is new in a feed. People become friends with an invitation link.
+Regaloteca is a private wish list app for a small group of people. Each person saves the gifts and tastes they like, sees the lists of their friends and follows what is new in a feed. People become friends with an invitation link.
 
 It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in Spanish.
 

@@ -6,7 +6,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const PAGE = "https://giftiva.test/personas";
+const PAGE = "https://regaloteca.test/personas";
 
 /** El historial del navegador, con lo que Next hace sobre él. */
 function fakeWindow() {

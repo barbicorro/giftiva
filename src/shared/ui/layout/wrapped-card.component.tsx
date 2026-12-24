@@ -37,8 +37,8 @@ export function WrappedCard({ intro, children }: WrappedCardProps) {
       </div>
       <div className="relative w-full max-w-sm rounded-panel bg-white p-5">
         <div className="mb-3 text-center text-balance">
-          <p className="text-4xl leading-none text-paper">
-            <Logo ribbon="white" />
+          <p className="text-3xl leading-none xs:text-4xl">
+            <Logo tone="onWhite" />
           </p>
           <h1 className="mt-2 wrap-anywhere text-ink-soft">{intro}</h1>
         </div>

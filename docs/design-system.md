@@ -1,6 +1,6 @@
 # Design system
 
-Giftiva looks like wrapping paper and each person has their own color. It is designed for phones first and has only a light theme.
+Regaloteca looks like wrapping paper and each person has their own color. It is designed for phones first and has only a light theme.
 
 ## Tokens
 
@@ -12,11 +12,19 @@ Use the tokens from `src/shared/styles/tokens.css` instead of hex colors.
 | Danger | `danger` | Errors and delete actions |
 | Person | `paper`, `paper-dark`, `paper-soft`, `ribbon` | Color of the list on screen |
 | Radius | `rounded-control`, `rounded-card`, `rounded-panel` | Controls, cards and panels |
-| Font | `font-sans`, `font-display` | Text and titles |
+| Font | `font-sans`, `font-display`, `font-logo` | Text, titles and the name in the logo |
 
 Sizes and spaces use the scale of Tailwind, such as `text-2xl` or `gap-10`. Add a token only for what Tailwind does not have, like the colors of the app. A size that changes on a computer goes in the shared component, so it is written once. `Page`, `Section` and `Stack` already leave the space around titles and between sections.
 
 `themeStyle(theme)` from `@/shared/theme/theme` sets the person tokens. Without a person, the defaults come from `:root` in `globals.css`.
+
+## Brand
+
+The name, the description and the color of the app are in `src/shared/brand.ts`. Import them instead of writing them again. Only `public/sw.js` repeats them, because it cannot import anything.
+
+The symbol is a wrapped gift seen from above. `Logo` and `AppIcon` share the same drawing, and the shortcuts of the installed app use its bow.
+
+![The brand on the login, the home page, the app icons and the shortcuts](images/brand.png)
 
 ## Components
 
@@ -79,8 +87,8 @@ The library is in `src/shared/ui/`, grouped by use. Every component file ends in
 | `EmptyState` | Empty list |
 | `PaperBanner` | Header with the paper of a person, its ribbon and its bow |
 | `ToggleChevron` | Arrow of something that opens and closes |
-| `Logo` | Name of the app with a wrapped G as its first letter. `ribbon` is the color of the background, because the ribbon is a cut |
-| `AppIcon` | The wrapped G for the browser tab and the home screen |
+| `Logo` | The wrapped gift and the name of the app. `tone` says if it is on the paper or on white |
+| `AppIcon` | The wrapped gift for the browser tab and the home screen |
 | `Bow`, `WrappingPaper` | Wrapping paper artwork |
 
 ## Button variants
@@ -102,7 +110,7 @@ A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that fo
 
 Do not set `viewportFit: "cover"` or add space at the top. The browser already keeps the page clear of the status bar, and some Android browsers would count that space twice. At the bottom, Chrome moves the page behind the gesture bar after a scroll. A bar fixed there uses `bottom-bar`, and anything else fixed there adds `--gesture-bar`.
 
-In the installed app, Chrome paints the gesture bar with `theme_color` from the manifest and does not follow the page. It is white to match the bottom bar. `background_color` is the color of the icon, so the screen that Android shows while the app opens has only the letter and not a square.
+In the installed app, Chrome paints the gesture bar with `theme_color` from the manifest and does not follow the page. It is white to match the bottom bar. `background_color` is also white, so the screen that Android shows while the app opens has the whole gift. On the color of the icon only its ribbon would be visible.
 
 The navigation uses the color of the person who is signed in. On a profile the whole app changes to the color of the owner.
 

@@ -1,5 +1,5 @@
 -- Datos de prueba. Solo corre en la computadora, nunca en el proyecto publicado.
--- Entrar con ana@example.com o beto@example.com, contraseña "giftiva-local".
+-- Entrar con ana@example.com o beto@example.com, contraseña "regaloteca-local".
 
 create function pg_temp.add_user(id uuid, email text, meta jsonb) returns void
 language sql as $$
@@ -9,7 +9,7 @@ language sql as $$
     confirmation_token, recovery_token, email_change, email_change_token_new
   ) values (
     '00000000-0000-0000-0000-000000000000', id, 'authenticated', 'authenticated',
-    email, extensions.crypt('giftiva-local', extensions.gen_salt('bf')), now(),
+    email, extensions.crypt('regaloteca-local', extensions.gen_salt('bf')), now(),
     '{"provider":"email","providers":["email"]}', meta, now(), now(), '', '', '', ''
   )
 $$;

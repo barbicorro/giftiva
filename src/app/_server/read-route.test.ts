@@ -18,7 +18,7 @@ const read = vi.fn<(session: unknown, ownerId: string) => Promise<string[]>>(
   async (_session, ownerId) => [ownerId],
 );
 const get = (query: string) =>
-  ownerRoute(read)(new Request(`https://giftiva.test/api/gifts${query}`));
+  ownerRoute(read)(new Request(`https://regaloteca.test/api/gifts${query}`));
 
 beforeEach(() => vi.clearAllMocks());
 

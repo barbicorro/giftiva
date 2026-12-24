@@ -8,6 +8,7 @@
 
   --font-sans: var(--font-figtree);
   --font-display: var(--font-poppins);
+  --font-logo: var(--font-nunito);
 
   /* Debajo de esto, un celular angosto. */
   --breakpoint-xs: 24rem;
