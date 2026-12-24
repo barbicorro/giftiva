@@ -36,7 +36,7 @@ export function Menu(props: MenuProps) {
         {...dialog}
         id={panelId}
         title={label}
-        onDismiss={close}
+        onClose={close}
         className="text-ink md:right-0 md:left-auto md:mt-2 md:w-60"
       >
         {/* Al elegir algo se cierra. El teclado también dispara este clic. */}
@@ -45,6 +45,3 @@ export function Menu(props: MenuProps) {
     </div>
   );
 }
-
-export const MENU_ITEM =
-  "flex min-h-13 w-full items-center gap-3 rounded-lg px-3 text-left font-semibold hover:bg-paper-soft aria-[current]:text-paper md:min-h-11";

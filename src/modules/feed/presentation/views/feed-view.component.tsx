@@ -1,12 +1,12 @@
 "use client";
 
-import { OwnGiftSheet, useGiftCopy } from "@/modules/gifts";
+import { CopySheet, useGiftCopy } from "@/modules/gifts";
 import { usePeople } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { LoadMore } from "@/shared/ui/actions/load-more.component";
 import { EmptyState } from "@/shared/ui/layout/empty-state.component";
 import { Section } from "@/shared/ui/layout/section.component";
-import { CARD_GRID } from "@/shared/view-mode/card-grid";
+import { LIST_LAYOUT } from "@/shared/view-mode/list-layout";
 import { useViewMode } from "@/shared/view-mode/view-mode-provider.component";
 import { ViewToggle } from "@/shared/view-mode/view-toggle.component";
 
@@ -27,14 +27,7 @@ export function FeedView({ viewerId }: { viewerId: string }) {
           empezar.
         </EmptyState>
       )}
-      <ul
-        className={cx(
-          "empty:hidden",
-          mode === "cards"
-            ? cx("-mb-10", CARD_GRID)
-            : "divide-y divide-line/30",
-        )}
-      >
+      <ul className={cx("empty:hidden", LIST_LAYOUT[mode])}>
         {posts.map((post) => (
           <FeedPost
             key={post.id}
@@ -47,13 +40,7 @@ export function FeedView({ viewerId }: { viewerId: string }) {
         ))}
       </ul>
       <LoadMore {...more} />
-      {copy.template && (
-        <OwnGiftSheet
-          viewerId={viewerId}
-          template={copy.template}
-          onClose={copy.close}
-        />
-      )}
+      <CopySheet viewerId={viewerId} copy={copy} />
     </Section>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { FieldGroup } from "@/shared/ui/forms/field-group.component";
+
 import type { ThemedUser } from "../themed-user";
 import { PersonAvatar } from "./person-avatar.component";
 
@@ -19,8 +21,7 @@ export function PeopleField(props: PeopleFieldProps) {
     onChange(checked ? [...ids, id] : ids.filter((other) => other !== id));
 
   return (
-    <fieldset>
-      <legend className="sr-only">{legend}</legend>
+    <FieldGroup label={legend} isLabelHidden>
       <UnknownPeople name={name} friends={friends} ids={ids} />
       {friends.length === 0 && (
         <p className="text-ink-soft">Todavía no hay nadie para elegir.</p>
@@ -36,7 +37,7 @@ export function PeopleField(props: PeopleFieldProps) {
           />
         ))}
       </div>
-    </fieldset>
+    </FieldGroup>
   );
 }
 

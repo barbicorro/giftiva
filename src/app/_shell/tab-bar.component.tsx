@@ -1,7 +1,6 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
-import { useAddGift } from "@/modules/gifts";
 import { cx } from "@/shared/styles/cx";
 
 import type { NavItem } from "./nav-items";
@@ -9,9 +8,10 @@ import type { NavItem } from "./nav-items";
 const TAB =
   "flex h-17 flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold whitespace-nowrap text-ink-soft xs:text-xs aria-[current]:text-paper";
 
+type TabBarProps = { items: NavItem[]; onAdd: () => void };
+
 /** La barra de abajo, solo en el celular. Agregar va al medio. */
-export function TabBar({ items }: { items: NavItem[] }) {
-  const addGift = useAddGift();
+export function TabBar({ items, onAdd }: TabBarProps) {
   const middle = items.length / 2;
 
   return (
@@ -22,7 +22,7 @@ export function TabBar({ items }: { items: NavItem[] }) {
       {items.slice(0, middle).map((item) => (
         <Tab key={item.href} item={item} />
       ))}
-      <AddTab onClick={addGift} />
+      <AddTab onClick={onAdd} />
       {items.slice(middle).map((item) => (
         <Tab key={item.href} item={item} />
       ))}

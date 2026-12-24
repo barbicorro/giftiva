@@ -23,7 +23,7 @@ export function GiftContext(props: GiftContextProps) {
 
   return (
     <div className="mt-2 flex flex-wrap content-start items-center gap-x-3 gap-y-1">
-      <Tag icon={<Clock aria-hidden="true" className="size-3.5 flex-none" />}>
+      <Tag icon={Clock}>
         <TimeAgo date={gift.receivedAt ?? gift.createdAt} />
       </Tag>
       {note && <AuthorTag note={note} />}
@@ -35,13 +35,9 @@ export function GiftContext(props: GiftContextProps) {
 }
 
 function AuthorTag({ note: { text, author } }: { note: GiftNote }) {
-  return <Tag icon={<PersonAvatar person={author} size="icon" />}>{text}</Tag>;
+  return <Tag media={<PersonAvatar person={author} size="icon" />}>{text}</Tag>;
 }
 
 function AudienceTag({ audience }: { audience: GiftAudience }) {
-  return (
-    <Tag icon={<Eye aria-hidden="true" className="size-3.5 flex-none" />}>
-      {audience.text}
-    </Tag>
-  );
+  return <Tag icon={Eye}>{audience.text}</Tag>;
 }

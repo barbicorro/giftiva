@@ -22,16 +22,18 @@ export function Toast({ notice: { text, link }, onDone }: ToastProps) {
   }, [onDone]);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(--spacing(27)+var(--gesture-bar))] z-30 flex justify-center px-5 md:bottom-6">
-      <output className="pointer-events-auto flex min-h-12 items-center gap-2.5 rounded-card bg-ink px-4 font-semibold text-white shadow-xl transition duration-300 ease-screen motion-safe:starting:translate-y-4 starting:opacity-0">
-        <Check aria-hidden="true" className="size-5 flex-none" />
-        {text}
-        {link && (
-          <Link href={link.href} onClick={onDone} className="underline">
-            {link.label}
-          </Link>
-        )}
-      </output>
+    <div className="pointer-events-auto flex min-h-12 items-center gap-2.5 rounded-card bg-ink px-4 font-semibold text-white shadow-xl transition duration-300 ease-screen motion-safe:starting:translate-y-4 starting:opacity-0">
+      <Check aria-hidden="true" className="size-5 flex-none" />
+      {text}
+      {link && (
+        <Link
+          href={link.href}
+          onClick={onDone}
+          className="-mr-2 inline-flex min-h-11 items-center px-2 underline"
+        >
+          {link.label}
+        </Link>
+      )}
     </div>
   );
 }

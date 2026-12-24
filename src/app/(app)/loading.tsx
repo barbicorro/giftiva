@@ -1,6 +1,6 @@
 import { Skeleton } from "@/shared/ui/display/skeleton.component";
 import { Page } from "@/shared/ui/layout/page.component";
-import { CARD_GRID } from "@/shared/view-mode/card-grid";
+import { LIST_LAYOUT } from "@/shared/view-mode/list-layout";
 
 const CARDS = ["primera", "segunda", "tercera"];
 
@@ -10,7 +10,7 @@ export default function Loading() {
     <output aria-label="Cargando">
       <Page>
         <Skeleton className="h-9 w-44 rounded-control" />
-        <div className={CARD_GRID}>
+        <div className={LIST_LAYOUT.cards}>
           {CARDS.map((card) => (
             <div key={card} className="space-y-3 pb-10">
               <Skeleton className="aspect-4/3 rounded-card" />

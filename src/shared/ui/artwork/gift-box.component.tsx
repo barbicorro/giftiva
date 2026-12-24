@@ -1,12 +1,17 @@
 import { cx } from "@/shared/styles/cx";
 import { wrapOf } from "@/shared/theme/wraps";
-import { Bow } from "@/shared/ui/artwork/bow.component";
 
-type GiftBoxProps = { giftId: string; className?: string };
+import { Bow } from "./bow.component";
+
+type GiftBoxProps = {
+  /** El papel sale de acá, así cada regalo tiene siempre el mismo. */
+  seed: string;
+  className?: string;
+};
 
 /** El paquete de un regalo sin foto, envuelto en el papel que le toca. */
-export function GiftBox({ giftId, className }: GiftBoxProps) {
-  const { theme, style } = wrapOf(giftId);
+export function GiftBox({ seed, className }: GiftBoxProps) {
+  const { theme, style } = wrapOf(seed);
   const ribbon = { background: theme.ribbon };
 
   return (

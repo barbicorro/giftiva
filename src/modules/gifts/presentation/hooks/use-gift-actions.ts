@@ -11,8 +11,13 @@ export function useGiftActions({ id, isFeatured }: Gift) {
   const claim = useClaimGift(id);
   const receive = useReceiveGift(id);
 
+  // Un error viejo no tiene que tapar lo último que se hizo.
+  const [last] = [feature, claim, receive].toSorted(
+    (a, b) => b.submittedAt - a.submittedAt,
+  );
+
   return {
-    error: feature.error ?? claim.error ?? receive.error,
+    error: last.error,
     isPending: feature.isPending || claim.isPending || receive.isPending,
     toggleFeatured: () => feature.mutate(!isFeatured),
     setClaimed: claim.mutate,

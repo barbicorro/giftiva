@@ -3,14 +3,14 @@
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 
-import { ConfirmDialog } from "@/shared/ui/overlays/confirm-dialog.component";
+import { Button } from "@/shared/ui/actions/button.component";
 
-import { Button } from "./button.component";
+import { ConfirmDialog } from "./confirm-dialog.component";
 
 export type DeleteButtonProps = {
   /** Lo que se borra, por su nombre. */
   item: string;
-  label: string;
+  action?: string;
   note?: string;
   disabled: boolean;
   isPending: boolean;
@@ -19,19 +19,24 @@ export type DeleteButtonProps = {
 };
 
 export function DeleteButton(props: DeleteButtonProps) {
-  const { item, label, note = "No se puede deshacer.", disabled } = props;
+  const {
+    item,
+    action = "Borrar",
+    note = "No se puede deshacer.",
+    disabled,
+  } = props;
   const [asking, setAsking] = useState(false);
 
   return (
     <div>
       <Button
         variant="danger-ghost"
+        icon={Trash2}
         className="-ml-4"
         disabled={disabled}
         onClick={() => setAsking(true)}
       >
-        <Trash2 aria-hidden="true" className="size-5" />
-        {label}
+        {action}
       </Button>
       {asking && (
         <ConfirmDialog

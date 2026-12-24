@@ -8,6 +8,7 @@ import { useImagePick } from "@/shared/hooks/use-image-pick";
 import { cx } from "@/shared/styles/cx";
 import { Button } from "@/shared/ui/actions/button.component";
 
+import { FieldGroup } from "./field-group.component";
 import { FormError } from "./form-error.component";
 import { ImageInput } from "./image-input.component";
 import { resizeAvatar, resizePhoto } from "./resize-image";
@@ -56,10 +57,7 @@ export function PhotoPicker({
   }
 
   return (
-    <fieldset className="min-w-0">
-      <legend className={shape === "circle" ? "sr-only" : "mb-1.5 font-bold"}>
-        {label}
-      </legend>
+    <FieldGroup label={label} isLabelHidden={shape === "circle"}>
       <input type="hidden" name={`${name}_change`} value={change} />
       {change === "copy" && (
         <input
@@ -78,7 +76,7 @@ export function PhotoPicker({
         />
       </div>
       <FormError message={pick.error} />
-    </fieldset>
+    </FieldGroup>
   );
 }
 

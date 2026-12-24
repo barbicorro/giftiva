@@ -27,7 +27,10 @@ export function SearchInput({ label, value, onChange }: SearchInputProps) {
         onChange={(event) => onChange(event.target.value)}
         // Enter busca: no tiene que guardar el formulario que lo contiene.
         onKeyDown={(event) => {
-          if (event.key === "Enter") event.preventDefault();
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          // Ya buscó mientras se escribía: cierra el teclado para ver qué encontró.
+          event.currentTarget.blur();
         }}
       />
     </div>

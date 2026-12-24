@@ -4,7 +4,8 @@ import type { LucideIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 
 import { ConfirmDialog } from "./confirm-dialog.component";
-import { MenuAction, MoreMenu } from "./more-menu.component";
+import { MenuAction } from "./menu-item.component";
+import { MoreMenu } from "./more-menu.component";
 
 type ConfirmMenuProps = Omit<
   ComponentProps<typeof ConfirmDialog>,

@@ -13,7 +13,7 @@ const DAYS_IN_YEAR = 365;
 
 type DateRowProps = {
   item: DateItem;
-  /** Sin esto, el título no lleva a ningún lado. */
+  /** A dónde lleva tocar la fila. No va junto con `action`: la taparía. */
   href?: string;
   /** La foto del evento en lugar del ícono. */
   hasThumbnail?: boolean;
@@ -30,12 +30,15 @@ export function DateRow(props: DateRowProps) {
       : item.event.name;
 
   return (
-    <li className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
+    <li className="relative flex items-start gap-4 py-4 first:pt-0 last:pb-0">
       <DateMark item={item} hasThumbnail={hasThumbnail} />
       <div className="min-w-0 flex-1 pt-1.5">
         <Title as="p" variant="subtitle">
           {href ? (
-            <Link href={href} className="hover:text-paper">
+            <Link
+              href={href}
+              className="after:absolute after:inset-0 hover:text-paper"
+            >
               {title}
             </Link>
           ) : (

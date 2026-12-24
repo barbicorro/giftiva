@@ -2,8 +2,8 @@ import { expect, test, vi } from "vitest";
 
 import { fail, ok } from "@/core/result";
 
+import { INVALID_INVITATION } from "../../domain/invalid-invitation";
 import type { InvitationsRepository } from "../../domain/invitations-repository.interface";
-import { INVALID_INVITATION } from "../schemas/invitation-code.schema";
 import { acceptInvitation } from "./accept-invitation.command";
 
 const CODE = "a".repeat(64);

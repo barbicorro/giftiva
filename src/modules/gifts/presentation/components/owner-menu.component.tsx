@@ -7,7 +7,8 @@ import {
   Undo2,
 } from "lucide-react";
 
-import { MenuAction, MoreMenu } from "@/shared/ui/overlays/more-menu.component";
+import { MenuAction } from "@/shared/ui/overlays/menu-item.component";
+import { MoreMenu } from "@/shared/ui/overlays/more-menu.component";
 
 import type { Gift } from "../../domain/gift.entity";
 import type { GiftActions } from "../hooks/use-gift-actions";

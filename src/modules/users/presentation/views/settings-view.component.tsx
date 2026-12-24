@@ -3,14 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import {
-  type ActionMutation,
-  submitForm,
-} from "@/shared/hooks/use-action-mutation";
+import { submitForm } from "@/shared/hooks/use-action-mutation";
 import { themeOf, themeStyle } from "@/shared/theme/theme";
 import { ButtonLink } from "@/shared/ui/actions/button-link.component";
-import { Button } from "@/shared/ui/actions/button.component";
-import { FormError } from "@/shared/ui/forms/form-error.component";
+import { FormActions } from "@/shared/ui/forms/form-actions.component";
 import { Page } from "@/shared/ui/layout/page.component";
 
 import { personPath } from "../../users.routes";
@@ -34,7 +30,7 @@ export function SettingsView({ viewerId }: { viewerId: string }) {
 
   return (
     <form
-      onSubmit={submitForm(save, () => router.push(personPath(viewerId)))}
+      onSubmit={submitForm(save, () => router.replace(personPath(viewerId)))}
       style={themeStyle(theme)}
     >
       <input type="hidden" name="pattern" value={pattern ?? ""} />
@@ -49,32 +45,25 @@ export function SettingsView({ viewerId }: { viewerId: string }) {
           />
           <BirthdaySection birthday={me.birthday} />
           <SizesSection sizes={me.sizes} />
-          <SettingsActions save={save} cancelPath={personPath(viewerId)} />
+          <div className="lg:col-span-2">
+            <FormActions
+              size="lg"
+              error={save.error}
+              isPending={save.isPending}
+              cancel={
+                <ButtonLink
+                  replace
+                  href={personPath(viewerId)}
+                  variant="secondary"
+                  size="lg"
+                >
+                  Cancelar
+                </ButtonLink>
+              }
+            />
+          </div>
         </div>
       </Page>
     </form>
-  );
-}
-
-type SettingsActionsProps = {
-  save: ActionMutation<FormData>;
-  cancelPath: string;
-};
-
-function SettingsActions({ save, cancelPath }: SettingsActionsProps) {
-  const { error, isPending } = save;
-
-  return (
-    <div className="flex flex-col gap-3 lg:col-span-2">
-      <FormError message={error} />
-      <div className="grid grid-cols-2 gap-3 sm:flex">
-        <ButtonLink href={cancelPath} variant="secondary" size="lg">
-          Cancelar
-        </ButtonLink>
-        <Button type="submit" size="lg" disabled={isPending}>
-          {isPending ? "Guardando…" : "Guardar"}
-        </Button>
-      </div>
-    </div>
   );
 }

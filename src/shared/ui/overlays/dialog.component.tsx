@@ -19,13 +19,21 @@ export function Dialog(props: DialogProps) {
   const { title, note, locked, onClose, children } = props;
   const { props: dialog } = useModalDialog({ locked, onClose });
   const titleId = useId();
+  const noteId = useId();
 
   return (
-    <dialog {...dialog} aria-labelledby={titleId} className="dialog">
+    <dialog
+      {...dialog}
+      aria-labelledby={titleId}
+      aria-describedby={noteId}
+      className="dialog"
+    >
       <Title as="h2" id={titleId}>
         {title}
       </Title>
-      <p className="mt-2 mb-5 text-ink-soft">{note}</p>
+      <p id={noteId} className="mt-2 mb-5 text-ink-soft">
+        {note}
+      </p>
       {children}
     </dialog>
   );

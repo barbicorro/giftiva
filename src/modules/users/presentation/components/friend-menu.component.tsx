@@ -12,7 +12,7 @@ export function FriendMenu({ friend }: { friend: User }) {
 
   return (
     <ConfirmMenu
-      label="Más opciones"
+      label={`Opciones de ${friend.name}`}
       icon={UserMinus}
       action="Dejar de ser gifters"
       title={`¿Dejar de ser gifters con ${friend.name}?`}

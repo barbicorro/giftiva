@@ -1,7 +1,7 @@
 "use client";
 
 import { cx } from "@/shared/styles/cx";
-import { CARD_GRID } from "@/shared/view-mode/card-grid";
+import { LIST_LAYOUT } from "@/shared/view-mode/list-layout";
 import type { ViewMode } from "@/shared/view-mode/view-mode";
 
 import type { Gift, GiftTemplate } from "../../domain/gift.entity";
@@ -21,7 +21,6 @@ type GiftListProps = ListContext & {
 };
 
 type Layout = {
-  list: string;
   item: string;
   photo: string;
   details: string;
@@ -31,14 +30,12 @@ type Layout = {
 const LAYOUTS: Record<ViewMode, Layout> = {
   // Las 8 filas de cada tarjeta son las de la grilla: la foto y 7 datos.
   cards: {
-    list: cx("-mb-10", CARD_GRID),
     item: "row-span-8 grid grid-cols-1 grid-rows-subgrid pb-10",
     photo: "mb-3",
     details: "row-span-7 grid grid-cols-1 grid-rows-subgrid",
     actions: "absolute top-1.5 right-1.5 rounded-full bg-white shadow-sm",
   },
   list: {
-    list: "divide-y divide-line/30",
     item: "flex gap-3 py-4 first:pt-0 sm:gap-4",
     photo: "w-24 flex-none self-start sm:w-32",
     details: "min-w-0 flex-1",
@@ -50,7 +47,7 @@ export function GiftList(props: GiftListProps) {
   const { gifts, mode, onEdit, onCopy, ...context } = props;
 
   return (
-    <ul className={LAYOUTS[mode].list}>
+    <ul className={LIST_LAYOUT[mode]}>
       {gifts.map((gift) => (
         <GiftItem
           key={gift.id}

@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { type ReactNode, ViewTransition } from "react";
 
-import { NewGift } from "@/modules/gifts";
+import { NewGift, useAddGift } from "@/modules/gifts";
 import { usePeople, usePerson } from "@/modules/users";
 import { personPath } from "@/modules/users/users.routes";
 import { themeStyle } from "@/shared/theme/theme";
@@ -20,8 +20,9 @@ export function AppShell({ viewerId, children }: AppShellProps) {
   const people = usePeople();
   const viewer = usePerson(viewerId);
   // En la lista de alguien, toda la app se envuelve en su papel.
-  const { theme } =
-    people.find(({ id }) => personPath(id) === pathname) ?? viewer;
+  const owner = people.find(({ id }) => personPath(id) === pathname) ?? viewer;
+  const { theme } = owner;
+  const addGift = useAddGift(owner.id !== viewerId);
   const items = navItems(viewerId, pathname);
   const isTab = items.some(({ href }) => href === pathname);
 
@@ -32,7 +33,12 @@ export function AppShell({ viewerId, children }: AppShellProps) {
         className="flex flex-1 flex-col pb-[calc(--spacing(17)+var(--gesture-bar-max))] md:pb-0"
       >
         <meta name="theme-color" content={theme.paper} />
-        <TopBar viewer={viewer} items={items} />
+        <TopBar
+          viewer={viewer}
+          items={items}
+          hasBack={!isTab}
+          onAdd={addGift}
+        />
         {/* Con otra dirección es otra pantalla: una entra y la otra sale. */}
         <ViewTransition
           key={pathname}
@@ -47,7 +53,7 @@ export function AppShell({ viewerId, children }: AppShellProps) {
             {children}
           </main>
         </ViewTransition>
-        <TabBar items={items} />
+        <TabBar items={items} onAdd={addGift} />
         <NewGift viewerId={viewerId} />
       </div>
     </ThemeProvider>

@@ -17,9 +17,9 @@ export function HostGiftLink({ hostId }: { hostId: string }) {
       href={newGiftPath(hostId)}
       variant="secondary"
       className="mt-2 max-w-full"
+      icon={Gift}
     >
-      <Gift aria-hidden="true" className="size-5 flex-none" />
-      <span className="truncate">Regalo para {host.name}</span>
+      <span className="truncate">Agregar regalo para {host.name}</span>
     </ButtonLink>
   );
 }

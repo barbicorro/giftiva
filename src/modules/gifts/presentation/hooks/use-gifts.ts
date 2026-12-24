@@ -17,9 +17,12 @@ export function useGifts(ownerId: string, criteria: GiftCriteria) {
     ...giftsQueryOptions(ownerId, criteria),
     placeholderData: keepPreviousData,
   });
+  const { items, more } = pagesOf(query);
   return {
-    ...pagesOf(query),
-    isPending: query.isLoading,
+    items,
+    more,
+    // Una lista vacía que se está actualizando puede haber dejado de estarlo.
+    isPending: query.isLoading || (query.isFetching && items.length === 0),
     error: query.isLoadingError ? SEARCH_ERROR : null,
   };
 }

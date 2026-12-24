@@ -3,6 +3,7 @@
 import { type KeyboardEvent, useState } from "react";
 
 import { Dropdown } from "./dropdown.component";
+import { FieldGroup } from "./field-group.component";
 import { type Option, OptionRow } from "./option-row.component";
 
 type SelectProps = {
@@ -26,8 +27,7 @@ export function Select(props: SelectProps) {
   const selected = options.find((option) => option.value === value);
 
   return (
-    <fieldset className="min-w-0">
-      <legend className="mb-1.5 font-bold">{label}</legend>
+    <FieldGroup label={label}>
       <Dropdown label={label} value={<SelectedOption option={selected} />}>
         {(close) =>
           options.map((option) => (
@@ -44,7 +44,7 @@ export function Select(props: SelectProps) {
           ))
         }
       </Dropdown>
-    </fieldset>
+    </FieldGroup>
   );
 }
 

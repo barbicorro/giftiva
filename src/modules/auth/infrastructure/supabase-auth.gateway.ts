@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { fail, ok } from "@/core/result";
 import { getUserId } from "@/core/supabase/get-user-id";
+import { INVALID_INVITATION } from "@/modules/invitations";
 
 import type { AuthGateway } from "../domain/auth-gateway.interface";
 
@@ -14,8 +15,6 @@ const TOO_MANY =
 const SIGN_UP_CLOSED =
   "Giftiva no está aceptando cuentas nuevas. Avisale a quien te invitó.";
 const UNCONFIRMED = "Tu cuenta está creada, pero falta confirmar el email.";
-
-const INVALID_INVITATION = "Esta invitación ya no sirve. Pedí un link nuevo.";
 
 const SIGN_UP_ERRORS: Record<string, string> = {
   user_already_exists: "Ya hay una cuenta con ese email.",

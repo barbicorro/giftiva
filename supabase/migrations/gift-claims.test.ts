@@ -105,19 +105,56 @@ describe("lo regalo yo", () => {
     expect(await claimSeenBy(C)).toEqual([{ claimed: false, by: null }]);
   });
 
+  const HIDE =
+    "update gifts set visibility = $2, viewer_ids = $3 where id = $1";
+
+  test.each([
+    ["private", []],
+    ["chosen", [B]],
+    ["chosen", [C]],
+  ])("el dueño no descubre quién al ocultarlo: %s %j", async (...hidden) => {
+    await as(B, CLAIM, [giftId]);
+    await as(A, HIDE, [giftId, ...hidden]);
+    expect(await claimSeenBy(A)).toEqual([{ claimed: true, by: null }]);
+  });
+
   test.each([
     ["private", [], false],
-    ["chosen", [C], false],
-    ["chosen", [B, C], true],
+    ["chosen", [], false],
+    ["chosen", [B], true],
     ["friends", [], true],
-  ])("con visibilidad %s para %j, sigue: %s", async (visibility, ids, kept) => {
+  ])(
+    "si lo oculta quien lo agregó, con %s para %j sigue: %s",
+    async (visibility, ids, kept) => {
+      await db.query("select add_friendship($1, $2)", [B, C]);
+      const [{ id }] = await as<{ id: string }>(
+        C,
+        "insert into gifts (owner_id, name) values ($1, 'Taza') returning id",
+        [A],
+      );
+      await as(B, CLAIM, [id]);
+      await as(C, HIDE, [id, visibility, ids]);
+      expect(
+        await as(
+          C,
+          "select is_claimed(gifts) as claimed from gifts where id = $1",
+          [id],
+        ),
+      ).toEqual([{ claimed: kept }]);
+    },
+  );
+
+  test("a quien no es amigo no le dice si alguien lo regala", async () => {
     await as(B, CLAIM, [giftId]);
-    await as(
-      A,
-      "update gifts set visibility = $2, viewer_ids = $3 where id = $1",
-      [giftId, visibility, ids],
+    const D = "00000000-0000-0000-0000-00000000000d";
+    await db.query(
+      `insert into auth.users values ($1, null, '{"name":"Dani"}')`,
+      [D],
     );
-    expect(await claimSeenBy(A)).toEqual([{ claimed: kept, by: null }]);
+    const ask = `select is_claimed(jsonb_populate_record(null::gifts,
+      jsonb_build_object('id', $1::text))) as claimed`;
+    expect(await as(D, ask, [giftId])).toEqual([{ claimed: false }]);
+    expect(await as(C, ask, [giftId])).toEqual([{ claimed: true }]);
   });
 
   test("quien lo anotó lo sigue regalando aunque lo haga privado", async () => {
@@ -178,4 +215,10 @@ test("en novedades, el precio se esconde solo a los demás", async () => {
   expect(await priceInFeed(C)).toEqual([{ price: null }]);
   expect(await priceInFeed(B)).toEqual([{ price: PRICE }]);
   expect(await priceInFeed(A)).toEqual([{ price: PRICE }]);
+});
+
+test("un gusto no se puede agregar con otra fecha", async () => {
+  await expect(
+    as(B, "insert into likes (label, created_at) values ('X', 'infinity')"),
+  ).rejects.toThrow(/permission denied/);
 });

@@ -6,6 +6,7 @@ import { useDropdown } from "@/shared/hooks/use-dropdown";
 import { Button } from "@/shared/ui/actions/button.component";
 import { ToggleChevron } from "@/shared/ui/display/toggle-chevron.component";
 import { DropdownPanel } from "@/shared/ui/overlays/dropdown-panel.component";
+import { PanelFooter } from "@/shared/ui/overlays/panel-footer.component";
 
 type DropdownProps = {
   label: string;
@@ -39,7 +40,7 @@ export function Dropdown(props: DropdownProps) {
         {...dialog}
         id={panelId}
         title={label}
-        onDismiss={close}
+        onClose={close}
         footer={isMultiple && <DoneButton onClick={close} />}
         className="md:right-auto md:left-0 md:mt-1.5 md:w-max md:max-w-[calc(100vw-2.5rem)] md:min-w-full md:scroll-mb-4"
       >
@@ -51,10 +52,10 @@ export function Dropdown(props: DropdownProps) {
 
 function DoneButton({ onClick }: { onClick: () => void }) {
   return (
-    <div className="flex-none border-t border-line/30 px-5 pt-3 pb-[calc(--spacing(3)+var(--gesture-bar))] md:hidden">
+    <PanelFooter className="md:hidden">
       <Button size="lg" className="w-full" onClick={onClick}>
         Listo
       </Button>
-    </div>
+    </PanelFooter>
   );
 }

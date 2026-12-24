@@ -49,9 +49,9 @@ function EditProfileLink() {
     <ButtonLink
       href={SETTINGS_PATH}
       variant="secondary"
-      className="w-full sm:w-auto"
+      className="w-full max-xs:order-1 sm:w-auto"
+      icon={UserPen}
     >
-      <UserPen aria-hidden="true" className="size-5" />
       Editar perfil
     </ButtonLink>
   );

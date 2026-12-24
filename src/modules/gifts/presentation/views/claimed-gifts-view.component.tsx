@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { type ThemedUser, usePeople } from "@/modules/users";
+import { EmptyBox } from "@/shared/ui/artwork/empty-box.component";
 import { EmptyState } from "@/shared/ui/layout/empty-state.component";
 import { Section } from "@/shared/ui/layout/section.component";
 import { Stack } from "@/shared/ui/layout/stack.component";
@@ -10,9 +11,8 @@ import { useViewMode } from "@/shared/view-mode/view-mode-provider.component";
 import { ViewToggle } from "@/shared/view-mode/view-toggle.component";
 
 import type { Gift } from "../../domain/gift.entity";
-import { EmptyBox } from "../components/empty-box.component";
+import { CopySheet } from "../components/copy-sheet.component";
 import { GiftForm } from "../components/gift-form.component";
-import { OwnGiftSheet } from "../components/own-gift-sheet.component";
 import { OwnerGifts } from "../components/owner-gifts.component";
 import { useClaimedGifts } from "../hooks/use-claimed-gifts";
 import { useGiftCopy } from "../hooks/use-gift-copy";
@@ -33,8 +33,8 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
       <Section as="h1" title="Por regalar" action={<ViewToggle />}>
         {groups.length === 0 && (
           <EmptyState illustration={<EmptyBox />}>
-            Tocá “Lo regalo yo” en Novedades o en la lista de un gifter y lo vas
-            a tener acá.
+            En Inicio o en la lista de un gifter, tocá los tres puntos de un
+            regalo y elegí “Lo regalo yo”.
           </EmptyState>
         )}
         <Stack>
@@ -54,13 +54,7 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
       {editing && (
         <GiftForm {...context} {...editing} onClose={() => setEditing(null)} />
       )}
-      {copy.template && (
-        <OwnGiftSheet
-          viewerId={viewerId}
-          template={copy.template}
-          onClose={copy.close}
-        />
-      )}
+      <CopySheet viewerId={viewerId} copy={copy} />
     </>
   );
 }

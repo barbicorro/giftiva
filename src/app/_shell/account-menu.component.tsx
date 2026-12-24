@@ -1,11 +1,11 @@
 import { Gift, UserPen } from "lucide-react";
-import Link from "next/link";
 
 import { SignOutButton } from "@/modules/auth";
 import { PersonAvatar, type ThemedUser } from "@/modules/users";
 import { SETTINGS_PATH, personPath } from "@/modules/users/users.routes";
 import { Title } from "@/shared/ui/layout/title.component";
-import { Menu, MENU_ITEM } from "@/shared/ui/overlays/menu.component";
+import { MenuLink } from "@/shared/ui/overlays/menu-item.component";
+import { Menu } from "@/shared/ui/overlays/menu.component";
 
 export function AccountMenu({ viewer }: { viewer: ThemedUser }) {
   return (
@@ -25,15 +25,13 @@ export function AccountMenu({ viewer }: { viewer: ThemedUser }) {
       >
         {viewer.name}
       </Title>
-      <Link href={personPath(viewer.id)} className={MENU_ITEM}>
-        <Gift aria-hidden="true" className="size-5" />
+      <MenuLink href={personPath(viewer.id)} icon={Gift}>
         Mi lista
-      </Link>
-      <Link href={SETTINGS_PATH} className={MENU_ITEM}>
-        <UserPen aria-hidden="true" className="size-5" />
+      </MenuLink>
+      <MenuLink href={SETTINGS_PATH} icon={UserPen}>
         Editar perfil
-      </Link>
-      <SignOutButton className={MENU_ITEM} />
+      </MenuLink>
+      <SignOutButton />
     </Menu>
   );
 }

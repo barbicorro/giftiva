@@ -22,14 +22,7 @@ export function LikeForm({ like, onClose }: LikeFormProps) {
       title={like ? "Editar algo que te gusta" : "Agregar algo que te gusta"}
       save={save}
       removal={
-        like
-          ? {
-              id: like.id,
-              mutation: remove,
-              item: like.label,
-              label: "Borrar",
-            }
-          : undefined
+        like ? { id: like.id, mutation: remove, item: like.label } : undefined
       }
       onClose={onClose}
     >

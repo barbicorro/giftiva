@@ -3,8 +3,9 @@
 import { Pencil } from "lucide-react";
 
 import { personPath } from "@/modules/users";
-import { IconButton } from "@/shared/ui/actions/icon-button.component";
 import { Photo } from "@/shared/ui/display/photo.component";
+import { MenuAction } from "@/shared/ui/overlays/menu-item.component";
+import { MoreMenu } from "@/shared/ui/overlays/more-menu.component";
 
 import type { CalendarEvent } from "../../domain/event.entity";
 import type { DateItem } from "../dates-from";
@@ -63,10 +64,10 @@ function EventAction(props: RowProps & { event: CalendarEvent }) {
   if (event.ownerId !== viewerId) return <EventMenu event={event} />;
 
   return (
-    <IconButton
-      label={`Editar ${event.name}`}
-      icon={Pencil}
-      onClick={() => onEdit(event)}
-    />
+    <MoreMenu label={`Opciones de ${event.name}`}>
+      <MenuAction icon={Pencil} onClick={() => onEdit(event)}>
+        Editar
+      </MenuAction>
+    </MoreMenu>
   );
 }

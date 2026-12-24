@@ -29,9 +29,11 @@ export function DatesView({ viewerId }: { viewerId: string }) {
         as="h1"
         title="Próximos eventos"
         action={
-          <Button onClick={() => setEditing({ event: null })}>
-            <CalendarPlus aria-hidden="true" className="size-5" />
-            Crear<span className="sr-only"> evento</span>
+          <Button
+            onClick={() => setEditing({ event: null })}
+            icon={CalendarPlus}
+          >
+            Agregar<span className="sr-only"> evento</span>
           </Button>
         }
       >

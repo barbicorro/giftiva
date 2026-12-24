@@ -5,13 +5,13 @@ import { CategoryTag } from "@/modules/categories";
 import {
   ClaimBadge,
   ClaimTag,
-  GiftBox,
   GiftMenu,
   GiftSummary,
   GiverTag,
   SurpriseTag,
   useSharedGift,
 } from "@/modules/gifts";
+import { GiftBox } from "@/shared/ui/artwork/gift-box.component";
 import { Photo } from "@/shared/ui/display/photo.component";
 import { FormError } from "@/shared/ui/forms/form-error.component";
 
@@ -37,7 +37,7 @@ export function GiftPost(props: GiftPostProps) {
   const photo = gift.photoPath ? (
     <Photo path={gift.photoPath} alt="" className={PICTURE} />
   ) : (
-    <GiftBox giftId={gift.id} className={PICTURE} />
+    <GiftBox seed={gift.id} className={PICTURE} />
   );
 
   return (

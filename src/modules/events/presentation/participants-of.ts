@@ -2,7 +2,7 @@ import type { ThemedUser } from "@/modules/users";
 
 import type { CalendarEvent } from "../domain/event.entity";
 
-export type Participants = {
+type Participants = {
   /** Sin quien mira. */
   people: ThemedUser[];
   /** Los que quien mira no conoce, y por eso no puede ver quiénes son. */

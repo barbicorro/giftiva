@@ -3,9 +3,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 
+import { MenuAction } from "@/shared/ui/overlays/menu-item.component";
+
 import { signOutAction } from "../actions/auth.actions";
 
-export function SignOutButton({ className }: { className: string }) {
+export function SignOutButton() {
   const client = useQueryClient();
 
   async function handleSignOut() {
@@ -17,10 +19,9 @@ export function SignOutButton({ className }: { className: string }) {
 
   return (
     <form action={handleSignOut}>
-      <button type="submit" className={className}>
-        <LogOut aria-hidden="true" className="size-5" />
+      <MenuAction type="submit" icon={LogOut}>
         Cerrar sesión
-      </button>
+      </MenuAction>
     </form>
   );
 }

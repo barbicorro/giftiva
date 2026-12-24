@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 
 import { cx } from "@/shared/styles/cx";
@@ -35,13 +36,16 @@ export const buttonStyles = ({
   size = "md",
 }: ButtonStyle = {}): string => cx(BASE, VARIANTS[variant], SIZES[size]);
 
-type ButtonProps = ComponentProps<"button"> & ButtonStyle;
+type ButtonProps = ComponentProps<"button"> &
+  ButtonStyle & { icon?: LucideIcon };
 
 export function Button({
   variant,
   size,
+  icon,
   type = "button",
   className,
+  children,
   ...props
 }: ButtonProps) {
   return (
@@ -49,6 +53,13 @@ export function Button({
       type={type}
       className={cx(buttonStyles({ variant, size }), className)}
       {...props}
-    />
+    >
+      <ButtonIcon icon={icon} />
+      {children}
+    </button>
   );
+}
+
+export function ButtonIcon({ icon: Icon }: { icon: LucideIcon | undefined }) {
+  return Icon && <Icon aria-hidden="true" className="size-5 flex-none" />;
 }

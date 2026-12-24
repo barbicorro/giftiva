@@ -5,6 +5,6 @@ export const SIZES = [
   { key: "shoes", label: "Calzado" },
 ] as const;
 
-export type SizeKey = (typeof SIZES)[number]["key"];
+type SizeKey = (typeof SIZES)[number]["key"];
 
 export type Sizes = Record<SizeKey, string | null>;

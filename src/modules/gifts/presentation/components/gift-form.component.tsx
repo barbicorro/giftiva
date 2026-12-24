@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 
 import { personPath } from "@/modules/users";
+import { Skeleton } from "@/shared/ui/display/skeleton.component";
 import { Sheet } from "@/shared/ui/overlays/sheet.component";
 import type { Notice } from "@/shared/ui/overlays/toast.component";
 
@@ -35,14 +36,6 @@ function noticeOf({ gift, owner, viewerId }: GiftFormProps): Notice {
 }
 
 export function GiftForm(props: GiftFormProps) {
-  return (
-    <Suspense>
-      <GiftSheet {...props} />
-    </Suspense>
-  );
-}
-
-function GiftSheet(props: GiftFormProps) {
   const { gift, template, onClose, ...context } = props;
   const save = useSaveGift(context.owner.id, gift?.id ?? null, noticeOf(props));
   const remove = useDeleteGift();
@@ -56,12 +49,15 @@ function GiftSheet(props: GiftFormProps) {
           id: gift.id,
           mutation: remove,
           item: gift.name,
-          label: "Borrar regalo",
+          action: "Borrar regalo",
         }
       }
       onClose={onClose}
     >
-      <GiftFields {...context} gift={gift} template={template} />
+      {/* Los amigos en común pueden no estar cargados todavía. */}
+      <Suspense fallback={<Skeleton className="h-72 rounded-card" />}>
+        <GiftFields {...context} gift={gift} template={template} />
+      </Suspense>
     </Sheet>
   );
 }

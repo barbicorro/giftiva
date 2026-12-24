@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 
+import { GiftBox } from "@/shared/ui/artwork/gift-box.component";
 import { Photo } from "@/shared/ui/display/photo.component";
+import { PhotoViewer } from "@/shared/ui/overlays/photo-viewer.component";
 
 import type { Gift } from "../../domain/gift.entity";
-import { GiftBox } from "./gift-box.component";
-import { PhotoViewer } from "./photo-viewer.component";
 
 export function GiftThumbnail({ gift }: { gift: Gift }) {
   const [viewing, setViewing] = useState(false);
   const { id, name, photoPath } = gift;
   if (!photoPath)
-    return <GiftBox giftId={id} className="aspect-4/3 rounded-card" />;
+    return <GiftBox seed={id} className="aspect-4/3 rounded-card" />;
 
   return (
     <>

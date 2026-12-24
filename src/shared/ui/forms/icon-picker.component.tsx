@@ -8,6 +8,7 @@ import { useImagePick } from "@/shared/hooks/use-image-pick";
 import { Button } from "@/shared/ui/actions/button.component";
 import { EntityIcon } from "@/shared/ui/display/entity-icon.component";
 
+import { FieldGroup } from "./field-group.component";
 import { FormError } from "./form-error.component";
 import { IconSearch } from "./icon-search.component";
 import { ImageInput } from "./image-input.component";
@@ -32,8 +33,7 @@ export function IconPicker({ current }: { current: Icon | null }) {
   }
 
   return (
-    <fieldset className="flex min-w-0 flex-col gap-3">
-      <legend className="mb-1.5 font-bold">Ícono</legend>
+    <FieldGroup label="Ícono" className="flex flex-col gap-3">
       <input
         type="hidden"
         name="icon_change"
@@ -55,7 +55,7 @@ export function IconPicker({ current }: { current: Icon | null }) {
         onSelect={(name) => choose({ kind: "preset", name })}
       />
       <FormError message={upload.error} />
-    </fieldset>
+    </FieldGroup>
   );
 }
 

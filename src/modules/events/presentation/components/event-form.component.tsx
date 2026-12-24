@@ -35,7 +35,7 @@ export function EventForm({ viewerId, event, onClose }: EventFormProps) {
   const remove = useDeleteEvent();
   const [guestIds, setGuestIds] = useState(event?.guestIds ?? []);
   const removal = event
-    ? { id: event.id, mutation: remove, item: event.name, label: "Borrar" }
+    ? { id: event.id, mutation: remove, item: event.name }
     : undefined;
 
   return (

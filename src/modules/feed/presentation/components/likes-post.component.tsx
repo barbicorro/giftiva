@@ -28,11 +28,7 @@ export function LikesPost({ post, owner, ...frame }: LikesPostProps) {
       picture={
         <LikesPicture likes={post.likes} owner={owner} mode={frame.mode} />
       }
-      eyebrow={
-        <Tag icon={<Heart aria-hidden="true" className="size-3.5 flex-none" />}>
-          Gustos
-        </Tag>
-      }
+      eyebrow={<Tag icon={Heart}>Gustos</Tag>}
       title={
         <Link href={personPath(owner.id)} className={TITLE_LINK}>
           {list.format(post.likes.map(({ label }) => label))}

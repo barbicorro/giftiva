@@ -2,7 +2,8 @@
 
 import { HandHeart, Pencil, Plus } from "lucide-react";
 
-import { MenuAction, MoreMenu } from "@/shared/ui/overlays/more-menu.component";
+import { MenuAction } from "@/shared/ui/overlays/menu-item.component";
+import { MoreMenu } from "@/shared/ui/overlays/more-menu.component";
 
 import type { GiftTemplate } from "../../domain/gift.entity";
 import type { GiftClaim, SharedGift } from "../describe-gift";

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { EmptyState } from "@/shared/ui/layout/empty-state.component";
 import { Section } from "@/shared/ui/layout/section.component";
 
 import { PersonTile } from "../components/person-tile.component";
@@ -14,7 +15,7 @@ export function PeopleView({ viewerId, action }: PeopleViewProps) {
 
   return (
     <Section as="h1" title="Gifters" action={action}>
-      <ul className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
+      <ul className="grid empty:hidden grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
         {people.map((person) => (
           <li key={person.id}>
             <PersonTile person={person} size="lg" />
@@ -22,9 +23,9 @@ export function PeopleView({ viewerId, action }: PeopleViewProps) {
         ))}
       </ul>
       {people.length === 0 && (
-        <p className="text-lg text-ink-soft">
+        <EmptyState>
           Por ahora estás solo vos. Invitá a alguien para ver su lista.
-        </p>
+        </EmptyState>
       )}
     </Section>
   );

@@ -11,8 +11,11 @@ export default function ErrorPage() {
       title="No se pudo cargar"
       text="Revisá tu conexión y probá de nuevo."
       action={
-        <Button size="lg" onClick={() => window.location.reload()}>
-          <RotateCw aria-hidden="true" className="size-5" />
+        <Button
+          size="lg"
+          onClick={() => window.location.reload()}
+          icon={RotateCw}
+        >
           Reintentar
         </Button>
       }

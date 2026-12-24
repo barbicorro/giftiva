@@ -1,6 +1,5 @@
+import { EmptyBox } from "@/shared/ui/artwork/empty-box.component";
 import { EmptyState } from "@/shared/ui/layout/empty-state.component";
-
-import { EmptyBox } from "./empty-box.component";
 
 type GiftsEmptyStateProps = {
   isFiltered: boolean;
@@ -14,7 +13,7 @@ function messageOf(props: GiftsEmptyStateProps) {
   if (isFiltered) return "Ningún regalo coincide con lo que buscás.";
   if (isReceived) {
     return isMine
-      ? "Cuando te regalen algo o te lo compres, marcalo en sus tres puntos y queda acá."
+      ? "Cuando te regalen algo o te lo compres, tocá sus tres puntos y elegí “Ya me lo regalaron” o “Ya me lo compré”."
       : `Acá vas a ver lo que ya le regalaron a ${ownerName}, para inspirarte.`;
   }
   return isMine

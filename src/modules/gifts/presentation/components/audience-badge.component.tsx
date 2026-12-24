@@ -2,9 +2,9 @@ import { Lock } from "lucide-react";
 
 import { PersonAvatar } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
+import { PhotoBadge } from "@/shared/ui/display/photo-badge.component";
 
 import type { GiftAudience } from "../describe-gift";
-import { PhotoBadge } from "./photo-badge.component";
 
 /** Los que entran sobre la foto de la vista de lista en el celular. */
 const FACES_MAX = 2;
@@ -18,7 +18,8 @@ export function AudienceBadge({ audience }: { audience: GiftAudience }) {
   const others = viewers.people.slice(1);
   const faces = others.slice(0, FACES_MAX);
   const rest = others.length - faces.length + viewers.hidden;
-  if (faces.length + rest === 0) return <OnlyMe title={text} />;
+  if (faces.length + rest === 0)
+    return <PhotoBadge icon={Lock}>Solo vos</PhotoBadge>;
 
   return (
     <span title={text} className="flex pl-2">
@@ -40,16 +41,5 @@ export function AudienceBadge({ audience }: { audience: GiftAudience }) {
         </span>
       )}
     </span>
-  );
-}
-
-function OnlyMe({ title }: { title: string }) {
-  return (
-    <PhotoBadge title={title}>
-      <span className="flex items-center gap-1 px-2 whitespace-nowrap">
-        <Lock className="size-3.5" />
-        Solo vos
-      </span>
-    </PhotoBadge>
   );
 }

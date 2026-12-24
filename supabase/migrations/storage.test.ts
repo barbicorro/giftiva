@@ -39,6 +39,19 @@ beforeEach(async () => {
   await seed(db);
 });
 
+describe("la carpeta de cada imagen", () => {
+  test.each([
+    "update public.people set avatar_path = $1 where id = $2",
+    "update public.gifts set photo_path = $1 where owner_id = $2",
+    "update public.likes set icon = 'image:' || $1 where owner_id = $2",
+  ])("no uso la de otra lista: %s", async (use) => {
+    await expect(asA(use, [pathOf(B, A), A])).rejects.toThrow(
+      /check constraint/,
+    );
+    await asA(use, [pathOf(A, A), A]);
+  });
+});
+
 describe("bucket de imágenes", () => {
   test("es privado, con tope de 1 MiB y solo JPG o PNG", async () => {
     const { rows } = await db.query(
@@ -91,13 +104,13 @@ describe("bucket de imágenes", () => {
   );
 
   test.each([
-    "update public.people set avatar_path = $1",
-    "update public.gifts set photo_path = $1",
-    "update public.likes set icon = 'image:' || $1",
+    "update public.people set avatar_path = $1 where id = $2",
+    "update public.gifts set photo_path = $1 where owner_id = $2",
+    "update public.likes set icon = 'image:' || $1 where owner_id = $2",
   ])("no puedo borrar una imagen en uso: %s", async (use) => {
     const name = pathOf(A, A);
     await store(name);
-    await db.query(use, [name]);
+    await db.query(use, [name, A]);
     expect(await asA(REMOVE, [name])).toEqual([]);
   });
 

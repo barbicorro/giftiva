@@ -11,11 +11,11 @@ import { useGiftCopy } from "../hooks/use-gift-copy";
 import { useGiftEditor } from "../hooks/use-gift-editor";
 import { useGiftFilter } from "../hooks/use-gift-filter";
 import { useGifts } from "../hooks/use-gifts";
+import { CopySheet } from "./copy-sheet.component";
 import { GiftForm } from "./gift-form.component";
 import { GiftGroups } from "./gift-groups.component";
 import { GiftsEmptyState } from "./gifts-empty-state.component";
 import { GiftsToolbar } from "./gifts-toolbar.component";
-import { OwnGiftSheet } from "./own-gift-sheet.component";
 
 type GiftsTabProps = ListContext & {
   isReceived: boolean;
@@ -73,13 +73,7 @@ export function GiftsTab({ isReceived, summary, ...context }: GiftsTabProps) {
           onClose={editor.close}
         />
       )}
-      {copy.template && (
-        <OwnGiftSheet
-          viewerId={viewerId}
-          template={copy.template}
-          onClose={copy.close}
-        />
-      )}
+      <CopySheet viewerId={viewerId} copy={copy} />
     </>
   );
 }

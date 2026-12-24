@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { type Theme, THEMES } from "@/shared/theme/theme";
+import { SwatchOption } from "@/shared/ui/forms/swatch-option.component";
 
 type ColorPickerProps = { value: string; onChange: (id: string) => void };
 
@@ -30,26 +31,19 @@ function Swatch({ theme, checked, onSelect }: SwatchProps) {
   } as CSSProperties;
 
   return (
-    <label className="group flex cursor-pointer flex-col items-center gap-2 text-xs font-medium has-checked:font-bold">
-      <input
-        type="radio"
-        name="color"
-        value={theme.id}
-        checked={checked}
-        onChange={onSelect}
-        className="peer sr-only"
+    <SwatchOption
+      name="color"
+      value={theme.id}
+      label={theme.name}
+      checked={checked}
+      onSelect={onSelect}
+      className="m-1.5 grid size-12.5 place-items-center text-white ring-(--swatch)"
+      style={style}
+    >
+      <Check
+        className="size-6 opacity-0 group-has-checked:opacity-100"
+        strokeWidth={3.2}
       />
-      <span
-        aria-hidden="true"
-        className="m-1.5 grid size-12.5 place-items-center rounded-2xl text-white ring-(--swatch) ring-offset-3 peer-checked:ring-3 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-8 peer-focus-visible:outline-ink"
-        style={style}
-      >
-        <Check
-          className="size-6 opacity-0 group-has-checked:opacity-100"
-          strokeWidth={3.2}
-        />
-      </span>
-      {theme.name}
-    </label>
+    </SwatchOption>
   );
 }

@@ -31,8 +31,7 @@ export function GiftsToolbar({ filter, onAdd }: GiftsToolbarProps) {
         />
       </div>
       {onAdd && (
-        <Button className="min-h-13" onClick={onAdd}>
-          <Plus aria-hidden="true" className="size-5" />
+        <Button className="min-h-13" onClick={onAdd} icon={Plus}>
           Agregar
         </Button>
       )}

@@ -27,7 +27,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext value={show}>
       {children}
-      {shown && <Toast key={shown.id} notice={shown.notice} onDone={hide} />}
+      {/* Está siempre: un lector de pantalla solo lee lo que cambia adentro. */}
+      <output className="pointer-events-none fixed inset-x-0 bottom-[calc(--spacing(27)+var(--gesture-bar))] z-30 flex justify-center px-5 md:bottom-6">
+        {shown && <Toast key={shown.id} notice={shown.notice} onDone={hide} />}
+      </output>
     </ToastContext>
   );
 }

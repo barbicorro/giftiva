@@ -20,8 +20,7 @@ export function InviteButton() {
 
   return (
     <>
-      <Button onClick={handleOpen}>
-        <UserPlus aria-hidden="true" className="size-5" />
+      <Button onClick={handleOpen} icon={UserPlus}>
         Invitar
       </Button>
       {open && (

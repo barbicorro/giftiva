@@ -1,16 +1,16 @@
-import { Gift, HandHeart, ShoppingBag } from "lucide-react";
+import { Gift, HandHeart, type LucideIcon, ShoppingBag } from "lucide-react";
 
 import { PersonAvatar } from "@/modules/users";
+import { PhotoBadge } from "@/shared/ui/display/photo-badge.component";
 import { Tag } from "@/shared/ui/display/tag.component";
 
 import type { GiftClaim } from "../describe-gift";
-import { PhotoBadge } from "./photo-badge.component";
 
 const TEXTS = {
   free: null,
   mine: "Lo regalás vos",
   promised: "Te lo regalan",
-  taken: "Reservado",
+  taken: "Ya lo regalan",
 } as const;
 
 const RECEIVED_TEXTS = {
@@ -27,15 +27,9 @@ const giverOf = (claim: GiftClaim) =>
   claim.kind === "taken" ? claim.by : undefined;
 
 /** Nunca una cara: sobre la foto, las caras son de quienes ven el regalo. */
-function ClaimIcon({ claim }: { claim: GiftClaim }) {
-  const className = "size-4 flex-none";
-  if (claim.kind !== "received")
-    return <HandHeart aria-hidden="true" className={className} />;
-  return claim.as === "gift" ? (
-    <Gift aria-hidden="true" className={className} />
-  ) : (
-    <ShoppingBag aria-hidden="true" className={className} />
-  );
+function iconOf(claim: GiftClaim): LucideIcon {
+  if (claim.kind !== "received") return HandHeart;
+  return claim.as === "gift" ? Gift : ShoppingBag;
 }
 
 /** Para no repetir regalos, y para que el dueño no se lo compre. */
@@ -45,7 +39,7 @@ export function ClaimTag({ claim }: { claim: GiftClaim }) {
   if (!text) return null;
 
   return (
-    <Tag icon={<ClaimIcon claim={claim} />} filled>
+    <Tag icon={iconOf(claim)} filled>
       {text}
     </Tag>
   );
@@ -56,21 +50,14 @@ export function ClaimBadge({ claim }: { claim: GiftClaim }) {
   const text = textOf(claim);
   if (!text) return null;
 
-  return (
-    <PhotoBadge title={text}>
-      <span className="flex min-w-0 items-center gap-1 px-2 [&_svg]:text-paper">
-        <ClaimIcon claim={claim} />
-        <span className="truncate">{text}</span>
-      </span>
-    </PhotoBadge>
-  );
+  return <PhotoBadge icon={iconOf(claim)}>{text}</PhotoBadge>;
 }
 
 export function GiverTag({ claim }: { claim: GiftClaim }) {
   const giver = giverOf(claim);
   if (!giver) return null;
   return (
-    <Tag icon={<PersonAvatar person={giver} size="icon" />}>
+    <Tag media={<PersonAvatar person={giver} size="icon" />}>
       Lo regala {giver.name}
     </Tag>
   );

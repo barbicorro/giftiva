@@ -1,7 +1,7 @@
-import { Ellipsis, type LucideIcon } from "lucide-react";
+import { Ellipsis } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Menu, MENU_ITEM } from "./menu.component";
+import { Menu } from "./menu.component";
 
 type MoreMenuProps = {
   /** Lo que lee un lector de pantalla. */
@@ -19,28 +19,5 @@ export function MoreMenu({ label, children }: MoreMenuProps) {
     >
       {children}
     </Menu>
-  );
-}
-
-type MenuActionProps = {
-  icon: LucideIcon;
-  disabled?: boolean;
-  onClick: () => void;
-  children: ReactNode;
-};
-
-export function MenuAction(props: MenuActionProps) {
-  const { icon: Icon, disabled, onClick, children } = props;
-
-  return (
-    <button
-      type="button"
-      className={MENU_ITEM}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      <Icon aria-hidden="true" className="size-5 flex-none" />
-      {children}
-    </button>
   );
 }
