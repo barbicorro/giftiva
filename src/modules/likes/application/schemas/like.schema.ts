@@ -10,8 +10,8 @@ import { parseIconChange } from "./icon-change.schema";
 const likeSchema = z.object({
   label: requiredText(
     LIKE_MAX_LENGTH,
-    "Escribí qué te gusta.",
-    `Puede tener hasta ${LIKE_MAX_LENGTH} letras.`,
+    "Escribí qué te gusta",
+    `Puede tener hasta ${LIKE_MAX_LENGTH} letras`,
   ),
 });
 

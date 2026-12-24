@@ -9,7 +9,7 @@ export default function ErrorPage() {
   return (
     <StatusScreen
       title="No se pudo cargar"
-      text="Revisá tu conexión y probá de nuevo."
+      text="Revisá tu conexión y probá de nuevo"
       action={
         <Button
           size="lg"

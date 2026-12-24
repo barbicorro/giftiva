@@ -57,9 +57,9 @@ test("avisa que la sesión venció cuando la base la rechaza", async () => {
 test("si alguien llegó antes, lo dice con las palabras de quien llama", async () => {
   const { db } = await signedIn(dbError(409));
   const write = () => db.from("things").insert({ label: "x" }).select("id");
-  expect(await writeRow(db, write, "Ya está.")).toEqual({
+  expect(await writeRow(db, write, "Ya está")).toEqual({
     ok: false,
-    error: "Ya está.",
+    error: "Ya está",
   });
 });
 

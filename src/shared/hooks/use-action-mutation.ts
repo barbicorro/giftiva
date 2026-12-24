@@ -8,9 +8,9 @@ import { useToast } from "@/shared/ui/overlays/toast-provider.component";
 import type { Notice } from "@/shared/ui/overlays/toast.component";
 
 const CONNECTION_ERROR =
-  "No se pudo hacer. Revisá tu conexión y probá de nuevo.";
+  "No se pudo hacer, revisá tu conexión y probá de nuevo";
 const SAVE_ERROR =
-  "No se pudo guardar. Revisá tu conexión. Si sigue igual, copiá lo que escribiste y recargá la página.";
+  "No se pudo guardar, revisá tu conexión o copiá lo que escribiste y recargá la página";
 
 class ActionError extends Error {}
 

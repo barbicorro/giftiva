@@ -47,17 +47,17 @@ describe("parseEvent", () => {
   });
 
   test.each([
-    ["name", " ", "Escribí un nombre."],
-    ["name", "a".repeat(61), "El nombre puede tener hasta 60 letras."],
+    ["name", " ", "Escribí un nombre"],
+    ["name", "a".repeat(61), "El nombre puede tener hasta 60 letras"],
     [
       "description",
       "a".repeat(201),
-      "La descripción puede tener hasta 200 letras.",
+      "La descripción puede tener hasta 200 letras",
     ],
-    ["date", "", "Elegí una fecha válida."],
-    ["date", "2026-02-30", "Elegí una fecha válida."],
-    ["date", "0002-12-25", "Elegí una fecha válida."],
-    ["date", "2101-01-01", "Elegí una fecha válida."],
+    ["date", "", "Elegí una fecha válida"],
+    ["date", "2026-02-30", "Elegí una fecha válida"],
+    ["date", "0002-12-25", "Elegí una fecha válida"],
+    ["date", "2101-01-01", "Elegí una fecha válida"],
   ])("rechaza %s con %j", (field, value, error) => {
     expect(parse({ [field]: value })).toEqual({ ok: false, error });
   });

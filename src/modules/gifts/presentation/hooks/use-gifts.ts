@@ -6,7 +6,7 @@ import { pagesOf } from "@/shared/hooks/pages-of";
 
 import { type GiftCriteria, giftsQueryOptions } from "./gifts.query-options";
 
-const SEARCH_ERROR = "No se pudieron buscar los regalos. Revisá tu conexión.";
+const SEARCH_ERROR = "No se pudieron buscar los regalos, revisá tu conexión";
 
 /**
  * Sin `suspense`: mientras llega una búsqueda se ve la anterior, y si falla se

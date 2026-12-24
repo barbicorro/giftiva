@@ -33,7 +33,7 @@ describe("parseSettings", () => {
   test("rechaza un color que no está en la lista", () => {
     expect(parse({ color: "fucsia" })).toEqual({
       ok: false,
-      error: "Elegí un color de la lista.",
+      error: "Elegí un color de la lista",
     });
   });
 
@@ -47,7 +47,7 @@ describe("parseSettings", () => {
   test("rechaza un patrón que no está en la lista", () => {
     expect(parse({ color: "verde", pattern: "calaveras" })).toEqual({
       ok: false,
-      error: "Elegí un patrón de la lista.",
+      error: "Elegí un patrón de la lista",
     });
   });
 
@@ -58,10 +58,10 @@ describe("parseSettings", () => {
   });
 
   test.each([
-    ["4", "", "Completá el día y el mes de tu cumpleaños."],
-    ["", "3", "Completá el día y el mes de tu cumpleaños."],
-    ["31", "4", "Esa fecha de cumpleaños no existe."],
-    ["cuatro", "3", "Esa fecha de cumpleaños no existe."],
+    ["4", "", "Completá el día y el mes de tu cumpleaños"],
+    ["", "3", "Completá el día y el mes de tu cumpleaños"],
+    ["31", "4", "Esa fecha de cumpleaños no existe"],
+    ["cuatro", "3", "Esa fecha de cumpleaños no existe"],
   ])("rechaza el día %j del mes %j", (day, month, error) => {
     expect(
       parse({ color: "verde", birthday_day: day, birthday_month: month }),
@@ -71,7 +71,7 @@ describe("parseSettings", () => {
   test("el nombre es obligatorio", () => {
     expect(parse({ name: " ", color: "verde" })).toEqual({
       ok: false,
-      error: "Escribí tu nombre.",
+      error: "Escribí tu nombre",
     });
   });
 

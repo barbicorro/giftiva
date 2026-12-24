@@ -2,7 +2,7 @@
 
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 
-const BUSY = "Esperá a que termine de preparar la imagen.";
+const BUSY = "Esperá a que termine de preparar la imagen";
 
 export type ImagePick = ReturnType<typeof useImagePick>;
 

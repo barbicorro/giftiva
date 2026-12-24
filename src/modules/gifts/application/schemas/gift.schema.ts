@@ -16,15 +16,15 @@ import {
 } from "../../domain/gift.entity";
 
 const URL_MAX = 2000;
-const BAD_LINK = "El link no es válido.";
-const LONG_LINK = "El link es muy largo.";
+const BAD_LINK = "El link no es válido";
+const LONG_LINK = "El link es muy largo";
 /** Como se escribe acá: el punto separa los miles y la coma, los centavos. */
 const PRICE = /^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?$/;
 const PRICE_MAX = 9_999_999_999;
-const BAD_PRICE = "Escribí el precio así: 45.000 o 1.250,50.";
-const BAD_CATEGORY = "Elegí una categoría de la lista.";
-const BAD_VISIBILITY = "Elegí quién lo ve.";
-const NO_VIEWERS = "Elegí al menos una persona.";
+const BAD_PRICE = "Escribí el precio así: 45.000 o 1.250,50";
+const BAD_CATEGORY = "Elegí una categoría de la lista";
+const BAD_VISIBILITY = "Elegí quién lo ve";
+const NO_VIEWERS = "Elegí al menos una persona";
 
 /** Completa `https://` si falta y rechaza todo lo que no sea un link web. */
 function normaliseUrl(value: string): string | null {
@@ -73,13 +73,13 @@ const giftSchema = z
   .object({
     name: requiredText(
       GIFT_NAME_MAX_LENGTH,
-      "Escribí un nombre.",
-      `El nombre puede tener hasta ${GIFT_NAME_MAX_LENGTH} letras.`,
+      "Escribí un nombre",
+      `El nombre puede tener hasta ${GIFT_NAME_MAX_LENGTH} letras`,
     ),
     url: link,
     reason: optionalText(
       GIFT_REASON_MAX_LENGTH,
-      `El motivo puede tener hasta ${GIFT_REASON_MAX_LENGTH} letras.`,
+      `El motivo puede tener hasta ${GIFT_REASON_MAX_LENGTH} letras`,
     ),
     price,
     category_id: category,

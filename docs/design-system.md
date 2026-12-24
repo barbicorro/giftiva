@@ -142,7 +142,7 @@ Every post in the feed uses `PostCard`, with a small line for who and when and t
 - Fields use text of at least 16 px because iPhones zoom in on smaller text.
 - Every icon button has an accessible name.
 - Interface text is in Rioplatense Spanish.
-- A title, the text under it or an empty state is one sentence. An empty state says what is missing or the first step, such as "No hay novedades" or "Agregá tu primer regalo", and not what the page is for. A notice confirms in a few words, such as "Regalo eliminado". None of them ends with a period. Never write slogans. An error can have two, because it says what happened and then what to do.
+- A title, the text under it or an empty state is one sentence. An empty state says what is missing or the first step, such as "No hay novedades" or "Agregá tu primer regalo", and not what the page is for. A notice confirms in a few words, such as "Regalo eliminado". None of them ends with a period. Never write slogans. An error follows the same rule and joins what happened with what to do, such as "No se pudo guardar, probá de nuevo".
 - Do not put a background or a box behind a group of content. Use space or a thin line to separate it.
 - A filter only filters. Creating and editing go in a form or in the settings.
 - Modules never define their own title, button or field styles.

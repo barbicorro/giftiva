@@ -22,7 +22,7 @@ export type SettingsInput = {
 
 const size = optionalText(
   SIZE_MAX_LENGTH,
-  `Cada talle puede tener hasta ${SIZE_MAX_LENGTH} letras.`,
+  `Cada talle puede tener hasta ${SIZE_MAX_LENGTH} letras`,
 );
 
 const settingsSchema = z
@@ -32,14 +32,14 @@ const settingsSchema = z
       .string()
       .refine(
         (value) => THEMES.some((theme) => theme.id === value),
-        "Elegí un color de la lista.",
+        "Elegí un color de la lista",
       ),
     pattern: z.preprocess(
       (value) => (value === "" ? null : value),
       z
         .enum(
           PATTERNS.map(({ id }) => id),
-          "Elegí un patrón de la lista.",
+          "Elegí un patrón de la lista",
         )
         .nullable(),
     ),

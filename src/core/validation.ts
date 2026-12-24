@@ -26,7 +26,7 @@ export const optionalText = (max: number, tooLong: string) =>
     .refine((value) => value.length <= max, tooLong)
     .transform((value) => value || null);
 
-const INVALID_ID = "Ese elemento no es válido.";
+const INVALID_ID = "Ese elemento no es válido";
 
 export const parseId = (id: unknown): Result<string> =>
   parseWith(z.guid(INVALID_ID), id);

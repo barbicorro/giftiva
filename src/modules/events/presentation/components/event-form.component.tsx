@@ -80,7 +80,7 @@ function EventFields({ event }: { event: CalendarEvent | null }) {
           name="description"
           rows={2}
           maxLength={EVENT_DESCRIPTION_MAX_LENGTH}
-          placeholder="Cena en lo de Ana, cada uno lleva algo."
+          placeholder="Cena en lo de Ana, cada uno lleva algo"
           defaultValue={event?.description ?? ""}
         />
       </Field>

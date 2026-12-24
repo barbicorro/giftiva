@@ -5,7 +5,7 @@ import { textField } from "@/core/validation";
 import type { IconChange } from "../../domain/icon-change";
 
 const PRESET_CHANGE = /^preset:([a-z0-9-]{1,40})$/;
-const INVALID_ICON = "Elegí un ícono de la lista.";
+const INVALID_ICON = "Elegí un ícono de la lista";
 
 /** Lee lo que manda `IconPicker`: `icon_change` y el archivo en `icon`. */
 export async function parseIconChange(

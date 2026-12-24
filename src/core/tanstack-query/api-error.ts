@@ -6,7 +6,7 @@ export class ApiError extends Error {
     url: string,
     readonly status: number,
   ) {
-    super(`${url} respondió ${status}.`);
+    super(`${url} respondió ${status}`);
   }
 
   get isExpiredSession(): boolean {

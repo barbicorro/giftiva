@@ -7,20 +7,20 @@ import { APP_NAME } from "@/shared/brand";
 
 import type { AuthGateway } from "../domain/auth-gateway.interface";
 
-const WRONG_CREDENTIALS = "Email o contraseña incorrectos.";
-const SIGN_IN_FAILED = "No se pudo entrar. Probá de nuevo en un rato.";
+const WRONG_CREDENTIALS = "Email o contraseña incorrectos";
+const SIGN_IN_FAILED = "No se pudo entrar, probá de nuevo en un rato";
 
-const SIGN_UP_FAILED = "No se pudo crear la cuenta. Probá de nuevo en un rato.";
+const SIGN_UP_FAILED = "No se pudo crear la cuenta, probá de nuevo en un rato";
 const TOO_MANY =
-  "Se crearon muchas cuentas seguidas. Probá de nuevo en una hora.";
-const SIGN_UP_CLOSED = `${APP_NAME} no está aceptando cuentas nuevas. Avisale a quien te invitó.`;
-const UNCONFIRMED = "Tu cuenta está creada, pero falta confirmar el email.";
+  "Se crearon muchas cuentas seguidas, probá de nuevo en una hora";
+const SIGN_UP_CLOSED = `${APP_NAME} no está aceptando cuentas nuevas`;
+const UNCONFIRMED = "Tu cuenta está creada, pero falta confirmar el email";
 
 const SIGN_UP_ERRORS: Record<string, string> = {
-  user_already_exists: "Ya hay una cuenta con ese email.",
-  email_exists: "Ya hay una cuenta con ese email.",
-  weak_password: "Elegí una contraseña más difícil.",
-  email_address_invalid: "Ese email no existe. Revisá que esté bien escrito.",
+  user_already_exists: "Ya hay una cuenta con ese email",
+  email_exists: "Ya hay una cuenta con ese email",
+  weak_password: "Elegí una contraseña más difícil",
+  email_address_invalid: "Revisá que el email esté bien escrito",
   over_request_rate_limit: TOO_MANY,
   over_email_send_rate_limit: TOO_MANY,
   // Falta un paso de docs/deployment.md: quien se registra no lo puede arreglar.

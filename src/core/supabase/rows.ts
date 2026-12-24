@@ -4,9 +4,9 @@ import { fail, ok, type Result } from "@/core/result";
 
 import { getUserId } from "./get-user-id";
 
-export const EXPIRED = "Tu sesión venció. Volvé a entrar.";
-export const MISSING = "Ese elemento ya no existe o no es tuyo.";
-export const FAILED = "No se pudo guardar. Probá de nuevo.";
+export const EXPIRED = "Tu sesión venció, volvé a entrar";
+export const MISSING = "Ese elemento ya no existe o no es tuyo";
+export const FAILED = "No se pudo guardar, probá de nuevo";
 
 const UNAUTHORIZED = 401;
 const CONFLICT = 409;

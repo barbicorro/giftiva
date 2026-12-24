@@ -7,7 +7,7 @@ import { SEARCH_MAX_LENGTH } from "@/shared/search/normalize-text";
 
 import type { ListGiftsInput } from "../queries/list-gifts.query";
 
-const INVALID = "Esa búsqueda no es válida.";
+const INVALID = "Esa búsqueda no es válida";
 
 const filterSchema = z.object({
   ownerId: z.guid(INVALID),
