@@ -1,4 +1,4 @@
-export { CategoryField } from "./presentation/components/category-field";
-export { CategoryFilter } from "./presentation/components/category-filter";
-export { CategoryTag } from "./presentation/components/category-tag";
+export { CategoryField } from "./presentation/components/category-field.component";
+export { CategoryFilter } from "./presentation/components/category-filter.component";
+export { CategoryTag } from "./presentation/components/category-tag.component";
 export { categoriesQueryOptions } from "./presentation/hooks/categories.query-options";

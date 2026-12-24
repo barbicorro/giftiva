@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { AppIcon } from "@/shared/ui/artwork/logo";
+import { AppIcon } from "@/shared/ui/artwork/logo.component";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";

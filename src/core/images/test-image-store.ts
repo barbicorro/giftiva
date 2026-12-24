@@ -4,7 +4,7 @@ import { ok, type Result } from "@/core/result";
 
 import type { ImageStore } from "./image-store.interface";
 
-/** Un guardado de imágenes falso que anota lo que le piden. */
+/** Un guardado de imágenes falso que registra lo que le piden. */
 export const createTestImageStore = (
   uploaded: Result<string> = ok("nueva"),
 ) => ({

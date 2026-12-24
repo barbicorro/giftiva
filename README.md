@@ -35,10 +35,14 @@ On a phone, menus and selects open from the bottom, and the past gifts are next 
 
 ![Menu of a gift, notice, past gifts, form and categories on a phone](docs/images/lists-phone.png)
 
+In the list of a friend, the button in the middle adds a gift for them, and the arrow at the top goes back:
+
+![List of a friend, form, notice, dates and gifts to give on a phone](docs/images/friend-list-phone.png)
+
 ## Before you deploy this version
 
 > [!IMPORTANT]
-> The production database needs these fourteen migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
+> The production database needs these fifteen migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
 
 1. Open **SQL Editor** in the Supabase project and run each pending file once, in this order:
    1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
@@ -55,6 +59,7 @@ On a phone, menus and selects open from the bottom, and the past gifts are next 
    12. [`20261228120000_novedades_con_link_y_precio.sql`](supabase/migrations/20261228120000_novedades_con_link_y_precio.sql)
    13. [`20261229120000_novedades_con_quien_regala.sql`](supabase/migrations/20261229120000_novedades_con_quien_regala.sql)
    14. [`20261230120000_regalos_pasados.sql`](supabase/migrations/20261230120000_regalos_pasados.sql)
+   15. [`20261231120000_permisos_reforzados.sql`](supabase/migrations/20261231120000_permisos_reforzados.sql)
 2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them a new account could see every list.
 3. Deploy the app.
 4. Delete this section.

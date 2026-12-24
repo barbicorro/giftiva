@@ -1,5 +1,5 @@
 /*
- * El paso de una pantalla a otra. `app-shell.tsx` marca cada una: `tab-screen`
+ * El paso de una pantalla a otra. `app-shell.component.tsx` marca cada una: `tab-screen`
  * si está en la barra de abajo, `inner-screen` si se llega desde otra. La que se
  * va queda quieta abajo y la nueva aparece encima.
  */

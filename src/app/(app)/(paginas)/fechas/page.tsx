@@ -1,7 +1,7 @@
 import { dehydrate } from "@tanstack/react-query";
 
 import { getQueryClient } from "@/app/get-query-client";
-import { Hydration } from "@/app/hydration";
+import { Hydration } from "@/app/hydration.component";
 import { DatesView } from "@/modules/events";
 
 import { prefetchEvents } from "../../../_server/prefetch";

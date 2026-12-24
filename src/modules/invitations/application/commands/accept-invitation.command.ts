@@ -1,10 +1,8 @@
 import { fail, ok, type Result } from "@/core/result";
 
+import { INVALID_INVITATION } from "../../domain/invalid-invitation";
 import type { InvitationsRepository } from "../../domain/invitations-repository.interface";
-import {
-  INVALID_INVITATION,
-  parseInvitationCode,
-} from "../schemas/invitation-code.schema";
+import { parseInvitationCode } from "../schemas/invitation-code.schema";
 
 type Deps = { invitations: InvitationsRepository };
 

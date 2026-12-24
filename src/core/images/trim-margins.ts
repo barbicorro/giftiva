@@ -1,4 +1,4 @@
-export type Area = { x: number; y: number; width: number; height: number };
+type Area = { x: number; y: number; width: number; height: number };
 
 /** Cuatro valores por punto: rojo, verde, azul y transparencia. */
 type Pixels = { data: ArrayLike<number>; width: number; height: number };

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 
-import { ShortcutIcon } from "@/shared/ui/artwork/shortcut-icon";
+import { ShortcutIcon } from "@/shared/ui/artwork/shortcut-icon.component";
 
 import { SHORTCUT_ICON_SIZE, SHORTCUTS } from "../../shortcuts";
 

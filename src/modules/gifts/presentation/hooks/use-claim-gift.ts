@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionMutation } from "@/shared/hooks/use-action-mutation";
-import type { Notice } from "@/shared/ui/overlays/toast";
+import type { Notice } from "@/shared/ui/overlays/toast.component";
 
 import { CLAIMED_GIFTS_PATH } from "../../gifts.routes";
 import { claimGiftAction } from "../actions/gifts.actions";

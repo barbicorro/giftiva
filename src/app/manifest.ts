@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { HOME_PATH } from "@/modules/auth/auth.routes";
-import { BRAND } from "@/shared/ui/artwork/logo";
+import { BRAND } from "@/shared/ui/artwork/logo.component";
 
 import { ICON_SIZES } from "./icon-sizes";
 import { SHORTCUT_ICON_SIZE, SHORTCUTS } from "./shortcuts";

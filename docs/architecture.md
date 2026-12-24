@@ -35,6 +35,8 @@ modules/gifts/
 
 `domain` depends only on `core`. `application` uses the interfaces from `domain`, so its tests run without a database. `presentation` reaches the database only through the actions and the read API. `index.ts` never exports actions, infrastructure or the `*.module` file because browser code can import it. A limit that a form also needs, such as the length of a name, is in `domain` so the browser does not download zod.
 
+Every file with a React component ends in `.component.tsx` and has the name of its component, such as `gift-menu.component.tsx`. The only exceptions are the files that Next.js finds by name, such as `page.tsx`. A component that two modules need, or that knows nothing about gifts or people, goes in `src/shared/ui`.
+
 `presentation` also has pure functions that prepare data for the screen, such as `describeGift` and `datesFrom`. They are there and not in `application` because they use names, colors and texts of the interface.
 
 ## Reads
@@ -66,7 +68,7 @@ Friends load all at once because the name and color of each author come from tha
 
 ## Writes
 
-Each write is a server action that validates its input and checks the session with `withSession`.
+Each write is a server action that validates its input and checks the session with `withSession`, except the ones that sign in, sign up and sign out.
 
 ```mermaid
 sequenceDiagram
@@ -114,10 +116,11 @@ The login, sign-up and accept invitation forms use `RedirectForm` because they e
 | `/personas/[id]` | The gifts of a friend or your own and what to know about them. `?nuevo` opens the form for a new gift in that list |
 | `/por-regalar` | The gifts you said you will give, grouped by person |
 | `/configuracion` | Form to edit your profile, with a live preview of your paper |
+| `/login` | Sign-in page |
 | `/registro` | Sign-up page for someone without an invitation |
 | `/invitacion/[codigo]` | Sign-up page for an invitation link, or a button to accept it with an open session |
 
-`?agregar` opens the form for a gift in your own list over any page with the menu. It is a parameter so the back button closes the form.
+`?agregar` opens the form for a gift in your own list over any page with the menu. In the list of a friend, the same button opens `?nuevo`, so the gift is for them. It is a parameter so the back button closes the form.
 
 The feed reads the `activity` view and it joins gifts, tastes and new people. The query leaves out the actions of the person who is looking.
 
@@ -141,7 +144,7 @@ Whoever added a gift always sees it, and so does the owner of the list unless `i
 
 A surprise exists only in the list of someone else. The policy hides it from the owner, so it is also missing from their feed and their gift count. The form offers only friends in common because the others could not open the list. `describeAudience` writes who sees each gift with their names, and `AudienceBadge` shows it on the photo of the gift.
 
-A friend can say that they will give a gift. The claim is in `gift_claims` and not in `gifts`, because the owner reads the row of the gift. Its policy hides every claim from the owner, and from a friend of the owner who is not a friend of whoever made it. `is_claimed()` ignores that policy, so the owner knows that someone will give the gift and does not buy it. `claimed_by()` follows the policy, so the owner never knows who. If the gift stops being visible to whoever claimed it, a trigger releases the claim. For the other friends, `describeGift` and the `activity` view leave out the price of a claimed gift. The API still returns it, because it is a courtesy and not a secret. The view also has `has_price`, so the feed does not say that a gift has no price when it is only hidden. `is_claimed` and `claimed_by` are also in the view, so a friend can claim a gift from the feed.
+A friend can say that they will give a gift. The claim is in `gift_claims` and not in `gifts`, because the owner reads the row of the gift. Its policy hides every claim from the owner, and from a friend of the owner who is not a friend of whoever made it. `is_claimed()` ignores that policy, so the owner knows that someone will give the gift and does not buy it. `claimed_by()` follows the policy, so the owner never knows who. If whoever added the gift hides it from whoever claimed it, a trigger releases the claim. If the owner hides it, the claim stays, because seeing it disappear would tell them who made it. For the other friends, `describeGift` and the `activity` view leave out the price of a claimed gift. The API still returns it, because it is a courtesy and not a secret. The view also has `has_price`, so the feed does not say that a gift has no price when it is only hidden. `is_claimed` and `claimed_by` are also in the view, so a friend can claim a gift from the feed.
 
 A copied gift gets its own copy of the photo. Each photo belongs to one row, and the app deletes the photo with that row.
 

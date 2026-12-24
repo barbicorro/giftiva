@@ -15,7 +15,7 @@ language sql as $$
 $$;
 
 select pg_temp.add_user('00000000-0000-4000-8000-00000000000a', 'ana@example.com', '{"name":"Ana"}');
--- La segunda cuenta necesita una invitación, igual que en la app.
+-- Con una invitación de Ana, así ya son amigos.
 insert into public.invitations (code_hash, created_by)
 values (public.hash_invitation('seed'), '00000000-0000-4000-8000-00000000000a');
 select pg_temp.add_user('00000000-0000-4000-8000-00000000000b', 'beto@example.com', '{"name":"Beto","invitation":"seed"}');

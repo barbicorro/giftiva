@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { PGlite } from "@electric-sql/pglite";
@@ -7,24 +7,10 @@ export const A = "00000000-0000-0000-0000-00000000000a";
 export const B = "00000000-0000-0000-0000-00000000000b";
 export const C = "00000000-0000-0000-0000-00000000000c";
 
-export const MIGRATIONS = [
-  "20261222120000_init.sql",
-  "20261222170000_perfil_y_anotados.sql",
-  "20261223120000_fotos_categorias_e_iconos.sql",
-  "20261223130000_invitaciones_y_novedades.sql",
-  "20261223140000_precio.sql",
-  "20261224120000_amistades_y_visibilidad.sql",
-  "20261224130000_patron_del_papel.sql",
-  "20261224140000_paginado_de_regalos.sql",
-  "20261225120000_registro_abierto.sql",
-  "20261226120000_cumpleanos_y_eventos.sql",
-  "20261226130000_regalos_destacados.sql",
-  "20261226140000_lo_regalo_yo.sql",
-  "20261227120000_permisos_mas_finos.sql",
-  "20261228120000_novedades_con_link_y_precio.sql",
-  "20261229120000_novedades_con_quien_regala.sql",
-  "20261230120000_regalos_pasados.sql",
-];
+/** Todas, en el orden en que se ejecutan: el nombre empieza con la fecha. */
+export const MIGRATIONS = readdirSync(__dirname)
+  .filter((file) => file.endsWith(".sql"))
+  .toSorted();
 
 // Lo mínimo de Supabase que las migraciones necesitan. Los permisos imitan los
 // de Supabase, que le da todo a los dos roles y deja que RLS decida.
@@ -82,7 +68,7 @@ export function queryAs<T>(
   });
 }
 
-/** Con todas las migraciones, solo la primera cuenta entra sin invitación. */
+/** Para que la próxima cuenta sea amiga de Ana. */
 export async function invite(db: PGlite, code: string): Promise<void> {
   const { rows } = await db.query<{ ready: boolean }>(
     "select to_regclass('public.invitations') is not null as ready",

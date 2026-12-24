@@ -9,7 +9,7 @@ Use the tokens from `src/shared/styles/tokens.css` instead of hex colors.
 | Group | Tokens | Use |
 | --- | --- | --- |
 | Text and lines | `ink`, `ink-soft`, `ink-faint`, `line` | Text, secondary text, small facts and borders |
-| Danger | `danger`, `danger-soft` | Errors and delete actions |
+| Danger | `danger` | Errors and delete actions |
 | Person | `paper`, `paper-dark`, `paper-soft`, `ribbon` | Color of the list on screen |
 | Radius | `rounded-control`, `rounded-card`, `rounded-panel` | Controls, cards and panels |
 | Font | `font-sans`, `font-display` | Text and titles |
@@ -20,7 +20,7 @@ Sizes and spaces use the scale of Tailwind, such as `text-2xl` or `gap-10`. Add 
 
 ## Components
 
-They are in `src/shared/ui/`, grouped by use.
+The library is in `src/shared/ui/`, grouped by use. Every component file ends in `.component.tsx`. Look here before you write a new one, and add to the library anything that knows nothing about gifts or people and is used in more than one place.
 
 | Folder | What it has |
 | --- | --- |
@@ -36,17 +36,20 @@ They are in `src/shared/ui/`, grouped by use.
 | `Title` | Every title in the app. `title` is for a page, a section or a sheet, and `subtitle` is for a card, a row or a block. `as` sets the level of the heading and does not change how it looks |
 | `Page` | Content of a page, lined up with the top bar and with the same space around it. It takes no classes, because it is the same everywhere |
 | `WithAside` | Content with a column at its side on a computer. On a phone the side goes first |
-| `Section` | Part of a page with its title, an optional count and one action at its side |
+| `Section` | Part of a page with its title and one action at its side |
 | `Stack` | Sections one below the other at the same distance. `Page` is already one |
-| `Button` | Action on this page |
-| `ButtonLink` | Link that looks like a button |
+| `Button` | Action on this page. `icon` puts a Lucide icon before the text |
+| `ButtonLink` | Link that looks like a button. It also takes `icon` |
 | `IconButton` | Button with only an icon. It requires a `label` |
 | `Field`, `Input`, `Textarea`, `CountedTextarea` | Form fields |
+| `FieldGroup` | Several controls with one name |
+| `FormActions` | Cancel and save, with the error above. It ends every form that saves |
+| `SwatchOption` | A sample to choose by eye, such as a color or a pattern |
 | `Select` | One option in a form |
 | `Checkbox` | Yes or no option with a hint |
 | `MultiSelect` | Several options, such as a filter |
 | `Chip`, `ChipButton` | A taste, read-only or editable |
-| `Tag` | Short read-only fact. `filled` adds a background for a notice, with at most one on a card |
+| `Tag` | Short read-only fact, with a Lucide `icon` or its own `media`. `filled` adds a background for a notice, with at most one on a card |
 | `TimeAgo` | How long ago something was added, such as "hace 5 horas" |
 | `Avatar` | Photo or initial of a person |
 | `Photo` | Saved image, without the white margins that stores add around it |
@@ -62,7 +65,10 @@ They are in `src/shared/ui/`, grouped by use.
 | `WrappedCard` | Full page without the menu, such as the login. The card is in the middle and the bow takes the height that is left above it, so the form fits on a phone screen |
 | `StatusScreen` | Page that only shows a notice, such as an error |
 | `ConfirmDialog` | Question before an action that cannot be undone |
-| `MoreMenu`, `MenuAction` | Three dots with the actions of an item |
+| `MoreMenu`, `MenuAction`, `MenuLink` | Three dots with the actions of an item, and what goes inside a menu |
+| `PanelHeader`, `PanelFooter` | Title with its close button, and the strip that stays at the bottom, for what comes up from the bottom |
+| `PhotoBadge`, `PhotoViewer` | Short notice over a photo, and the photo in full screen |
+| `GiftBox`, `EmptyBox` | Wrapped box of a gift without a photo, and the drawing of an empty list |
 | `ConfirmMenu` | Three dots with one action that opens a `ConfirmDialog` |
 | `DeleteButton` | Delete action that opens a `ConfirmDialog` |
 | `Menu` | Button that opens a short list of links and actions |
@@ -92,7 +98,7 @@ The default size is `md`. Use `lg` for the main action of a form.
 
 ## Page layout
 
-A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that folder. A page with a banner from side to side stays out of it and puts its content inside `Page`. Each part of a page goes inside `Section`. These leave all the space, so the content adds no margin at its start or end. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones. The button that adds a gift is the circle that rises from the middle of the bottom bar.
+A page in `src/app/(app)/(paginas)/` gets its margins from the layout of that folder. A page with a banner from side to side stays out of it and puts its content inside `Page`. Each part of a page goes inside `Section`. These leave all the space, so the content adds no margin at its start or end. The navigation is in `src/app/_shell/`. It is a top bar on computers and a top bar plus a bottom bar on phones. The button that adds a gift is the circle that rises from the middle of the bottom bar, and in the list of a friend it adds the gift to that list. On a phone, a page that is not in the bottom bar has an arrow to go back in the top bar, because the installed app on an iPhone has no other one.
 
 Do not set `viewportFit: "cover"` or add space at the top. The browser already keeps the page clear of the status bar, and some Android browsers would count that space twice. At the bottom, Chrome moves the page behind the gesture bar after a scroll. A bar fixed there uses `bottom-bar`, and anything else fixed there adds `--gesture-bar`.
 
@@ -122,7 +128,7 @@ To add a pattern, add it to `PATTERNS` and draw its tile in `src/shared/ui/artwo
 
 Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title. A gift with a link opens its store in a new tab, and a gift without one is not a link. Tastes and new people open the list of that person. `menu` is for what a person can do without leaving the feed. A gift of someone else uses the same `GiftMenu` as in a list, in the same corner.
 
-`CARD_GRID` sets the columns of every cards view, with one on a phone, two from `sm` and three from `xl`. It does not use `lg` because a tablet on its side is already that wide. The list is the compact view. On a phone it only keeps the photo, category, name, price and who gives it.
+`LIST_LAYOUT` sets the columns of every cards view, with one on a phone, two from `sm` and three from `xl`. It does not use `lg` because a tablet on its side is already that wide. The list is the compact view. On a phone it only keeps the photo, category, name, price and who gives it.
 
 `ViewToggle` switches the feed and the gifts between cards and a list. `useViewMode` reads the choice, and a cookie keeps it so the server renders the right view from the start.
 

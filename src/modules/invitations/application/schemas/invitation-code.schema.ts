@@ -3,8 +3,7 @@ import { z } from "zod";
 import type { Result } from "@/core/result";
 import { parseWith } from "@/core/validation";
 
-export const INVALID_INVITATION =
-  "Esta invitación ya no sirve. Pedí un link nuevo.";
+import { INVALID_INVITATION } from "../../domain/invalid-invitation";
 
 const invitationCode = z
   .string(INVALID_INVITATION)

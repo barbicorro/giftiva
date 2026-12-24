@@ -26,6 +26,7 @@ Open **SQL Editor** and run each file from `supabase/migrations/` once, in this 
 14. `20261228120000_novedades_con_link_y_precio.sql`
 15. `20261229120000_novedades_con_quien_regala.sql`
 16. `20261230120000_regalos_pasados.sql`
+17. `20261231120000_permisos_reforzados.sql`
 
 To update an existing app, run only the files that you have not run yet and do it **before** you deploy the new version.
 
@@ -66,7 +67,7 @@ Never use the secret key or `service_role` because they skip every permission ch
 pnpm dlx vercel link
 pnpm dlx vercel env add NEXT_PUBLIC_SUPABASE_URL production
 pnpm dlx vercel env add NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY production
-npx vercel deploy --prod
+pnpm dlx vercel deploy --prod
 ```
 
 After the first deploy, only a push to `main` deploys the app. `vercel.json` turns off the previews of the other branches.

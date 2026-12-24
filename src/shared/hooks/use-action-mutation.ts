@@ -4,10 +4,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { SubmitEvent } from "react";
 
 import type { Result } from "@/core/result";
-import type { Notice } from "@/shared/ui/overlays/toast";
-import { useToast } from "@/shared/ui/overlays/toast-provider";
+import { useToast } from "@/shared/ui/overlays/toast-provider.component";
+import type { Notice } from "@/shared/ui/overlays/toast.component";
 
 const CONNECTION_ERROR =
+  "No se pudo hacer. Revisá tu conexión y probá de nuevo.";
+const SAVE_ERROR =
   "No se pudo guardar. Revisá tu conexión. Si sigue igual, copiá lo que escribiste y recargá la página.";
 
 class ActionError extends Error {}
@@ -17,12 +19,15 @@ export type ActionMutation<Input, Output = null> = {
   data: Output | null;
   error: string | null;
   isPending: boolean;
+  /** Cuándo se pidió por última vez. */
+  submittedAt: number;
   mutate: (input: Input, options?: { onSuccess?: () => void }) => void;
 };
 
-function messageOf(error: Error | null): string | null {
+function messageOf(error: Error | null, input: unknown): string | null {
   if (!error) return null;
-  return error instanceof ActionError ? error.message : CONNECTION_ERROR;
+  if (error instanceof ActionError) return error.message;
+  return input instanceof FormData ? SAVE_ERROR : CONNECTION_ERROR;
 }
 
 type Options<Input> = {
@@ -45,26 +50,28 @@ export function useActionMutation<Input = void, Output = null>(
 ): ActionMutation<Input, Output> {
   const client = useQueryClient();
   const showToast = useToast();
-  const { data, error, isPending, mutate } = useMutation({
-    mutationFn: async (input: Input) => {
-      const result = await action(input);
-      if (!result.ok) throw new ActionError(result.error);
-      return result.data;
-    },
-    onSuccess: () => onSuccess?.(),
-    onSettled: async (_data, failure, input) => {
-      const refreshed = refreshes ? client.invalidateQueries() : undefined;
-      // Un error se muestra ya, sin esperar a que la lista se actualice.
-      if (failure) return;
-      await refreshed;
-      if (success) showToast(success(input));
-    },
-  });
+  const { data, error, variables, isPending, submittedAt, mutate } =
+    useMutation({
+      mutationFn: async (input: Input) => {
+        const result = await action(input);
+        if (!result.ok) throw new ActionError(result.error);
+        return result.data;
+      },
+      onSuccess: () => onSuccess?.(),
+      onSettled: async (_data, failure, input) => {
+        const refreshed = refreshes ? client.invalidateQueries() : undefined;
+        // Un error se muestra ya, sin esperar a que la lista se actualice.
+        if (failure) return;
+        await refreshed;
+        if (success) showToast(success(input));
+      },
+    });
 
   return {
     data: data ?? null,
-    error: messageOf(error),
+    error: messageOf(error, variables),
     isPending,
+    submittedAt,
     mutate: (input, options) =>
       mutate(input, { onSuccess: () => options?.onSuccess?.() }),
   };
