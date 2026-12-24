@@ -74,7 +74,7 @@ After the first deploy, only a push to `main` deploys the app. `vercel.json` tur
 
 ### Protect `main`
 
-A push to `main` goes straight to the people who use the app, so only code that passed the checks should get there. `.github/workflows/check.yml` runs them in every pull request, but GitHub does not block the merge until an admin of the repository turns it on:
+A push to `main` goes straight to the people who use the app, so only code that passed the checks should get there. `.github/workflows/check.yml` runs them in every pull request that is not a draft, and GitHub never merges a draft. For the others, GitHub does not block the merge until an admin of the repository turns it on:
 
 1. Open **Settings**, then **Rules** and **Rulesets**, and create a branch ruleset for the default branch with its enforcement on **Active**.
 2. Turn on **Require a pull request before merging** with 0 approvals.
