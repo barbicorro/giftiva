@@ -4,7 +4,7 @@ import {
   ADD_GIFT_PARAM,
   CLAIMED_GIFTS_PATH,
 } from "@/modules/gifts/gifts.routes";
-import type { ShortcutDrawing } from "@/shared/ui/artwork/shortcut-icon";
+import type { ShortcutDrawing } from "@/shared/ui/artwork/shortcut-icon.component";
 
 type Shortcut = {
   id: string;

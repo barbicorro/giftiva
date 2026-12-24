@@ -1,11 +1,11 @@
 import { dehydrate } from "@tanstack/react-query";
 
 import { getQueryClient } from "@/app/get-query-client";
-import { Hydration } from "@/app/hydration";
+import { Hydration } from "@/app/hydration.component";
 import { FeedView } from "@/modules/feed";
-import { WithAside } from "@/shared/ui/layout/with-aside";
+import { WithAside } from "@/shared/ui/layout/with-aside.component";
 
-import { HomeAside } from "../../_home/home-aside";
+import { HomeAside } from "../../_home/home-aside.component";
 import { prefetchEvents, prefetchFeed } from "../../_server/prefetch";
 import { requireViewer } from "../../_server/require-viewer";
 

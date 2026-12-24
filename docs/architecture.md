@@ -35,6 +35,8 @@ modules/gifts/
 
 `domain` depends only on `core`. `application` uses the interfaces from `domain`, so its tests run without a database. `presentation` reaches the database only through the actions and the read API. `index.ts` never exports actions, infrastructure or the `*.module` file because browser code can import it. A limit that a form also needs, such as the length of a name, is in `domain` so the browser does not download zod.
 
+Every file with a React component ends in `.component.tsx` and has the name of its component, such as `gift-menu.component.tsx`. The only exceptions are the files that Next.js finds by name, such as `page.tsx`. A component that two modules need, or that knows nothing about gifts or people, goes in `src/shared/ui`.
+
 `presentation` also has pure functions that prepare data for the screen, such as `describeGift` and `datesFrom`. They are there and not in `application` because they use names, colors and texts of the interface.
 
 ## Reads

@@ -1,5 +1,5 @@
-import { Skeleton } from "@/shared/ui/display/skeleton";
-import { Page } from "@/shared/ui/layout/page";
+import { Skeleton } from "@/shared/ui/display/skeleton.component";
+import { Page } from "@/shared/ui/layout/page.component";
 import { CARD_GRID } from "@/shared/view-mode/card-grid";
 
 const CARDS = ["primera", "segunda", "tercera"];

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { AppIcon } from "@/shared/ui/artwork/logo";
+import { AppIcon } from "@/shared/ui/artwork/logo.component";
 
 import { ICON_SIZES } from "./icon-sizes";
 

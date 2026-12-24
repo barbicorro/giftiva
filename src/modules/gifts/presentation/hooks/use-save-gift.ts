@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionMutation } from "@/shared/hooks/use-action-mutation";
-import type { Notice } from "@/shared/ui/overlays/toast";
+import type { Notice } from "@/shared/ui/overlays/toast.component";
 
 import { saveGiftAction } from "../actions/gifts.actions";
 

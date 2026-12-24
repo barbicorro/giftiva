@@ -3,8 +3,8 @@ import { Figtree, Poppins } from "next/font/google";
 
 import "@/shared/styles/globals.css";
 
-import { Providers } from "./providers";
-import { ServiceWorker } from "./service-worker";
+import { Providers } from "./providers.component";
+import { ServiceWorker } from "./service-worker.component";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const poppins = Poppins({

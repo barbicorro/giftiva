@@ -4,8 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { SubmitEvent } from "react";
 
 import type { Result } from "@/core/result";
-import type { Notice } from "@/shared/ui/overlays/toast";
-import { useToast } from "@/shared/ui/overlays/toast-provider";
+import { useToast } from "@/shared/ui/overlays/toast-provider.component";
+import type { Notice } from "@/shared/ui/overlays/toast.component";
 
 const CONNECTION_ERROR =
   "No se pudo guardar. Revisá tu conexión. Si sigue igual, copiá lo que escribiste y recargá la página.";

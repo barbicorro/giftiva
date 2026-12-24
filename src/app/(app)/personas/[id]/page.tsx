@@ -2,9 +2,9 @@ import { dehydrate } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
 
 import { getQueryClient } from "@/app/get-query-client";
-import { Hydration } from "@/app/hydration";
+import { Hydration } from "@/app/hydration.component";
 
-import { ProfileView } from "../../../_profile/profile-view";
+import { ProfileView } from "../../../_profile/profile-view.component";
 import { loadPeople } from "../../../_server/load-people";
 import {
   prefetchCommonFriends,
