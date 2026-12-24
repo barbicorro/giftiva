@@ -1,18 +1,11 @@
+import { APP_INTRO } from "@/shared/brand";
 import { WrappedCard } from "@/shared/ui/layout/wrapped-card.component";
 
 import { invitedLoginPath, LOGIN_PATH } from "../../auth.routes";
 import { SignUpForm } from "../components/sign-up-form.component";
 import { SwitchLink } from "../components/switch-link.component";
 
-const WELCOME = {
-  title: "Empezá tu lista de deseos.",
-  note: "Compartila con tus gifters.",
-};
-
-const invitedBy = (name: string) => ({
-  title: `${name} te invitó.`,
-  note: "Creá tu cuenta para ver su lista.",
-});
+const invitedBy = (name: string) => `${name} te invitó a ver su lista`;
 
 type SignUpViewProps = {
   invitation: { code: string; inviterName: string } | null;
@@ -21,7 +14,7 @@ type SignUpViewProps = {
 export function SignUpView({ invitation }: SignUpViewProps) {
   return (
     <WrappedCard
-      {...(invitation ? invitedBy(invitation.inviterName) : WELCOME)}
+      intro={invitation ? invitedBy(invitation.inviterName) : APP_INTRO}
     >
       <SignUpForm invitation={invitation?.code ?? null} />
       <SwitchLink

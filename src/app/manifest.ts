@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { HOME_PATH } from "@/modules/auth/auth.routes";
+import { APP_DESCRIPTION, APP_NAME } from "@/shared/brand";
 import { BRAND } from "@/shared/ui/artwork/logo.component";
 
 import { ICON_SIZES } from "./icon-sizes";
@@ -9,9 +10,9 @@ import { SHORTCUT_ICON_SIZE, SHORTCUTS } from "./shortcuts";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: HOME_PATH,
-    name: "Giftiva",
-    short_name: "Giftiva",
-    description: "Armá tu lista y compartila con tus gifters.",
+    name: APP_NAME,
+    short_name: APP_NAME,
+    description: APP_DESCRIPTION,
     lang: "es",
     start_url: HOME_PATH,
     scope: HOME_PATH,

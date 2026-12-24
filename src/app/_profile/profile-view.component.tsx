@@ -17,9 +17,6 @@ import { WithAside } from "@/shared/ui/layout/with-aside.component";
 
 import { AboutPerson } from "./about-person.component";
 
-const ABOUT_MINE = "Acá miran tus gifters cuando no saben qué regalarte.";
-const ABOUT_THEIRS = "Ideas para cuando no sepas qué regalarle.";
-
 type ProfileViewProps = { personId: string; viewerId: string };
 
 export function ProfileView({ personId, viewerId }: ProfileViewProps) {
@@ -31,8 +28,7 @@ export function ProfileView({ personId, viewerId }: ProfileViewProps) {
     <div style={themeStyle(person.theme)}>
       <ProfileHeader
         person={person}
-        title={isMine ? "Tu lista" : `La lista de ${person.name}`}
-        description={isMine ? ABOUT_MINE : ABOUT_THEIRS}
+        title={isMine ? "Mi lista de regalos" : `Lista de ${person.name}`}
         action={isMine ? <EditProfileLink /> : <FriendMenu friend={person} />}
       />
       <Page>

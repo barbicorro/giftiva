@@ -6,5 +6,5 @@ import { saveAboutAction } from "../actions/users.actions";
 
 export const useSaveAbout = () =>
   useActionMutation(saveAboutAction, {
-    success: () => ({ text: "Se guardaron tus notas." }),
+    success: () => ({ text: "Notas guardadas" }),
   });

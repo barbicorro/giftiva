@@ -9,8 +9,8 @@ const currentAt = (pathname: string) =>
 
 test.each([
   ["/", ["Inicio"]],
-  ["/personas", ["Gifters"]],
-  ["/personas/beto", ["Gifters"]],
+  ["/personas", ["Amigos"]],
+  ["/personas/beto", ["Amigos"]],
   ["/personas/ana", ["Mi lista"]],
   ["/por-regalar", ["Por regalar"]],
   ["/configuracion", []],

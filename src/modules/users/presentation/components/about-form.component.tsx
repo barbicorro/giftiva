@@ -14,7 +14,7 @@ export function AboutForm({ about, onClose }: AboutFormProps) {
   return (
     <Sheet
       title="Notas"
-      note="Lo que ayude a elegir: colores, marcas, lo que ya tenés, lo que preferís que no te regalen."
+      note="Colores, marcas o lo que ya tenés"
       save={save}
       onClose={onClose}
     >

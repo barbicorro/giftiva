@@ -8,7 +8,7 @@ export default function NotFoundPage() {
   return (
     <StatusScreen
       title="Esta página no existe"
-      text="El link puede estar mal o la lista ya no está."
+      text="El link es incorrecto o la lista ya no existe."
       action={
         <ButtonLink href={HOME_PATH} size="lg" icon={House}>
           Ir al inicio

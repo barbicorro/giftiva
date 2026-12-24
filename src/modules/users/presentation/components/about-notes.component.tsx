@@ -9,8 +9,7 @@ import { AboutForm } from "./about-form.component";
 
 type AboutNotesProps = { about: string | null; isMine: boolean };
 
-const INVITE =
-  "Colores, marcas, lo que ya tenés, lo que preferís que no te regalen.";
+const INVITE = "Colores, marcas o lo que ya tenés";
 
 export function AboutNotes({ about, isMine }: AboutNotesProps) {
   const [editing, setEditing] = useState(false);

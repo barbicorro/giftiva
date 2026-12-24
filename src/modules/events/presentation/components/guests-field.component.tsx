@@ -36,9 +36,7 @@ export function GuestsField({ friends, ids, onChange }: GuestsFieldProps) {
         ids={ids}
         onChange={onChange}
       />
-      <p className="mt-3 text-ink-soft">
-        Lo ven solo quienes participan y vos.
-      </p>
+      <p className="mt-3 text-ink-soft">Lo ven solo quienes participan y vos</p>
     </div>
   );
 }

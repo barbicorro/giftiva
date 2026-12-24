@@ -1,2 +1,2 @@
 export const INVALID_INVITATION =
-  "Esta invitación ya no sirve. Pedí un link nuevo.";
+  "Esta invitación ya no es válida. Pedí un link nuevo.";

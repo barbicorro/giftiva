@@ -6,5 +6,5 @@ import { saveSettingsAction } from "../actions/users.actions";
 
 export const useSaveSettings = () =>
   useActionMutation(saveSettingsAction, {
-    success: () => ({ text: "Se guardaron tus datos." }),
+    success: () => ({ text: "Cambios guardados" }),
   });

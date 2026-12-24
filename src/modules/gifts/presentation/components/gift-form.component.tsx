@@ -26,11 +26,11 @@ function titleOf({ gift, owner, viewerId }: GiftFormProps): string {
 }
 
 function noticeOf({ gift, owner, viewerId }: GiftFormProps): Notice {
-  if (gift) return { text: "Se guardaron los cambios." };
+  if (gift) return { text: "Cambios guardados" };
   if (owner.id !== viewerId)
-    return { text: `Se agregó a la lista de ${owner.name}.` };
+    return { text: `Agregado a la lista de ${owner.name}` };
   return {
-    text: "Se agregó a tu lista.",
+    text: "Agregado a tu lista",
     link: { href: personPath(viewerId), label: "Verla" },
   };
 }
@@ -49,7 +49,7 @@ export function GiftForm(props: GiftFormProps) {
           id: gift.id,
           mutation: remove,
           item: gift.name,
-          action: "Borrar regalo",
+          action: "Eliminar regalo",
         }
       }
       onClose={onClose}

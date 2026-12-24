@@ -5,18 +5,16 @@ import { Bow } from "@/shared/ui/artwork/bow.component";
 import { Logo } from "@/shared/ui/artwork/logo.component";
 import { WrappingPaper } from "@/shared/ui/artwork/wrapping-paper.component";
 
-import { Title } from "./title.component";
-
 const theme = THEMES[0];
 
 type WrappedCardProps = {
-  title: string;
-  note: string;
+  /** Una sola línea. El título a la vista es el logo. */
+  intro: string;
   children: ReactNode;
 };
 
 /** Una pantalla entera, sin menú: un regalo envuelto con el contenido adentro. */
-export function WrappedCard({ title, note, children }: WrappedCardProps) {
+export function WrappedCard({ intro, children }: WrappedCardProps) {
   return (
     <main
       data-full-paper
@@ -42,10 +40,7 @@ export function WrappedCard({ title, note, children }: WrappedCardProps) {
           <p className="text-4xl leading-none text-paper">
             <Logo ribbon="white" />
           </p>
-          <Title as="h1" variant="subtitle" className="mt-2">
-            {title}
-          </Title>
-          <p className="text-ink-soft">{note}</p>
+          <h1 className="mt-2 wrap-anywhere text-ink-soft">{intro}</h1>
         </div>
         {children}
       </div>

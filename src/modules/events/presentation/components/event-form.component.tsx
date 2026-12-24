@@ -87,7 +87,7 @@ function EventFields({ event }: { event: CalendarEvent | null }) {
       <Checkbox
         name="is_yearly"
         label="Se repite todos los años"
-        hint="Como Navidad o un aniversario."
+        hint="Como Navidad o un aniversario"
         defaultChecked={event?.isYearly}
       />
       <PhotoPicker

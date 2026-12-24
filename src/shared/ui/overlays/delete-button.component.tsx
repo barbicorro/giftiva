@@ -21,8 +21,8 @@ export type DeleteButtonProps = {
 export function DeleteButton(props: DeleteButtonProps) {
   const {
     item,
-    action = "Borrar",
-    note = "No se puede deshacer.",
+    action = "Eliminar",
+    note = "No se puede deshacer",
     disabled,
   } = props;
   const [asking, setAsking] = useState(false);
@@ -40,10 +40,10 @@ export function DeleteButton(props: DeleteButtonProps) {
       </Button>
       {asking && (
         <ConfirmDialog
-          title={`¿Borrar ${item}?`}
+          title={`¿Eliminar ${item}?`}
           note={note}
-          confirmLabel="Borrar"
-          pendingLabel="Borrando…"
+          confirmLabel="Eliminar"
+          pendingLabel="Eliminando…"
           isPending={props.isPending}
           error={props.error}
           onConfirm={props.onDelete}

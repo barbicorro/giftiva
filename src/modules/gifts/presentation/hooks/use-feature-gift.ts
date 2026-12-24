@@ -9,7 +9,7 @@ export const useFeatureGift = (id: string) =>
     (isFeatured: boolean) => featureGiftAction(id, isFeatured),
     {
       success: (isFeatured) => ({
-        text: isFeatured ? "Quedó destacado." : "Ya no está destacado.",
+        text: isFeatured ? "Regalo destacado" : "Ya no está destacado",
       }),
     },
   );

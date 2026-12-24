@@ -10,10 +10,7 @@ export function AcceptInvitationView(props: AcceptInvitationViewProps) {
   const { code, inviterName } = props;
 
   return (
-    <WrappedCard
-      title={`${inviterName} te invitó.`}
-      note="Si aceptás, cada uno ve la lista del otro."
-    >
+    <WrappedCard intro={`${inviterName} te invitó a compartir listas`}>
       <RedirectForm
         action={acceptInvitationAction.bind(null, code)}
         submitLabel="Aceptar"
