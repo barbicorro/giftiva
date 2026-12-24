@@ -20,9 +20,22 @@ export type GiftClaim =
   /** Sin `by` si quien mira no lo conoce. */
   | { kind: "taken"; by: ThemedUser | undefined };
 
+/** Lo que hace falta para regalarlo o copiarlo, también fuera de su lista. */
+export type SharedGift = Pick<
+  Gift,
+  | "id"
+  | "name"
+  | "url"
+  | "price"
+  | "photoPath"
+  | "categoryId"
+  | "isClaimed"
+  | "claimedBy"
+>;
+
 /** Null si no hay nada que decir: es mi lista y todavía no lo regala nadie. */
 function claimOf(
-  { isClaimed, claimedBy }: Gift,
+  { isClaimed, claimedBy }: SharedGift,
   { owner, viewerId, people }: ListContext,
 ): GiftClaim | null {
   const isMine = owner.id === viewerId;
@@ -52,7 +65,7 @@ const copyOf = ({
   price,
   photoPath,
   categoryId,
-}: Gift): GiftTemplate => ({ name, url, price, photoPath, categoryId });
+}: SharedGift): GiftTemplate => ({ name, url, price, photoPath, categoryId });
 
 /** Null si lo ven todos, que es lo habitual y no necesita aviso. */
 function audienceOf(gift: Gift, context: ListContext): GiftAudience | null {
@@ -63,17 +76,21 @@ function audienceOf(gift: Gift, context: ListContext): GiftAudience | null {
   };
 }
 
-export function describeGift(gift: Gift, context: ListContext) {
-  const { owner, viewerId } = context;
-  const isMine = owner.id === viewerId;
+export function describeSharedGift(gift: SharedGift, context: ListContext) {
   const claim = claimOf(gift, context);
   // Lo que ya regala otra persona no necesita precio, y mostrarlo incomoda.
   const price = claim?.kind === "taken" ? null : gift.price;
+  const isMine = context.owner.id === context.viewerId;
+
+  return { claim, price, copy: isMine ? null : copyOf({ ...gift, price }) };
+}
+
+export function describeGift(gift: Gift, context: ListContext) {
+  const { owner, viewerId } = context;
+  const isMine = owner.id === viewerId;
 
   return {
-    claim,
-    price,
-    copy: isMine ? null : copyOf({ ...gift, price }),
+    ...describeSharedGift(gift, context),
     canEdit: isMine || gift.addedBy === viewerId,
     canFeature: isMine,
     note: noteOf(gift, context),

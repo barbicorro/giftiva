@@ -53,7 +53,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs |
 | `EntityIcon` | Library icon or uploaded icon |
 | `LoadMore` | Loads the next page near the end of a list |
-| `Toast` | Short notice when the result of an action is not on the screen |
+| `Toast` | Short notice that an action worked. Nobody draws it: `useActionMutation` shows the text of `success`, so every action that changes something needs one |
 | `Sheet` | Panel with a form and a strip of the current paper on top. The save button stays at the bottom while the form scrolls. `removal` adds the delete button |
 | `Dialog` | Small box in the middle of the screen |
 | `RedirectForm` | Form that ends on another page |
@@ -115,7 +115,7 @@ To add a pattern, add it to `PATTERNS` and draw its tile in `src/shared/ui/artwo
 
 ## Cards and list
 
-Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title. A gift with a link opens its store in a new tab, and a gift without one is not a link. Tastes and new people open the list of that person.
+Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title. A gift with a link opens its store in a new tab, and a gift without one is not a link. Tastes and new people open the list of that person. `menu` is for what a person can do without leaving the feed. A gift of someone else uses the same `GiftMenu` as in a list, in the same corner.
 
 `CARD_GRID` sets the columns of every cards view, with one on a phone, two from `sm` and three from `xl`. It does not use `lg` because a tablet on its side is already that wide. The list is the compact view. On a phone it only keeps the photo, category, name, price and who gives it.
 

@@ -11,11 +11,11 @@ import { ViewToggle } from "@/shared/view-mode/view-toggle";
 
 import type { Gift } from "../../domain/gift.entity";
 import { EmptyBox } from "../components/empty-box";
-import { FriendGiftResult } from "../components/friend-gift-result";
 import { GiftForm } from "../components/gift-form";
+import { OwnGiftSheet } from "../components/own-gift-sheet";
 import { OwnerGifts } from "../components/owner-gifts";
 import { useClaimedGifts } from "../hooks/use-claimed-gifts";
-import { useFriendGift } from "../hooks/use-friend-gift";
+import { useGiftCopy } from "../hooks/use-gift-copy";
 
 type Editing = { gift: Gift; owner: ThemedUser };
 
@@ -24,7 +24,7 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
   const groups = useClaimedGifts();
   const people = usePeople();
   const [editing, setEditing] = useState<Editing | null>(null);
-  const friendGift = useFriendGift();
+  const copy = useGiftCopy();
   const { mode } = useViewMode();
   const context = { viewerId, people };
 
@@ -33,7 +33,8 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
       <Section as="h1" title="Por regalar" action={<ViewToggle />}>
         {groups.length === 0 && (
           <EmptyState illustration={<EmptyBox />}>
-            Tocá “Lo regalo yo” en la lista de un gifter y lo vas a tener acá.
+            Tocá “Lo regalo yo” en Novedades o en la lista de un gifter y lo vas
+            a tener acá.
           </EmptyState>
         )}
         <Stack>
@@ -44,7 +45,7 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
               owner={owner}
               gifts={gifts}
               mode={mode}
-              {...friendGift.handlers}
+              onCopy={copy.start}
               onEdit={(gift) => setEditing({ gift, owner })}
             />
           ))}
@@ -53,7 +54,13 @@ export function ClaimedGiftsView({ viewerId }: { viewerId: string }) {
       {editing && (
         <GiftForm {...context} {...editing} onClose={() => setEditing(null)} />
       )}
-      <FriendGiftResult viewerId={viewerId} {...friendGift.result} />
+      {copy.template && (
+        <OwnGiftSheet
+          viewerId={viewerId}
+          template={copy.template}
+          onClose={copy.close}
+        />
+      )}
     </>
   );
 }

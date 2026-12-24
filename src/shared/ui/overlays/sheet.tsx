@@ -29,14 +29,12 @@ type SheetProps = {
   /** Solo al editar algo que ya existe. */
   removal?: Removal;
   onClose: () => void;
-  /** Si hay que hacer algo distinto que cerrar. */
-  onSaved?: () => void;
   children: ReactNode;
 };
 
 /** Una hoja con un formulario. Existe solo mientras está abierta. */
 export function Sheet(props: SheetProps) {
-  const { title, note, save, removal, onClose, onSaved, children } = props;
+  const { title, note, save, removal, onClose, children } = props;
   const locked = save.isPending || Boolean(removal?.mutation.isPending);
   const { props: dialog, close } = useModalDialog({ locked, onClose });
   const handleClose = () => void close();
@@ -46,7 +44,7 @@ export function Sheet(props: SheetProps) {
   return (
     <dialog {...dialog} aria-labelledby={titleId} className="sheet">
       <form
-        onSubmit={submitForm(save, () => void close(onSaved))}
+        onSubmit={submitForm(save, handleClose)}
         className="flex h-full flex-col sm:h-auto sm:max-h-[90dvh]"
       >
         <div className="relative h-9 flex-none">

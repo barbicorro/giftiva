@@ -24,6 +24,7 @@ Open **SQL Editor** and run each file from `supabase/migrations/` once, in this 
 12. `20261226140000_lo_regalo_yo.sql`
 13. `20261227120000_permisos_mas_finos.sql`
 14. `20261228120000_novedades_con_link_y_precio.sql`
+15. `20261229120000_novedades_con_quien_regala.sql`
 
 To update an existing app, run only the files that you have not run yet and do it **before** you deploy the new version.
 
@@ -40,6 +41,8 @@ Run all the migrations first, because they decide what a new account can see. Th
 | Allow new users to sign up | On | `/registro` and the invitation page create accounts |
 | Confirm email | Off | The default Supabase email service only writes to members of the project |
 | Minimum password length | 8 | The app asks for the same length |
+
+If **Confirm email** stays on, a sign-up fails with "Se crearon muchas cuentas seguidas" or "Giftiva no está aceptando cuentas nuevas", because Supabase cannot send that email or only sends a few per hour. The logs of the deployment have the exact code.
 
 Anyone with the address of the app can create an account. A new account has no friends, so it sees only its own list. Nobody checks that the email belongs to the person, and Supabase limits how many accounts can be created in a short time.
 

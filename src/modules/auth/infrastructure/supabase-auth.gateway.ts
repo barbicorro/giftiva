@@ -9,6 +9,10 @@ const WRONG_CREDENTIALS = "Email o contraseña incorrectos.";
 const SIGN_IN_FAILED = "No se pudo entrar. Probá de nuevo en un rato.";
 
 const SIGN_UP_FAILED = "No se pudo crear la cuenta. Probá de nuevo en un rato.";
+const TOO_MANY =
+  "Se crearon muchas cuentas seguidas. Probá de nuevo en una hora.";
+const SIGN_UP_CLOSED =
+  "Giftiva no está aceptando cuentas nuevas. Avisale a quien te invitó.";
 const UNCONFIRMED = "Tu cuenta está creada, pero falta confirmar el email.";
 
 const INVALID_INVITATION = "Esta invitación ya no sirve. Pedí un link nuevo.";
@@ -17,6 +21,13 @@ const SIGN_UP_ERRORS: Record<string, string> = {
   user_already_exists: "Ya hay una cuenta con ese email.",
   email_exists: "Ya hay una cuenta con ese email.",
   weak_password: "Elegí una contraseña más difícil.",
+  email_address_invalid: "Ese email no existe. Revisá que esté bien escrito.",
+  over_request_rate_limit: TOO_MANY,
+  over_email_send_rate_limit: TOO_MANY,
+  // Falta un paso de docs/deployment.md: quien se registra no lo puede arreglar.
+  email_address_not_authorized: SIGN_UP_CLOSED,
+  email_provider_disabled: SIGN_UP_CLOSED,
+  signup_disabled: SIGN_UP_CLOSED,
 };
 
 /** La base rechazó la invitación. El código depende de la versión de Supabase. */
@@ -46,7 +57,7 @@ export function createSupabaseAuthGateway(db: SupabaseClient): AuthGateway {
         options: { data },
       });
       if (!error) return created.session ? ok(null) : fail(UNCONFIRMED);
-      console.error("No se pudo crear la cuenta:", error.message);
+      console.error("No se pudo crear la cuenta:", error.code, error.message);
       return fail(signUpError(error.code ?? "", data.invitation !== null));
     },
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { OwnGiftSheet, useGiftCopy } from "@/modules/gifts";
 import { usePeople } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import { LoadMore } from "@/shared/ui/actions/load-more";
@@ -15,6 +16,7 @@ import { useFeed } from "../hooks/use-feed";
 export function FeedView({ viewerId }: { viewerId: string }) {
   const people = usePeople();
   const { posts, more } = useFeed();
+  const copy = useGiftCopy();
   const { mode } = useViewMode();
 
   return (
@@ -40,10 +42,18 @@ export function FeedView({ viewerId }: { viewerId: string }) {
             people={people}
             viewerId={viewerId}
             mode={mode}
+            onCopy={copy.start}
           />
         ))}
       </ul>
       <LoadMore {...more} />
+      {copy.template && (
+        <OwnGiftSheet
+          viewerId={viewerId}
+          template={copy.template}
+          onClose={copy.close}
+        />
+      )}
     </Section>
   );
 }

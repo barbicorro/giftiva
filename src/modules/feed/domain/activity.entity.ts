@@ -13,6 +13,10 @@ export type GiftActivity = Base & {
   photoPath: string | null;
   categoryId: string | null;
   isSurprise: boolean;
+  /** Alguien lo va a regalar. */
+  isClaimed: boolean;
+  /** Quién, si quien mira lo puede saber. */
+  claimedBy: string | null;
 };
 export type LikeActivity = Base & {
   kind: "like";

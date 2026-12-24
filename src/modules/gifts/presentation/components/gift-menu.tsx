@@ -4,41 +4,37 @@ import { HandHeart, Pencil, Plus } from "lucide-react";
 
 import { MenuAction, MoreMenu } from "@/shared/ui/overlays/more-menu";
 
-import type { Gift, GiftTemplate } from "../../domain/gift.entity";
-import type { GiftClaim } from "../describe-gift";
-import type { FriendGiftHandlers } from "../hooks/use-friend-gift";
+import type { GiftTemplate } from "../../domain/gift.entity";
+import type { GiftClaim, SharedGift } from "../describe-gift";
 import type { GiftActions } from "../hooks/use-gift-actions";
 
-type GiftMenuProps = FriendGiftHandlers & {
-  gift: Gift;
-  actions: GiftActions;
+type GiftMenuProps = {
+  gift: Pick<SharedGift, "name">;
+  actions: Pick<GiftActions, "isPending" | "setClaimed">;
   claim: GiftClaim | null;
   copy: GiftTemplate | null;
-  canEdit: boolean;
-  onEdit: () => void;
+  onCopy: (template: GiftTemplate) => void;
+  /** Solo si quien mira lo puede editar. */
+  onEdit?: () => void;
 };
 
 /** Lo que se puede hacer con un regalo de otra lista. */
 export function GiftMenu(props: GiftMenuProps) {
-  const { gift, actions, claim, copy, canEdit, onEdit, onCopy, onClaim } =
-    props;
-
-  const setClaimed = (isClaimed: boolean) =>
-    actions.setClaimed(isClaimed, { onSuccess: () => onClaim(isClaimed) });
+  const { gift, actions, claim, copy, onEdit, onCopy } = props;
 
   return (
     <MoreMenu label={`Opciones de ${gift.name}`}>
       <ClaimAction
         claim={claim}
         isPending={actions.isPending}
-        onChange={setClaimed}
+        onChange={actions.setClaimed}
       />
       {copy && (
         <MenuAction icon={Plus} onClick={() => onCopy(copy)}>
           Agregar a mi lista
         </MenuAction>
       )}
-      {canEdit && (
+      {onEdit && (
         <MenuAction icon={Pencil} onClick={onEdit}>
           Editar
         </MenuAction>
