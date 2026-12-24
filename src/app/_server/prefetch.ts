@@ -1,6 +1,6 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import type { QueryClient } from "@tanstack/react-query";
 
+import type { Db } from "@/core/supabase/client";
 import { categoriesQueryOptions } from "@/modules/categories";
 import { createCategoriesModule } from "@/modules/categories/categories.module";
 import { eventsQueryOptions } from "@/modules/events";
@@ -24,7 +24,7 @@ import { createUsersModule } from "@/modules/users/users.module";
  * la misma clave. Así la primera vista ya llega completa.
  */
 
-export const prefetchCategories = (client: QueryClient, db: SupabaseClient) =>
+export const prefetchCategories = (client: QueryClient, db: Db) =>
   client.fetchQuery({
     ...categoriesQueryOptions(),
     queryFn: createCategoriesModule(db).listCategories,
@@ -32,7 +32,7 @@ export const prefetchCategories = (client: QueryClient, db: SupabaseClient) =>
 
 export const prefetchClaimedGifts = (
   client: QueryClient,
-  db: SupabaseClient,
+  db: Db,
   viewerId: string,
 ) =>
   client.fetchQuery({
@@ -42,7 +42,7 @@ export const prefetchClaimedGifts = (
 
 export const prefetchCommonFriends = (
   client: QueryClient,
-  db: SupabaseClient,
+  db: Db,
   ownerId: string,
 ) =>
   client.fetchQuery({
@@ -50,28 +50,20 @@ export const prefetchCommonFriends = (
     queryFn: () => createUsersModule(db).listCommonFriendIds(ownerId),
   });
 
-export const prefetchEvents = (client: QueryClient, db: SupabaseClient) =>
+export const prefetchEvents = (client: QueryClient, db: Db) =>
   client.fetchQuery({
     ...eventsQueryOptions(),
     queryFn: createEventsModule(db).listEvents,
   });
 
-export const prefetchFeed = (
-  client: QueryClient,
-  db: SupabaseClient,
-  viewerId: string,
-) =>
+export const prefetchFeed = (client: QueryClient, db: Db, viewerId: string) =>
   client.fetchInfiniteQuery({
     ...feedQueryOptions(),
     queryFn: ({ pageParam }) =>
       createFeedModule(db).listActivity({ viewerId, before: pageParam }),
   });
 
-export const prefetchGifts = (
-  client: QueryClient,
-  db: SupabaseClient,
-  ownerId: string,
-) =>
+export const prefetchGifts = (client: QueryClient, db: Db, ownerId: string) =>
   client.fetchInfiniteQuery({
     ...giftsQueryOptions(ownerId, EVERY_GIFT),
     queryFn: ({ pageParam }) =>
@@ -84,7 +76,7 @@ export const prefetchGifts = (
 
 export const prefetchGiftsSummary = (
   client: QueryClient,
-  db: SupabaseClient,
+  db: Db,
   ownerId: string,
 ) =>
   client.fetchQuery({
@@ -92,11 +84,7 @@ export const prefetchGiftsSummary = (
     queryFn: () => createGiftsModule(db).summarizeGifts(ownerId),
   });
 
-export const prefetchLikes = (
-  client: QueryClient,
-  db: SupabaseClient,
-  ownerId: string,
-) =>
+export const prefetchLikes = (client: QueryClient, db: Db, ownerId: string) =>
   client.fetchQuery({
     ...likesQueryOptions(ownerId),
     queryFn: () => createLikesModule(db).listLikes(ownerId),

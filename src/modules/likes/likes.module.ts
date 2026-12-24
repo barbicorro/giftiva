@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { createImageStore } from "@/core/images/supabase-image-store";
+import type { Db } from "@/core/supabase/client";
 
 import { deleteLike } from "./application/commands/delete-like.command";
 import {
@@ -10,7 +9,7 @@ import {
 import { listLikes } from "./application/queries/list-likes.query";
 import { createLikesRepository } from "./infrastructure/likes.repository";
 
-export function createLikesModule(db: SupabaseClient) {
+export function createLikesModule(db: Db) {
   const likes = createLikesRepository(db);
   const images = createImageStore(db);
 

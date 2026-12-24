@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { createImageStore } from "@/core/images/supabase-image-store";
+import type { Db } from "@/core/supabase/client";
 
 import { deleteEvent } from "./application/commands/delete-event.command";
 import { leaveEvent } from "./application/commands/leave-event.command";
@@ -11,7 +10,7 @@ import {
 import { listEvents } from "./application/queries/list-events.query";
 import { createEventsRepository } from "./infrastructure/events.repository";
 
-export function createEventsModule(db: SupabaseClient) {
+export function createEventsModule(db: Db) {
   const events = createEventsRepository(db);
   const images = createImageStore(db);
 

@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Db } from "@/core/supabase/client";
 
 import { acceptInvitation } from "./application/commands/accept-invitation.command";
 import { createInvitation } from "./application/commands/create-invitation.command";
@@ -7,7 +7,7 @@ import { createInvitationsRepository } from "./infrastructure/invitations.reposi
 
 export { parseInvitationCode } from "./application/schemas/invitation-code.schema";
 
-export function createInvitationsModule(db: SupabaseClient) {
+export function createInvitationsModule(db: Db) {
   const invitations = createInvitationsRepository(db);
 
   return {

@@ -68,7 +68,7 @@ The [deployment guide](docs/deployment.md) explains each step.
 
 ## Run it locally
 
-You need Node 24 or later, pnpm, the Supabase CLI and a running Docker engine such as Docker Desktop or Colima.
+You need Node 24 or later, pnpm and a running Docker engine such as Docker Desktop or Colima.
 
 1. Install the packages and start Supabase. It creates the tables and adds two test users.
 
@@ -102,6 +102,7 @@ If the Supabase CLI cannot find Colima, set `DOCKER_HOST` to the socket that `co
 | `pnpm audit` | Looks for known vulnerabilities in the packages |
 | `pnpm db:start` | Starts the local Supabase |
 | `pnpm db:stop` | Stops it and keeps the data |
+| `pnpm db:types` | Writes the types of the local database. Run it after adding a migration |
 
 ## Layout
 

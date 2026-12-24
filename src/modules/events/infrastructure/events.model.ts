@@ -1,17 +1,8 @@
-import type { CalendarDate } from "@/core/calendar/calendar-date";
+import type { Tables } from "@/core/supabase/database.types";
 
 import type { CalendarEvent, EventInput } from "../domain/event.entity";
 
-export type EventRow = {
-  id: string;
-  owner_id: string;
-  name: string;
-  description: string | null;
-  date: CalendarDate;
-  is_yearly: boolean;
-  guest_ids: string[];
-  photo_path: string | null;
-};
+export type EventRow = Omit<Tables<"events">, "created_at">;
 
 export const EVENT_COLUMNS =
   "id, owner_id, name, description, date, is_yearly, guest_ids, photo_path";

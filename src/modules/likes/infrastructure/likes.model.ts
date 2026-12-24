@@ -1,8 +1,9 @@
 import { deserializeIcon, iconColumn } from "@/core/icon";
+import type { Tables } from "@/core/supabase/database.types";
 
 import type { Like, LikeInput } from "../domain/like.entity";
 
-export type LikeRow = { id: string; label: string; icon: string | null };
+export type LikeRow = Pick<Tables<"likes">, "id" | "label" | "icon">;
 
 export const LIKE_COLUMNS = "id, label, icon";
 

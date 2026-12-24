@@ -90,6 +90,8 @@ sequenceDiagram
 
 Row level security decides who can see and change each row. Supabase reports no error when a policy blocks an edit, so `writeRow` treats zero changed rows as a failure. If the row is not saved, the command deletes the new image.
 
+`src/core/supabase/database.types.ts` has the types of every table, view and function. `pnpm db:types` writes it from the local database, so nobody edits it by hand. Use the `Db` client from `src/core/supabase/client.ts`, which knows those types, so a wrong column name does not compile. The row of each model comes from `Tables`. A `*Facts` type adds only what the database ensures and the generator cannot see, such as the values of a `check` or the columns of a view that are never empty. GitHub runs every migration on an empty database in each pull request and fails if the types are old.
+
 Categories are fixed and the same for everyone. A migration loads them and the app can only read them, so a new one needs a new migration. The storage policy lets a person delete an image from their list or the list of a friend only when no row uses it.
 
 ## Standard ways to do things
@@ -177,7 +179,7 @@ The check lives in the database because anyone can call the Supabase sign-up end
 ## Add a module
 
 1. Write the entity and the repository interface in `domain/`.
-2. Add a migration with its policies and tests if the module needs a table.
+2. If the module needs a table, add a migration with its policies and tests, and run `pnpm db:types`.
 3. Write the row model and the repository in `infrastructure/`.
 4. Write the schemas, commands and queries in `application/`.
 5. Connect them in `<name>.module.ts`.

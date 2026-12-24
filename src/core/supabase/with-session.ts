@@ -1,8 +1,8 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 
 import { fail, type Result } from "@/core/result";
 
+import type { Db } from "./client";
 import { getUserId } from "./get-user-id";
 import { EXPIRED } from "./rows";
 import { createServerSupabase } from "./server";
@@ -12,7 +12,7 @@ type Options = {
   refreshes?: boolean;
 };
 
-type Session = { db: SupabaseClient; userId: string };
+type Session = { db: Db; userId: string };
 
 /** Toda action que guarda pasa por acá: sin sesión avisa y no toca la base. */
 export async function withSession<T>(

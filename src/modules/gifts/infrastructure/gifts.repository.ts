@@ -1,5 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
+import type { Db } from "@/core/supabase/client";
 import { olderThan } from "@/core/supabase/older-than";
 import { readRows, writeRow } from "@/core/supabase/rows";
 
@@ -8,9 +7,8 @@ import type {
   GiftsRepository,
 } from "../domain/gifts-repository.interface";
 import {
-  type ClaimedGiftRow,
   GIFT_COLUMNS,
-  type GiftRow,
+  type GiftFacts,
   toClaimedGift,
   toGift,
   toGiftRow,
@@ -25,13 +23,6 @@ const ALREADY_CLAIMED = "Ya lo va a regalar alguien";
 /** Lo que alguien se compró sigue ahí, para que quien lo iba a regalar se entere. */
 const NOT_GIVEN_YET = "received_as.is.null,received_as.eq.purchase";
 
-type GiftsSummaryRow = {
-  total: number;
-  category_ids: string[];
-  received_total: number;
-  received_category_ids: string[];
-};
-
 /** Según qué fecha se ordena y se pide cada página. */
 const dateColumnOf = (group: GiftGroup) =>
   group === "received" ? "received_at" : "created_at";
@@ -43,7 +34,7 @@ const dateColumnOf = (group: GiftGroup) =>
 const containing = (text: string) =>
   `%${text.replaceAll(/[\\%_]/g, String.raw`\$&`).replaceAll("*", "_")}%`;
 
-export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
+export function createGiftsRepository(db: Db): GiftsRepository {
   const table = () => db.from(TABLE);
   const claims = () => db.from(CLAIMS_TABLE);
 
@@ -61,22 +52,26 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
       if (search) query = query.like("search_text", containing(search));
       if (categoryIds.length > 0) query = query.in("category_id", categoryIds);
       if (before) query = query.or(olderThan(before, date));
-      return (await readRows<GiftRow>(query)).map(toGift);
+      const rows = await readRows(
+        query.overrideTypes<GiftFacts[], { merge: true }>(),
+      );
+      return rows.map(toGift);
     },
 
     async findClaimedBy(personId) {
-      const rows = await readRows<ClaimedGiftRow>(
+      const rows = await readRows(
         table()
           .select(`${GIFT_COLUMNS}, owner_id, ${CLAIMS_TABLE}!inner()`)
           .eq(`${CLAIMS_TABLE}.person_id`, personId)
           .or(NOT_GIVEN_YET)
-          .order("created_at", { ascending: false }),
+          .order("created_at", { ascending: false })
+          .overrideTypes<GiftFacts[], { merge: true }>(),
       );
       return rows.map(toClaimedGift);
     },
 
     async summarize(ownerId) {
-      const [row] = await readRows<GiftsSummaryRow>(
+      const [row] = await readRows(
         db.rpc("summarize_gifts", { owner: ownerId }),
       );
       return {
@@ -89,9 +84,7 @@ export function createGiftsRepository(db: SupabaseClient): GiftsRepository {
     },
 
     async findPhotoPath(id) {
-      const [row] = await readRows<Pick<GiftRow, "photo_path">>(
-        table().select("photo_path").eq("id", id),
-      );
+      const [row] = await readRows(table().select("photo_path").eq("id", id));
       return row?.photo_path ?? null;
     },
 

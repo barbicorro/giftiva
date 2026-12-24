@@ -1,3 +1,5 @@
+import type { Tables } from "@/core/supabase/database.types";
+
 import type {
   ClaimedGift,
   Gift,
@@ -6,25 +8,20 @@ import type {
   Visibility,
 } from "../domain/gift.entity";
 
-export type GiftRow = {
-  id: string;
-  created_at: string;
-  name: string;
-  url: string | null;
-  reason: string | null;
-  price: number | null;
-  photo_path: string | null;
-  category_id: string | null;
-  added_by: string | null;
+type Table = Tables<"gifts">;
+
+/** Lo que la base asegura y los tipos generados no saben. */
+export type GiftFacts = {
   visibility: Visibility;
-  viewer_ids: string[];
-  is_surprise: boolean;
-  is_featured: boolean;
-  is_claimed: boolean;
-  claimed_by: string | null;
   received_as: Reception | null;
-  received_at: string | null;
+  is_claimed: boolean;
 };
+
+export type GiftRow = Omit<
+  Table,
+  keyof GiftFacts | "owner_id" | "search_text"
+> &
+  GiftFacts;
 
 export const GIFT_COLUMNS =
   "id, created_at, name, url, reason, price, photo_path, category_id, added_by, visibility, viewer_ids, is_surprise, is_featured, is_claimed, claimed_by, received_as, received_at";
@@ -49,7 +46,7 @@ export const toGift = (row: GiftRow): Gift => ({
   receivedAt: row.received_at,
 });
 
-export type ClaimedGiftRow = GiftRow & { owner_id: string };
+export type ClaimedGiftRow = GiftRow & Pick<Table, "owner_id">;
 
 export const toClaimedGift = (row: ClaimedGiftRow): ClaimedGift => ({
   ...toGift(row),

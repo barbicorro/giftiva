@@ -1,7 +1,6 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { fail, ok, type Result } from "@/core/result";
 
+import type { Db } from "./client";
 import { getUserId } from "./get-user-id";
 
 export const EXPIRED = "Tu sesión venció, volvé a entrar";
@@ -28,7 +27,7 @@ export async function readRows<T>(query: PromiseLike<Answer<T>>): Promise<T[]> {
  * cambian nada. Por eso se piden las filas cambiadas, y ninguna es un fallo.
  */
 export async function writeRow(
-  db: SupabaseClient,
+  db: Db,
   run: () => PromiseLike<Answer<{ id: string }>>,
   /** Lo que se dice si alguien llegó antes a algo que no se repite. */
   conflict = FAILED,

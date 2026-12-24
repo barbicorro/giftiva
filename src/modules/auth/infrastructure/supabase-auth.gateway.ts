@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { fail, ok } from "@/core/result";
+import type { Db } from "@/core/supabase/client";
 import { getUserId } from "@/core/supabase/get-user-id";
 import { INVALID_INVITATION } from "@/modules/invitations";
 import { APP_NAME } from "@/shared/brand";
@@ -37,7 +36,7 @@ function signUpError(code: string, invited: boolean): string {
   return SIGN_UP_ERRORS[code] ?? SIGN_UP_FAILED;
 }
 
-export function createSupabaseAuthGateway(db: SupabaseClient): AuthGateway {
+export function createSupabaseAuthGateway(db: Db): AuthGateway {
   return {
     currentUserId: () => getUserId(db),
 

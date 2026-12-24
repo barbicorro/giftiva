@@ -1,26 +1,15 @@
 import {
-  type CalendarDate,
   dateInYear,
   LEAP_YEAR,
   type MonthDay,
   monthDayOf,
 } from "@/core/calendar/calendar-date";
+import type { Tables } from "@/core/supabase/database.types";
 
 import type { Sizes } from "../domain/sizes";
 import type { ProfileChanges, User } from "../domain/user.entity";
 
-export type UserRow = {
-  id: string;
-  name: string;
-  color: string | null;
-  pattern: string | null;
-  about: string | null;
-  avatar_path: string | null;
-  size_top: string | null;
-  size_pants: string | null;
-  size_shoes: string | null;
-  birthday: CalendarDate | null;
-};
+export type UserRow = Omit<Tables<"people">, "created_at" | "size_ring">;
 
 export const USER_COLUMNS =
   "id, name, color, pattern, about, avatar_path, size_top, size_pants, size_shoes, birthday";

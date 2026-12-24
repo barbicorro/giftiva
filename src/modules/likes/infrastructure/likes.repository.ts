@@ -1,19 +1,18 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { deserializeIcon } from "@/core/icon";
+import type { Db } from "@/core/supabase/client";
 import { readRows, writeRow } from "@/core/supabase/rows";
 
 import type { LikesRepository } from "../domain/likes-repository.interface";
-import { LIKE_COLUMNS, type LikeRow, toLike, toLikeRow } from "./likes.model";
+import { LIKE_COLUMNS, toLike, toLikeRow } from "./likes.model";
 
 const TABLE = "likes";
 
-export function createLikesRepository(db: SupabaseClient): LikesRepository {
+export function createLikesRepository(db: Db): LikesRepository {
   const table = () => db.from(TABLE);
 
   return {
     async findByOwner(ownerId) {
-      const rows = await readRows<LikeRow>(
+      const rows = await readRows(
         table()
           .select(LIKE_COLUMNS)
           .eq("owner_id", ownerId)
@@ -23,9 +22,7 @@ export function createLikesRepository(db: SupabaseClient): LikesRepository {
     },
 
     async findIcon(id) {
-      const [row] = await readRows<Pick<LikeRow, "icon">>(
-        table().select("icon").eq("id", id),
-      );
+      const [row] = await readRows(table().select("icon").eq("id", id));
       return deserializeIcon(row?.icon ?? null);
     },
 

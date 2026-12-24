@@ -1,6 +1,5 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-
 import { createImageStore } from "@/core/images/supabase-image-store";
+import type { Db } from "@/core/supabase/client";
 
 import {
   claimGift,
@@ -29,7 +28,7 @@ import { createGiftsRepository } from "./infrastructure/gifts.repository";
 
 export { parseGiftsPage } from "./application/schemas/gifts-page.schema";
 
-export function createGiftsModule(db: SupabaseClient) {
+export function createGiftsModule(db: Db) {
   const gifts = createGiftsRepository(db);
   const images = createImageStore(db);
 
