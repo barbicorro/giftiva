@@ -15,6 +15,8 @@ export type ActionMutation<Input, Output = null> = {
   data: Output | null;
   error: string | null;
   isPending: boolean;
+  /** Lo que se está guardando, para mostrarlo sin esperar. */
+  pending: Input | null;
   mutate: (input: Input, options?: { onSuccess?: () => void }) => void;
 };
 
@@ -40,7 +42,7 @@ export function useActionMutation<Input = void, Output = null>(
   { refreshes = true, onSuccess }: Options = {},
 ): ActionMutation<Input, Output> {
   const client = useQueryClient();
-  const { data, error, isPending, mutate } = useMutation({
+  const { data, error, isPending, variables, mutate } = useMutation({
     mutationFn: async (input: Input) => {
       const result = await action(input);
       if (!result.ok) throw new ActionError(result.error);
@@ -59,6 +61,7 @@ export function useActionMutation<Input = void, Output = null>(
     data: data ?? null,
     error: messageOf(error),
     isPending,
+    pending: isPending ? variables : null,
     mutate: (input, options) =>
       mutate(input, { onSuccess: () => options?.onSuccess?.() }),
   };

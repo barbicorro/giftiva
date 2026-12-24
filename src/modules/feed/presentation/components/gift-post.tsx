@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { CategoryTag } from "@/modules/categories";
 import { GiftBox, GiftSummary, SurpriseTag } from "@/modules/gifts";
@@ -7,7 +8,7 @@ import { Photo } from "@/shared/ui/display/photo";
 import type { GiftActivity } from "../../domain/activity.entity";
 import { PICTURE, PostCard, type PostFrame, TITLE_LINK } from "./post-card";
 
-type GiftPostProps = PostFrame & { gift: GiftActivity };
+type GiftPostProps = PostFrame & { gift: GiftActivity; reactions: ReactNode };
 
 export function GiftPost({ gift, ...frame }: GiftPostProps) {
   const picture = gift.photoPath ? (

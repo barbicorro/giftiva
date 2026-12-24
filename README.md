@@ -33,7 +33,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 ## Before you deploy this version
 
 > [!IMPORTANT]
-> The production database needs these twelve migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
+> The production database needs these thirteen migrations. Run the ones that have not been run yet **before** you deploy, because the new code fails without them.
 
 1. Open **SQL Editor** in the Supabase project and run each pending file once, in this order:
    1. [`20261223120000_fotos_categorias_e_iconos.sql`](supabase/migrations/20261223120000_fotos_categorias_e_iconos.sql)
@@ -48,6 +48,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
    10. [`20261226140000_lo_regalo_yo.sql`](supabase/migrations/20261226140000_lo_regalo_yo.sql)
    11. [`20261227120000_permisos_mas_finos.sql`](supabase/migrations/20261227120000_permisos_mas_finos.sql)
    12. [`20261228120000_novedades_con_link_y_precio.sql`](supabase/migrations/20261228120000_novedades_con_link_y_precio.sql)
+   13. [`20261229120000_novedades_con_quien_regala.sql`](supabase/migrations/20261229120000_novedades_con_quien_regala.sql)
 2. In the **Authentication** settings, turn on sign-ups, turn off **Confirm email** and set the minimum password length to 8. Do this only after the migrations, because before them a new account could see every list.
 3. Deploy the app.
 4. Delete this section.

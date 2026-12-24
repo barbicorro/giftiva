@@ -41,6 +41,7 @@ They are in `src/shared/ui/`, grouped by use.
 | `Button` | Action on this page |
 | `ButtonLink` | Link that looks like a button |
 | `IconButton` | Button with only an icon. It requires a `label` |
+| `ReactionButton` | Small button that answers a post. `aria-pressed` fills it |
 | `Field`, `Input`, `Textarea`, `CountedTextarea` | Form fields |
 | `Select` | One option in a form |
 | `Checkbox` | Yes or no option with a hint |
@@ -115,7 +116,7 @@ To add a pattern, add it to `PATTERNS` and draw its tile in `src/shared/ui/artwo
 
 ## Cards and list
 
-Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title. A gift with a link opens its store in a new tab, and a gift without one is not a link. Tastes and new people open the list of that person.
+Every post in the feed uses `PostCard`, with a small line for who and when and then a picture, a title and details. A new kind of post only needs its picture, its title and the small line above the title. A gift with a link opens its store in a new tab, and a gift without one is not a link. Tastes and new people open the list of that person. The last row of a post is for `reactions`, which act on the post without leaving the feed. A gift uses it for `GiftReactions`, with "Lo regalo yo" and "A mi lista". The first one changes as soon as someone taps it and goes back if the save fails.
 
 `CARD_GRID` sets the columns of every cards view, with one on a phone, two from `sm` and three from `xl`. It does not use `lg` because a tablet on its side is already that wide. The list is the compact view. On a phone it only keeps the photo, category, name, price and who gives it.
 

@@ -132,6 +132,23 @@ describe("lo regalo yo", () => {
   });
 });
 
+test("novedades dice si ya lo regalan, y quién solo a sus amigos", async () => {
+  const find = "select is_claimed, claimed_by from activity where id = $1";
+  expect(await as(B, find, [giftId])).toEqual([
+    { is_claimed: false, claimed_by: null },
+  ]);
+
+  await as(B, CLAIM, [giftId]);
+  expect(await as(B, find, [giftId])).toEqual([
+    { is_claimed: true, claimed_by: B },
+  ]);
+  for (const uid of [A, C]) {
+    expect(await as(uid, find, [giftId])).toEqual([
+      { is_claimed: true, claimed_by: null },
+    ]);
+  }
+});
+
 test("novedades trae el link de la tienda", async () => {
   const url = "https://tienda.com/libro";
   await as(A, "update gifts set url = $1 where id = $2", [url, giftId]);

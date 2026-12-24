@@ -1,3 +1,4 @@
+import { type FriendGiftHandlers, GiftReactions } from "@/modules/gifts";
 import type { ThemedUser } from "@/modules/users";
 import { cx } from "@/shared/styles/cx";
 import type { ViewMode } from "@/shared/view-mode/view-mode";
@@ -10,11 +11,11 @@ import { PersonPost } from "./person-post";
 import { PostHeader } from "./post-header";
 
 const ITEMS: Record<ViewMode, string> = {
-  cards: "row-span-3 grid grid-cols-1 grid-rows-subgrid pb-10",
+  cards: "row-span-4 grid grid-cols-1 grid-rows-subgrid pb-10",
   list: "py-6 first:pt-0",
 };
 
-type FeedPostProps = {
+type FeedPostProps = FriendGiftHandlers & {
   post: Post;
   people: ThemedUser[];
   viewerId: string;
@@ -22,7 +23,7 @@ type FeedPostProps = {
 };
 
 export function FeedPost(props: FeedPostProps) {
-  const { post, people, viewerId, mode } = props;
+  const { post, people, viewerId, mode, onCopy, onClaim } = props;
   const actor = people.find(({ id }) => id === post.actorId);
   const owner = people.find(({ id }) => id === post.ownerId);
   // Alguien que entró recién puede no estar todavía entre las personas.
@@ -40,7 +41,22 @@ export function FeedPost(props: FeedPostProps) {
 
   return (
     <li className={cx("min-w-0", ITEMS[mode])}>
-      {post.kind === "gift" && <GiftPost {...frame} gift={post} />}
+      {post.kind === "gift" && (
+        <GiftPost
+          {...frame}
+          gift={post}
+          reactions={
+            <GiftReactions
+              gift={post}
+              owner={owner}
+              viewerId={viewerId}
+              people={people}
+              onCopy={onCopy}
+              onClaim={onClaim}
+            />
+          }
+        />
+      )}
       {post.kind === "likes" && (
         <LikesPost {...frame} post={post} owner={owner} />
       )}
