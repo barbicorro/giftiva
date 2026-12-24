@@ -1,5 +1,5 @@
 import { follow, mix, place, span } from "../motion.js";
-import { createPhone } from "../parts/phone.js";
+import { createPhone, PHONE_GAP } from "../parts/phone.js";
 import { createTitle, createVeil } from "../parts/title.js";
 
 const STILL = [{ at: 0, zoom: 1, y: 0 }];
@@ -10,14 +10,16 @@ export default {
     const { clip, camera = STILL } = scene;
     const title = createTitle(root, scene.title, { ink: color(scene.ink) });
     const device = createPhone(root, takes[clip.flow]);
-    createVeil(root, color(scene.background));
+    createVeil(root, color(scene.background), title);
 
     return async (t) => {
       title.draw(t);
       const enter = span(t, -0.12, 0.75);
       const zoom = follow(camera, t, "zoom");
       place(device.root, {
-        y: mix(1900, 500, enter) - follow(camera, t, "y") * zoom,
+        y:
+          mix(1900, title.bottom + PHONE_GAP, enter) -
+          follow(camera, t, "y") * zoom,
         scale: zoom * mix(0.86, 1, enter),
         extra: `perspective(2400px) rotateX(${mix(38, 0, enter)}deg) rotateY(${mix(-22, 0, enter) + Math.sin(t * 1.1) * 2.2}deg)`,
       });

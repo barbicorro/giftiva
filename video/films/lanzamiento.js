@@ -1,44 +1,27 @@
-/** El video de lanzamiento: de las medias de siempre a un regalo que sí. */
+/** El video de lanzamiento. Los títulos se leen de corrido, como un relato. */
 export default {
   scenes: [
     {
-      type: "years",
-      length: 4,
-      background: "frambuesa.ribbon",
-      ink: "ink",
-      gift: "socks",
-      years: [
-        { label: "Cumple 2023", theme: "frambuesa" },
-        { label: "Cumple 2024", theme: "verde" },
-        { label: "Cumple 2025", theme: "azul" },
-      ],
-      title: "¿Otra vez medias?",
-      music: [
-        { style: "tiptoe", length: 3, chords: ["Dm"] },
-        { style: "hit", chords: ["Dm"] },
-      ],
-    },
-    {
       type: "chat",
-      length: 4,
+      length: 5,
       background: "frambuesa.soft",
       ink: "ink",
       title: "Se viene el cumple de Ana y nadie sabe qué regalarle",
       person: "ana",
       badge: "En 5 días",
       messages: [
-        { at: 1, from: "beto", text: "¿Qué le gusta?" },
-        { at: 1.5, from: "caro", text: "¿Qué talle es?" },
-        { at: 2, from: "dani", text: "Ni idea" },
-        { at: 3, from: "beto", text: "¿Y si le damos medias?" },
+        { at: 1, from: "beto", text: "¿Qué le regalamos a Ana?" },
+        { at: 2, from: "caro", text: "Ni idea" },
+        { at: 3, from: "dani", text: "¿Alguien sabe el talle?" },
+        { at: 4, from: "beto", text: "¿Y si le damos medias?" },
       ],
       music: [
         {
           style: "epic",
           force: 0.7,
-          chords: ["Dm", "A"],
+          chords: ["Dm", "Dm", "Bb", "Bb", "A"],
           rest: 0.5,
-          swell: 1.25,
+          swell: 1,
         },
       ],
     },
@@ -62,8 +45,8 @@ export default {
       type: "phone",
       length: 4,
       background: "frambuesa.soft",
-      ink: "frambuesa.paper",
-      title: "Ana agrega lo que quiere de verdad",
+      ink: "ink",
+      title: "Por suerte Ana armó su lista en Regaloteca",
       clip: { flow: "agregar", from: 0.15, speed: 1.12 },
       camera: [
         { at: 0.75, zoom: 1, y: 0 },
@@ -88,10 +71,34 @@ export default {
     },
     {
       type: "phone",
+      length: 3,
+      background: "verde.paper",
+      ink: "white",
+      title: "Y ahí estaban todas las respuestas",
+      clip: { flow: "sobre", from: 0, speed: 0.9 },
+      camera: [
+        { at: 0.8, zoom: 1, y: 0 },
+        { at: 1.5, zoom: 1.2, y: 130 },
+      ],
+      music: [
+        {
+          style: "epic",
+          force: 0.9,
+          chords: ["Dm", "C", "Bb"],
+          melody: [
+            [0, 77, 0.9],
+            [1, 76, 0.9],
+            [2, 74, 0.9],
+          ],
+        },
+      ],
+    },
+    {
+      type: "phone",
       length: 4,
       background: "azul.paper",
       ink: "white",
-      title: "Beto lo ve y se lo regala",
+      title: "Beto vio la cámara y avisó que la regala él",
       clip: { flow: "regalar", from: 0.1, speed: 1.1 },
       camera: [
         { at: 1.05, zoom: 1, y: 0 },
@@ -120,7 +127,7 @@ export default {
       length: 3,
       background: "frambuesa.ribbon",
       ink: "ink",
-      title: "Ana sabe que se lo regalan pero no quién",
+      title: "Ana ve que se la regalan pero no sabe quién",
       clips: [
         {
           flow: "secreto",
@@ -140,30 +147,17 @@ export default {
       music: [{ style: "epic", force: 0.77, chords: ["Gm", "Gm", "A"] }],
     },
     {
-      type: "features",
+      type: "phone",
       length: 3,
-      clips: [
-        {
-          flow: "sobre",
-          from: 0.7,
-          y: 60,
-          background: "verde.paper",
-          title: "Con sus talles y sus gustos",
-        },
-        {
-          flow: "fechas",
-          from: 0,
-          y: 0,
-          background: "frambuesa.paper",
-          title: "Con todas las fechas",
-        },
-        {
-          flow: "sorpresa",
-          from: 2.1,
-          y: 250,
-          background: "violeta.paper",
-          title: "Y con sorpresas que no ve",
-        },
+      background: "violeta.paper",
+      ink: "white",
+      title: "Y entre todos le armaron una sorpresa",
+      clip: { flow: "sorpresa", from: 0, speed: 1.2 },
+      camera: [
+        { at: 0.4, zoom: 1, y: 0 },
+        { at: 0.8, zoom: 1.2, y: 90 },
+        { at: 1.4, zoom: 1.2, y: 90 },
+        { at: 1.9, zoom: 1.2, y: 380 },
       ],
       music: [
         {
@@ -184,7 +178,7 @@ export default {
       length: 3,
       background: "ink",
       ink: "white",
-      title: "Este año nadie le regaló medias",
+      title: "Y este año nadie le regaló medias",
       theme: "frambuesa",
       gift: "camera",
       people: ["ana", "beto", "caro", "dani"],
@@ -205,7 +199,7 @@ export default {
     {
       type: "logo",
       length: 3,
-      title: "Armá tu lista con tus amigos",
+      title: "Creá tu lista y compartila con tus amigos",
       music: [{ style: "finale", chords: ["D"] }],
     },
   ],

@@ -4,7 +4,6 @@ import features from "./features.js";
 import logo from "./logo.js";
 import phone from "./phone.js";
 import phones from "./phones.js";
-import years from "./years.js";
 
 /**
  * Los tipos de escena. Cada uno tiene:
@@ -14,4 +13,4 @@ import years from "./years.js";
  * - `sounds(fx, scene, takes)`: sus efectos, con los tiempos de la escena.
  * - `isCut`: entra de golpe, sin la cinta que barre la pantalla.
  */
-export const SCENES = { birthday, chat, features, logo, phone, phones, years };
+export const SCENES = { birthday, chat, features, logo, phone, phones };

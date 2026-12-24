@@ -34,7 +34,6 @@ Copy one of the files in `video/films/` and change its scenes. The name of the f
 
 | Type | What it shows |
 | --- | --- |
-| `years` | A gift per second, always the same one, and then a rain of them |
 | `chat` | The messages of some friends about a person |
 | `phone` | A recording of the app, with a camera that gets closer |
 | `phones` | Two phones side by side, with what each person sees |

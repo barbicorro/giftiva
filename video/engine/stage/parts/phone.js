@@ -19,6 +19,9 @@ async function bitmap(address) {
   return bitmaps.get(address);
 }
 
+/** El aire entre un título y el teléfono. */
+export const PHONE_GAP = 116;
+
 const STATUS_BAR = 47;
 
 /** Un teléfono que pasa una grabación de la app. */

@@ -1,5 +1,5 @@
 import { element, mix, place, span } from "../motion.js";
-import { createPhone } from "../parts/phone.js";
+import { createPhone, PHONE_GAP } from "../parts/phone.js";
 import { createTitle, createVeil } from "../parts/title.js";
 
 /** Varias pantallas seguidas, una por golpe, que se reparten la escena. */
@@ -9,13 +9,14 @@ export default {
     const shots = clips.map((clip) => {
       const panel = element(root, "fill");
       panel.style.background = color(clip.background);
-      createVeil(panel, color(clip.background));
+      const title = createTitle(panel, clip.title, {
+        ink: color(clip.ink ?? "white"),
+      });
+      createVeil(panel, color(clip.background), title);
       return {
         ...clip,
         panel,
-        title: createTitle(panel, clip.title, {
-          ink: color(clip.ink ?? "white"),
-        }),
+        title,
         device: createPhone(panel, takes[clip.flow]),
       };
     });
@@ -32,7 +33,7 @@ export default {
         const rise = span(own, -0.12, 0.55);
         place(device.root, {
           x: mix(420, 0, rise),
-          y: 500 - y - Math.max(0, own) * 34,
+          y: title.bottom + PHONE_GAP - y - Math.max(0, own) * 34,
           scale: 1.2,
           extra: `perspective(2200px) rotateY(${mix(-34, -5, rise)}deg)`,
         });

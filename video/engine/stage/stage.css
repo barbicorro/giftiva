@@ -48,10 +48,6 @@ body {
   text-wrap: balance;
   z-index: 5;
 }
-.title.big {
-  font-size: 128px;
-  line-height: 1.02;
-}
 .word {
   display: inline-block;
   overflow: hidden;
@@ -234,7 +230,6 @@ body {
 .veil {
   z-index: 4;
   width: 1080px;
-  height: 520px;
 }
 .ribbon {
   left: -210px;

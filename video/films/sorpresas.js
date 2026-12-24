@@ -11,9 +11,9 @@ export default {
       badge: "En 5 días",
       messages: [
         { at: 1, from: "caro", text: "¿Un taller de cerámica?" },
-        { at: 1.5, from: "beto", text: "¡Le va a encantar!" },
-        { at: 2, from: "dani", text: "¿Y si lo ve?" },
-        { at: 3, from: "caro", text: "No lo va a ver" },
+        { at: 1.5, from: "beto", text: "Le va a encantar" },
+        { at: 2, from: "dani", text: "¿Y si lo ve en su lista?" },
+        { at: 3, from: "caro", text: "Las sorpresas no las ve" },
       ],
       music: [
         {
@@ -30,7 +30,7 @@ export default {
       length: 4,
       background: "violeta.paper",
       ink: "white",
-      title: "Agregala a su lista como sorpresa",
+      title: "La agregamos a su lista sin que la vea",
       clip: { flow: "sorpresa", from: 0, speed: 1 },
       camera: [
         { at: 0.6, zoom: 1, y: 0 },
@@ -77,7 +77,7 @@ export default {
     {
       type: "logo",
       length: 3,
-      title: "Armá tu lista con tus amigos",
+      title: "Creá tu lista y compartila con tus amigos",
       music: [{ style: "finale", chords: ["D"] }],
     },
   ],
