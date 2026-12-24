@@ -15,7 +15,7 @@ export function withClockSkewRetry(send: typeof fetch): typeof fetch {
     for (let retry = 1; retry <= RETRIES; retry++) {
       if (!(await isClockSkew(response))) break;
       const headers = new Headers(init?.headers);
-      headers.set("x-giftiva-retry", String(retry));
+      headers.set("x-regaloteca-retry", String(retry));
       response = await send(input, { ...init, headers });
     }
 

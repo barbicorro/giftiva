@@ -7,7 +7,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import proxy, { config } from "./proxy";
 
-const SITE = "https://giftiva.test";
+const SITE = "https://regaloteca.test";
 const COOKIE = "sb-test-auth-token";
 
 const now = () => Math.floor(Date.now() / 1000);

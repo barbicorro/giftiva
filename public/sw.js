@@ -11,7 +11,7 @@ const OFFLINE_PAGE = `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#c2134f" />
-    <title>Sin conexión | Giftiva</title>
+    <title>Sin conexión | Regaloteca</title>
     <style>
       body {
         box-sizing: border-box;
@@ -55,7 +55,7 @@ const OFFLINE_PAGE = `<!doctype html>
   </head>
   <body>
     <h1>Sin conexión</h1>
-    <p>Cuando vuelva internet, Giftiva se abre sola</p>
+    <p>Cuando vuelva internet, Regaloteca se abre sola</p>
     <button type="button" onclick="location.reload()">Reintentar</button>
     <script>
       // El evento "online" avisa que hay red, no que el sitio ya responde.

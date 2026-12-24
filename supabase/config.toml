@@ -1,5 +1,5 @@
-# Supabase en la computadora, solo con lo que Giftiva usa: base, Auth, API y Storage.
-project_id = "giftiva"
+# Supabase en la computadora, solo con lo que Regaloteca usa: base, Auth, API y Storage.
+project_id = "regaloteca"
 
 [api]
 enabled = true

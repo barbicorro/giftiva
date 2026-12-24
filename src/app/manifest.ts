@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 
 import { HOME_PATH } from "@/modules/auth/auth.routes";
 import { APP_DESCRIPTION, APP_NAME } from "@/shared/brand";
-import { BRAND } from "@/shared/ui/artwork/logo.component";
 
 import { ICON_SIZES } from "./icon-sizes";
 import { SHORTCUT_ICON_SIZE, SHORTCUTS } from "./shortcuts";
@@ -21,10 +20,11 @@ export default function manifest(): MetadataRoute.Manifest {
     // lo cambia según la página. En blanco sigue a la barra de navegación. El
     // color de cada persona llega después, con el `theme-color` de la página.
     theme_color: "#ffffff",
-    // El fondo mientras abre. Es el del ícono, así se ve solo la letra.
-    background_color: BRAND,
-    // El mismo dibujo sirve para los dos: la letra entra en el círculo con el
-    // que Android recorta los `maskable`.
+    // El fondo mientras abre. En blanco se ve el regalo entero: sobre el color
+    // del ícono quedaría solo la cinta.
+    background_color: "#ffffff",
+    // El mismo dibujo sirve para los dos: el moño entra en el círculo con el que
+    // Android recorta los `maskable`.
     icons: (["any", "maskable"] as const).flatMap((purpose) =>
       ICON_SIZES.map((size) => ({
         src: `/icon/${size}`,
