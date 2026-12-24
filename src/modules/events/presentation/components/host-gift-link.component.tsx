@@ -19,7 +19,7 @@ export function HostGiftLink({ hostId }: { hostId: string }) {
       className="mt-2 max-w-full"
       icon={Gift}
     >
-      <span className="truncate">Agregar regalo para {host.name}</span>
+      <span className="truncate">Agregar para {host.name}</span>
     </ButtonLink>
   );
 }

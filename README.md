@@ -35,6 +35,10 @@ On a phone, menus and selects open from the bottom, and the past gifts are next 
 
 ![Menu of a gift, notice, past gifts, form and categories on a phone](docs/images/lists-phone.png)
 
+In the list of a friend, the button in the middle adds a gift for them, and the arrow at the top goes back:
+
+![List of a friend, form, notice, dates and gifts to give on a phone](docs/images/friend-list-phone.png)
+
 ## Before you deploy this version
 
 > [!IMPORTANT]

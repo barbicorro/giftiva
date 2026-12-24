@@ -43,8 +43,7 @@ export function useModalDialog({ locked = false, onClose }: ModalDialog) {
     field?.focus();
     return () => {
       dialog?.close();
-      if (document.activeElement === document.body)
-        menuButtonOf(opener)?.focus();
+      menuButtonOf(opener)?.focus();
     };
   }, []);
 
