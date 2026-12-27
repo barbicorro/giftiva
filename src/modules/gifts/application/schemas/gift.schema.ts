@@ -16,7 +16,7 @@ import {
 } from "../../domain/gift.entity";
 
 const URL_MAX = 2000;
-const BAD_LINK = "El link no es válido";
+export const BAD_LINK = "El link no es válido";
 const LONG_LINK = "El link es muy largo";
 /** Como se escribe acá: el punto separa los miles y la coma, los centavos. */
 const PRICE = /^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?$/;
@@ -40,7 +40,7 @@ function normaliseUrl(value: string): string | null {
   }
 }
 
-const link = z
+export const link = z
   .string()
   .trim()
   .transform((value, context) => {

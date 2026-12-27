@@ -1,6 +1,5 @@
-import { MAX_IMAGE_BYTES } from "@/core/images/image";
+import { MAX_IMAGE_BYTES, PHOTO_SIDE } from "@/core/images/image";
 
-const PHOTO_SIDE = 1280;
 const AVATAR_SIDE = 512;
 const ICON_SIDE = 128;
 const JPEG_QUALITIES = [0.82, 0.7, 0.55, 0.4];

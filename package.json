@@ -30,11 +30,13 @@
     "@supabase/supabase-js": "^2.120.1",
     "@tanstack/react-query": "^5.108.9",
     "@vercel/schedules": "^0.1.0",
+    "cheerio": "^1.2.0",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "^0.35.6",
+    "undici": "^7.30.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
