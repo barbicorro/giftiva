@@ -9,7 +9,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 | Part | What you can do |
 | --- | --- |
 | Feed | See what your friends added and open their list from there |
-| Gifts | Save a photo, price, link, reason and category, then search and filter them. See them as cards or as a list. Feature up to 6 so your friends see them first |
+| Gifts | Save a photo, price, link, reason and category, and paste the link of a store to fill in the name, photo and price. Then search and filter them. See them as cards or as a list. Feature up to 6 so your friends see them first |
 | Visibility | Show each gift to all your friends, to some of them or to nobody |
 | Surprises | Save an idea for a friend that they never see and plan it with the friends you choose |
 | Claims | Tell the other friends that you will give a gift. The owner of the list sees that someone will give it but not who, and the others stop seeing the price. See all of yours in one page, by person |
@@ -29,7 +29,7 @@ It uses Next.js, Tailwind CSS, TanStack Query and Supabase. The interface is in 
 
 | Feed | Profile | Edit a gift | Edit your profile |
 | --- | --- | --- | --- |
-| ![Feed on a phone](docs/images/feed-phone.png) | ![Profile on a phone](docs/images/profile-phone.png) | ![Gift form with the friends who can see the gift](docs/images/gift-form.png) | ![Form to edit your profile, with your paper at the top](docs/images/edit-profile-phone.png) |
+| ![Feed on a phone](docs/images/feed-phone.png) | ![Profile on a phone](docs/images/profile-phone.png) | ![Gift form filled in from the link of a store](docs/images/gift-form.png) | ![Form to edit your profile, with your paper at the top](docs/images/edit-profile-phone.png) |
 
 On a phone, menus and selects open from the bottom, and the past gifts are next to the ideas:
 

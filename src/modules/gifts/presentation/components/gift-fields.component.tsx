@@ -1,3 +1,5 @@
+"use client";
+
 import { CategoryField } from "@/modules/categories";
 import { Field, Input, Textarea } from "@/shared/ui/forms/field.component";
 import { PhotoPicker } from "@/shared/ui/forms/photo-picker.component";
@@ -9,7 +11,7 @@ import {
   type GiftTemplate,
 } from "../../domain/gift.entity";
 import type { ListContext } from "../describe-audience";
-import { priceToText } from "../format-price";
+import { useGiftDraft } from "../hooks/use-gift-draft";
 import { AudienceFields } from "./audience-fields.component";
 
 type GiftFieldsProps = ListContext & {
@@ -21,17 +23,19 @@ export function GiftFields(props: GiftFieldsProps) {
   const { template, ...context } = props;
   const { gift, owner, viewerId } = context;
   const initial: GiftTemplate = gift ?? template ?? {};
+  const draft = useGiftDraft(initial);
   const isMine = owner.id === viewerId;
 
   return (
     <>
+      <LinkField {...draft.link} status={draft.status} isNew={!gift} />
       <Field label="¿Qué es?">
         <Input
           name="name"
           required
           maxLength={GIFT_NAME_MAX_LENGTH}
-          defaultValue={initial.name}
-          data-autofocus={gift ? undefined : ""}
+          value={draft.name.value}
+          onChange={(event) => draft.name.onChange(event.target.value)}
         />
       </Field>
       <PhotoPicker
@@ -39,11 +43,11 @@ export function GiftFields(props: GiftFieldsProps) {
         label="Foto"
         currentPath={initial.photoPath ?? null}
         shape="square"
+        suggestion={draft.photo}
         isCopy={!gift}
       />
-      <PriceField defaultValue={priceToText(initial.price ?? null)} />
+      <PriceField {...draft.price} />
       <CategoryField defaultValue={initial.categoryId ?? null} />
-      <LinkField defaultValue={initial.url ?? ""} />
       <AudienceFields {...context} />
       <Field
         label={isMine ? "Por qué te gusta" : "Por qué le gustaría"}
@@ -60,7 +64,12 @@ export function GiftFields(props: GiftFieldsProps) {
   );
 }
 
-function PriceField({ defaultValue }: { defaultValue: string }) {
+type DraftFieldProps = {
+  value: string;
+  onChange: (value: string) => void;
+};
+
+function PriceField({ value, onChange }: DraftFieldProps) {
   return (
     <Field label="Precio en pesos" optional>
       <Input
@@ -68,25 +77,39 @@ function PriceField({ defaultValue }: { defaultValue: string }) {
         inputMode="decimal"
         autoComplete="off"
         placeholder="45.000"
-        defaultValue={defaultValue}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
       />
     </Field>
   );
 }
 
-function LinkField({ defaultValue }: { defaultValue: string }) {
+type LinkFieldProps = DraftFieldProps & {
+  status: string | null;
+  isNew: boolean;
+};
+
+function LinkField({ value, onChange, status, isNew }: LinkFieldProps) {
   return (
-    <Field label="Link" optional>
-      {/* type="text": con "url" el navegador rechaza un link sin https. */}
-      <Input
-        name="url"
-        type="text"
-        inputMode="url"
-        autoCapitalize="off"
-        autoCorrect="off"
-        spellCheck={false}
-        defaultValue={defaultValue}
-      />
-    </Field>
+    <div className="flex flex-col gap-1.5">
+      <Field label="Link" optional>
+        {/* type="text": con "url" el navegador rechaza un link sin https. */}
+        <Input
+          name="url"
+          type="text"
+          inputMode="url"
+          autoCapitalize="off"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          placeholder="Pegalo y se completa lo demás"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          data-autofocus={isNew ? "" : undefined}
+        />
+      </Field>
+      {/* Vacío sigue en la página: si no, el lector de pantalla no lee el primer aviso. */}
+      <output className="text-sm text-ink-soft empty:sr-only">{status}</output>
+    </div>
   );
 }

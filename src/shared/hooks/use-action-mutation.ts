@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { type Query, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { SubmitEvent } from "react";
 
 import type { Result } from "@/core/result";
@@ -39,6 +39,9 @@ type Options<Input> = {
   onSuccess?: () => void;
 };
 
+/** Guardar no cambia lo que es de afuera, y esperarlo dejaría el botón trabado. */
+const isOurs = ({ meta }: Query) => !meta?.isExternal;
+
 /**
  * Ejecuta una server action y refresca lo que está en pantalla antes de avisar
  * que terminó. Lo demás se vuelve a pedir al mostrarse, así ningún módulo
@@ -59,7 +62,9 @@ export function useActionMutation<Input = void, Output = null>(
       },
       onSuccess: () => onSuccess?.(),
       onSettled: async (_data, failure, input) => {
-        const refreshed = refreshes ? client.invalidateQueries() : undefined;
+        const refreshed = refreshes
+          ? client.invalidateQueries({ predicate: isOurs })
+          : undefined;
         // Un error se muestra ya, sin esperar a que la lista se actualice.
         if (failure) return;
         await refreshed;

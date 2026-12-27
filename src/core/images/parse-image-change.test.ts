@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { jpegDataUrl } from "./data-url";
 import { MAX_IMAGE_BYTES } from "./image";
 import { parseImageChange, parseImageFile } from "./parse-image-change";
 
@@ -93,6 +94,25 @@ describe("parseImageChange", () => {
     });
     data.set("photo_source", "../secreto.jpg");
     expect((await parseImageChange(data, "photo")).ok).toBe(false);
+  });
+
+  test("guarda la foto sugerida que viaja como texto", async () => {
+    const data = form("suggestion");
+    data.set("photo_source", jpegDataUrl(new Uint8Array(JPEG)));
+    expect(await parseImageChange(data, "photo")).toEqual({
+      ok: true,
+      data: {
+        kind: "replace",
+        image: { bytes: new Uint8Array(JPEG), type: "image/jpeg" },
+      },
+    });
+    for (const source of [
+      "https://tienda.com/a.jpg",
+      jpegDataUrl(new Uint8Array(GIF)),
+    ]) {
+      data.set("photo_source", source);
+      expect((await parseImageChange(data, "photo")).ok).toBe(false);
+    }
   });
 
   test("reemplazar sin archivo es un error", async () => {

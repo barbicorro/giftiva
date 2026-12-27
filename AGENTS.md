@@ -23,7 +23,7 @@ These rules are for everyone who changes the code, people and agents.
 
 ## Git and pull requests
 
-- Work on a branch from `main`, without worktrees. Open a pull request only when someone asks for it.
+- Work on a branch from `main`, without worktrees. Name it with the type of change of the template and a short description, such as `feature/gift-from-link`, and never with the name of an AI tool. Open a pull request only when someone asks for it.
 - Run `pnpm check` and `pnpm build` before you push.
 - Fill in the [template](.github/pull_request_template.md). Add screenshots if something on a screen changes, phone first, and leave a box empty if you did not check it.
 - Write in simple and natural language, in whole paragraphs or short lists, without em dashes.
