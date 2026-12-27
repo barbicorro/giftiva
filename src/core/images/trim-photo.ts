@@ -1,12 +1,11 @@
 import sharp from "sharp";
 
+import { PIXELS_MAX } from "./image";
 import { trimMargins } from "./trim-margins";
 
 /** Para buscar los márgenes alcanza con una copia chica. */
 const SAMPLE_SIDE = 256;
 const JPEG_QUALITY = 85;
-/** Un archivo chico puede declarar una foto enorme y ocupar toda la memoria. */
-const PIXELS_MAX = 4096 * 4096;
 
 /** Una foto JPG sin los márgenes blancos. Si no tiene, es la misma de siempre. */
 export async function trimPhoto(photo: Blob): Promise<Blob> {

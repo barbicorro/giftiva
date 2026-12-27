@@ -16,7 +16,7 @@ flowchart LR
 | `src/app` | Routes, pages, providers, the read API and the session check | Builds pages from modules |
 | `src/modules` | One module per topic | Imports another module only through its `index.ts` |
 | `src/shared` | UI, styles, theme and hooks | Never imports a module or the database |
-| `src/core` | Supabase, TanStack Query, images, calendar, pagination, validation and `Result` | Depends on no other layer |
+| `src/core` | Supabase, TanStack Query, images, reading other websites, calendar, pagination, validation and `Result` | Depends on no other layer |
 
 There is no `lib` or `utils` folder because those names accept anything. Each folder is named after what it does, and code that only one module or layer uses stays there. `src/core` keeps only what several layers or modules need. If something is part of the interface it goes in `src/shared`, and otherwise in `src/core`.
 
@@ -24,7 +24,7 @@ There is no `lib` or `utils` folder because those names accept anything. Each fo
 
 ```text
 modules/gifts/
-  domain/          entities, their limits and the repository interface
+  domain/          entities, their limits and the interfaces of what is outside
   application/     commands, queries and schemas
   infrastructure/  row model and Supabase repository
   presentation/    actions, hooks, components and views
@@ -155,6 +155,16 @@ A copied gift gets its own copy of the photo. Each photo belongs to one row, and
 A photo follows the rule of the row that uses it. `is_image_visible` runs with the permissions of the person who looks, and `is_image_used` ignores them. Without that difference a hidden photo would look unused and a friend could delete it.
 
 The app never writes to `friendships` directly. A friendship starts with an invitation and ends with `remove_friend()`.
+
+## Gifts from a link
+
+The form of a gift reads the link of a store through `/api/products` and fills in what is still empty. What the person typed always wins, and nothing is saved until they save the gift.
+
+The server reads JSON-LD, the data that stores publish for Google, and Open Graph, the data behind the preview of a link. Both are standards, so there is no code for a specific store. A page that does not say it is a product is ignored, because its name and photo would be the ones of the store. Then the name comes from the words of the link, as with Mercado Libre, which asks servers to sign in. A price without a currency or in another one is also ignored.
+
+Anyone can write a link, so the server opens it only with `download` from `src/core/web`. It connects only to public addresses on the usual web ports, and it checks each connection because a link can redirect to a private one. It also has a limit of time and size, and `readMetadata` goes through the page once without building its tree, so a page made to block the server cannot do it. The photo arrives as a JPG in the same answer, and it is stored only when the person saves the gift.
+
+![The form when it is empty, reading, filled in and with a store that cannot be read](images/gift-from-link-phone.png)
 
 ## Dates
 

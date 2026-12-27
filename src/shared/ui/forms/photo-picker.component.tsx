@@ -33,39 +33,63 @@ type PhotoPickerProps = {
   label: string;
   currentPath: string | null;
   shape: Shape;
+  /** Un `data:` para ofrecer cuando no hay otra foto. */
+  suggestion?: string | null;
   /** `currentPath` es de otra fila: al guardar se duplica. */
   isCopy?: boolean;
 };
+
+/** Una foto que ya existe, y qué hacer con ella al guardar. */
+type Offer = {
+  src: string;
+  change: "keep" | "copy" | "suggestion";
+  source: string;
+};
+
+const savedOffer = (path: string, isCopy: boolean): Offer => ({
+  src: imageUrl(path),
+  change: isCopy ? "copy" : "keep",
+  source: path,
+});
+
+const suggestedOffer = (photo: string): Offer => ({
+  src: photo,
+  change: "suggestion",
+  source: photo,
+});
 
 export function PhotoPicker({
   name,
   label,
   currentPath,
   shape,
+  suggestion = null,
   isCopy = false,
 }: PhotoPickerProps) {
   const pick = useImagePick(SHAPES[shape].resize);
-  const [removed, setRemoved] = useState(false);
-  const saved = currentPath && !removed ? imageUrl(currentPath) : null;
-  const untouched = isCopy && saved ? "copy" : "keep";
-  const change = pick.preview ? "replace" : removed ? "remove" : untouched;
-  const src = pick.preview ?? saved;
+  const [removed, setRemoved] = useState<string[]>([]);
+  // La guardada va primero. Si la quitó, queda lugar para la sugerida.
+  const offer = [
+    currentPath && savedOffer(currentPath, isCopy),
+    suggestion && suggestedOffer(suggestion),
+  ].find((option) => option && !removed.includes(option.src));
+  const untouched = offer ? offer.change : currentPath ? "remove" : "keep";
+  const change = pick.preview ? "replace" : untouched;
+  const src = pick.preview ?? (offer ? offer.src : null);
 
   function remove() {
     pick.reset();
-    setRemoved(currentPath !== null);
+    if (offer) setRemoved([...removed, offer.src]);
   }
 
   return (
     <FieldGroup label={label} isLabelHidden={shape === "circle"}>
       <input type="hidden" name={`${name}_change`} value={change} />
-      {change === "copy" && (
-        <input
-          type="hidden"
-          name={`${name}_source`}
-          value={currentPath ?? ""}
-        />
-      )}
+      <input
+        type="hidden"
+        name={`${name}_source`}
+        value={offer && !pick.preview ? offer.source : ""}
+      />
       <ImageInput name={name} label={label} pick={pick} />
       <div className={cx("flex", SHAPES[shape].layout)}>
         <Preview src={src} shape={shape} onPick={pick.open} />

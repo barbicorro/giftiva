@@ -61,7 +61,7 @@ The library is in `src/shared/ui/`, grouped by use. Every component file ends in
 | `TimeAgo` | How long ago something was added, such as "hace 5 horas" |
 | `Avatar` | Photo or initial of a person |
 | `Photo` | Saved image, without the white margins that stores add around it |
-| `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs |
+| `PhotoPicker`, `IconPicker`, `IconSearch` | Photo and icon inputs. `suggestion` offers a photo when there is no saved one |
 | `EntityIcon` | Library icon or uploaded icon |
 | `Skeleton` | Place of something that is still loading |
 | `Tabs` | Switches between two lists of the same thing, such as ideas and past gifts |
